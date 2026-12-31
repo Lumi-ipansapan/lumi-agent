@@ -1,0 +1,27 @@
+{
+  "schema": "lumi.specialists.v1",
+  "specialists": [
+    {
+      "id": "myeongri",
+      "track": "ipan",
+      "status": "fictional-demo",
+      "tool": "myeongri.sample"
+    },
+    {
+      "id": "decision",
+      "track": "sapan",
+      "status": "local-demo",
+      "tool": "decision.compare"
+    }
+  ],
+  "future": [
+    {
+      "id": "accounting",
+      "status": "not-open"
+    },
+    {
+      "id": "investment",
+      "status": "not-open"
+    }
+  ]
+}

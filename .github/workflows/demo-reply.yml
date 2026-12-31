@@ -1,0 +1,50 @@
+name: Lumi synthetic public inquiry
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+concurrency:
+  group: lumi-demo-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  reply:
+    if: >-
+      github.event.issue.title == '[DEMO] LUMI-DEMO-001' ||
+      github.event.issue.title == '[DEMO] LUMI-DEMO-002'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Validate fixed sample and reply once
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          from urllib.parse import quote
+          event = json.load(open(os.environ["GITHUB_EVENT_PATH"], encoding="utf-8"))
+          issue = event["issue"]
+          if event["repository"]["full_name"] != os.environ["GITHUB_REPOSITORY"]:
+              raise SystemExit("repository mismatch")
+          if issue.get("body", "").strip() != "I confirm this is a fictional demo. No personal data.":
+              raise SystemExit("Rejected: only exact fictional demo request is supported. No input echoed.")
+          sample = {
+              "[DEMO] LUMI-DEMO-001": "가상 예시: 양력 1990-05-15, 시간 미상. 경오년 신사월 경진일(庚午 辛巳 庚辰), 시주 없음. 오행: 목0 화2 토1 금3 수0. 출생시각을 추정하지 않습니다.",
+              "[DEMO] LUMI-DEMO-002": "가상 예시: 양력 2000-01-01 12:00, 서울 경도 126.98 지방평시·자시시작 기준. 기묘년 병자월 무오일 무오시(己卯 丙子 戊午 戊午). 오행: 목1 화3 토3 금0 수1."
+          }.get(issue["title"])
+          if sample is None:
+              raise SystemExit("Unknown sample.")
+          marker = "<!-- lumi-synthetic-demo-v1 -->"
+          message = marker + "\n" + sample + "\n\n무료 교육용 고정 예시입니다. 개인 운명·건강·재산·법률 판단을 예측하거나 보장하지 않습니다. 실제 개인정보를 여기에 입력하지 마세요. No model API or personal data processing."
+          url = "https://api.github.com/repos/" + os.environ["GITHUB_REPOSITORY"] + "/issues/" + str(int(issue["number"])) + "/comments"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json", "User-Agent": "Lumi-synthetic-demo"}
+          req = urllib.request.Request(url+"?per_page=100", headers=headers)
+          with urllib.request.urlopen(req, timeout=15) as response:
+              comments = json.load(response)
+          if any(c.get("body") == message and c.get("user",{}).get("type") == "Bot" for c in comments):
+              print("Already answered."); raise SystemExit(0)
+          req = urllib.request.Request(url, data=json.dumps({"body":message},ensure_ascii=False).encode(), headers={**headers,"Content-Type":"application/json"}, method="POST")
+          with urllib.request.urlopen(req, timeout=15) as response:
+              if response.status != 201: raise SystemExit("reply failed")
+          print("Fixed synthetic response posted (no request content logged).")
+          PY

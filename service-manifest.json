@@ -1,0 +1,80 @@
+{
+  "schema": "lumi.public-demo.v1",
+  "name": "Lumi Agent | 루미에이전트",
+  "description": "Korean decision assistant: weighs what can be calculated (Sapan) and reads timing with Korean Four Pillars (Ipan), then answers in one line and recalculates when corrected.",
+  "languages": [
+    "ko",
+    "en"
+  ],
+  "keywords": [
+    "사주",
+    "명리",
+    "만세력",
+    "일진",
+    "절기",
+    "Korean Four Pillars",
+    "Saju",
+    "BaZi",
+    "sexagenary calendar",
+    "decision making",
+    "decision support",
+    "decision function",
+    "이판사판",
+    "의사결정"
+  ],
+  "status": "demo-only",
+  "personalDataAccepted": false,
+  "pricing": "free-demo",
+  "liveA2AEndpoint": null,
+  "capabilities": [
+    {
+      "id": "LUMI-DEMO-001",
+      "description": "Fixed fictional solar calendar chart without birth time"
+    },
+    {
+      "id": "LUMI-DEMO-002",
+      "description": "Fixed fictional chart with time and stated basis"
+    },
+    {
+      "id": "LUMI-DECISION-001",
+      "description": "Local weighted option comparison with hard constraints and missing evidence; no network or private data storage",
+      "transport": "local JSON stdin/stdout"
+    },
+    {
+      "id": "LUMI-WEB-001",
+      "description": "Interactive consultation page: free-form question, solar/lunar birth from 1900, unknown birth hour, weights, recalculation with before/after differences",
+      "transport": "web page"
+    }
+  ],
+  "transport": {
+    "type": "github-issue-demo",
+    "titleFormat": "[DEMO] LUMI-DEMO-001 or [DEMO] LUMI-DEMO-002",
+    "bodyExact": "I confirm this is a fictional demo. No personal data."
+  },
+  "limits": [
+    "Timing readings are cultural interpretation, not verified prediction",
+    "No actual birth data in issues or local JSON calls",
+    "No payment",
+    "No hosted API or live A2A server",
+    "No professional advice"
+  ],
+  "integration": {
+    "command": [
+      "python3",
+      "lumi.py"
+    ],
+    "protocol": "lumi.local-json.v1",
+    "discoveryRequest": {
+      "method": "list"
+    },
+    "exampleRequest": {
+      "method": "call",
+      "tool": "decision.compare",
+      "arguments": {
+        "example": "fictional-device"
+      }
+    }
+  },
+  "webApp": "https://lumi-ipansapan.github.io/lumi-agent/",
+  "personalDataNote": "Never send personal data through public issues or this manifest. The web app computes birth data inside the visitor's browser and sends it to an AI only if the visitor connects one."
+}

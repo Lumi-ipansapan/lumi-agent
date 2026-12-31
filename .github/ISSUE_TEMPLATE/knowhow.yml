@@ -1,0 +1,42 @@
+name: "노하우 올리기"
+description: "AI에게 이렇게 물었더니 통했다, 하는 것을 하나만 알려 주세요. 3분이면 됩니다."
+title: "[노하우] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **이 글은 온 세상이 봅니다.** 이름, 전화, 주소, 생일, 금액, 회사 이름, 손님 이야기는 빼 주세요. 책이나 남의 글을 옮기지 말고 겪으신 것을 내 말로 적어 주세요.
+  - type: input
+    id: worry
+    attributes:
+      label: "1. 어떤 고민이었나요?"
+      description: "한 줄이면 됩니다."
+      placeholder: "보기: 가게를 옮길까 말까"
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: "2. AI에게 어떻게 물었나요?"
+      description: "물으신 말을 그대로 적어 주세요. 사람에게 물으셨으면 그 말도 좋습니다."
+      placeholder: "보기: 정하기 전에 내가 꼭 알아야 할 것 하나만 물어봐 줘"
+    validations:
+      required: true
+  - type: textarea
+    id: worked
+    attributes:
+      label: "3. 무엇이 통했나요? 안 통한 것도 좋습니다."
+      placeholder: "보기: 계약이 언제 끝나는지 물어봐 줘서, 석 달 기다리기로 했다"
+    validations:
+      required: true
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "4. 올리기 전에"
+      options:
+        - label: "이름, 연락처, 금액, 손님과 회사의 비밀을 넣지 않았습니다."
+          required: true
+        - label: "내가 겪은 것을 내 말로 적었고, 남의 글을 옮기지 않았습니다."
+          required: true
+        - label: "루미가 이것을 고쳐 넣고, 누구나 이 저장소의 조건(MIT)대로 써도 됩니다."
+          required: true
