@@ -5,6 +5,8 @@
 
 **[루미 열기](https://lumi-ipansapan.github.io/lumi-agent/)**: 할까 말까를 물으면 한 줄로 답합니다. 「그게 아니라 이거」라고 고쳐 말하면 바로 다시 셈하고, 무엇이 바뀌었는지 보여 줍니다.
 
+**루미의 중심**은 [이슈 15](CORE.md)에, **어디에 무엇을 두고 누가 어떻게 짓나**는 [CONTRIBUTING.md](CONTRIBUTING.md)에 있습니다.
+
 ## 내 AI에 넣어 쓰기
 **[lumi.zip 받기](https://lumi-ipansapan.github.io/lumi-agent/brain/lumi.zip)**: 챗지피티, 클로드, 제미나이처럼 쓰시던 AI에 두 파일을 넣으면 루미로 답합니다. 공짜이고 가입이 없습니다. 넣는 법은 [brain/README.md](brain/README.md)에 있습니다.
 

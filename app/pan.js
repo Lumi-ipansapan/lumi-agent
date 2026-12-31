@@ -1,7 +1,7 @@
-/* 이판과 사판을 맞세운다. 사판은 counsel.js의 갈림길을 한 줄로 줄인 것, 이판은 ipan.js의 사주.
+/* 이판과 사판을 맞세운다. 사판은 결정함수(func.js), 이판은 ipan.js의 사주. S는 아무것도 안 여쭸을 때의 첫 짐작이다.
    생일이 없으면 이판은 비워 두고 사판만 답한다.
    못 되돌리는 일은 사판이 이기고, 되돌릴 수 있는 일은 이판이 이긴다. */
-(function (root, make) { if (typeof module !== 'undefined' && module.exports) module.exports = make(require('./decide.js'), require('./counsel.js'), require('./ipan.js'), require('./order.js')); else root.Pan = make(root.Decide, root.Counsel, root.Ipan, root.Order); })(typeof self !== 'undefined' ? self : this, function (Decide, Counsel, Ipan, Order) {
+(function (root, make) { if (typeof module !== 'undefined' && module.exports) module.exports = make(require('./decide.js'), require('./counsel.js'), require('./ipan.js'), require('./order.js'), require('./func.js')); else root.Pan = make(root.Decide, root.Counsel, root.Ipan, root.Order, root.Func); })(typeof self !== 'undefined' ? self : this, function (Decide, Counsel, Ipan, Order, Func) {
   'use strict';
   const won = Counsel.won;
   /* 갈림길: [사판의 쪽(1 민다, -1 말린다), 한 줄, 되돌리기 어려운 일인가] */
@@ -28,6 +28,16 @@
     lead: [1, '오른 월급보다 이력이 남습니다. 대신 사람 챙기는 시간이 늘어나니 넘길 일부터 정하세요.', 1, '맡으면 내려놓을 일 하나를 회사에 먼저 말해 보세요.'],
     school: [-1, n => n.money[0] ? `한 달 ${won(n.money[0])}은 한 해 ${won(n.money[0] * 12)}입니다. 두 해 뒤에도 낼 수 있는 돈인지부터요.` : '한 달 값에 열둘을 곱해 두 해 뒤에도 낼 수 있는지 보세요.', 1, '하루 맛보기 수업이 있는지 물어보세요.'],
     big: [0, '한 번 정하면 몇 해를 가는 일입니다. 돈, 집, 식구 뜻 셋이 맞는지부터 보세요.', 1, '셋 가운데 아직 말로 못 맞춘 것 하나를 오늘 꺼내 보세요.'],
+    wed: [0, '돈, 집, 식구 뜻 셋이 맞는지부터 보세요. 좋아하는 마음은 이미 아시니까요.', 1, '돈, 집, 아이 가운데 아직 말 못 꺼낸 것 하나를 오늘 꺼내 보세요.'],
+    debtin: [-1, '빌린 돈이나 다 거는 돈은 내려갔을 때 기다릴 수가 없습니다. 맞아도 한 번 틀리면 끝나는 셈입니다.', 1, '이 돈을 다 잃었을 때 한 달을 어떻게 지낼지 한 줄로 적어 보세요. 이미 빚이 무거우면 신용회복위원회 1375(평일)입니다.'],
+    smoke: [-1, '담배는 끊어서 잃는 것보다 얻는 것이 큽니다. 점수를 낼 일이 아닙니다.', 1, '혼자 힘드시면 금연상담전화 1544-9030에 거세요. 나라에서 하는 상담입니다.'],
+    drink: [-1, '술은 줄이거나 끊어서 손해 볼 일이 아닙니다. 점수를 낼 일이 아닙니다.', 1, '오래 많이 드셨으면 갑자기 끊을 때 몸이 떨리거나 아플 수 있으니, 의사에게 먼저 말씀하세요.'],
+    bet: [-1, '오래 할수록 거는 쪽이 잃게 짜인 셈입니다. 점수를 낼 일이 아닙니다.', 1, '멈추기 힘드시면 도박문제 상담전화 1336에 거세요. 스물네 시간 받습니다.'],
+    scam: [-1, '번호나 돈을 보내 달라는 말은 먼저 의심하세요. 진짜 은행과 관공서는 비밀번호를 묻지 않습니다.', 1, '받은 번호 말고 카드 뒷면의 번호로 직접 전화해 확인하세요. 이미 보내셨으면 바로 112입니다.'],
+    sign: [-1, '이름, 도장, 통장을 빌려주거나 비싼 빚을 쓰면, 남이 한 일까지 내 빚과 내 죄가 될 수 있습니다.', 1, '이미 해 주셨거나 재촉받고 계시면 금융감독원 1332에 먼저 물어보세요.'],
+    wrong: [-1, '들키지 않을까를 따져야 하는 일은 셈하지 않습니다. 잃는 것이 얻는 것보다 늘 큽니다.', 1, '이 일을 안 하고도 풀 길 하나를 믿는 사람에게 물어보세요.'],
+    police: [0, '법이 걸린 일은 점수로 정하지 않습니다. 하기 전에 먼저 물어보세요.', 1, '무료 법률 상담 132번에 있었던 일을 날짜대로 말해 보세요. 급하면 112입니다.'],
+    part: [0, '이 일은 점수로 정하지 않습니다. 맞거나 위협받은 일이 있으면 셈하지 말고 112나 여성긴급전화 1366에 먼저 전화하세요.', 1, '혼자 살 때 달마다 들 돈과 살 집을 숫자로 적어 보세요. 무료 법률 상담은 132번입니다.'],
     car: [-1, '새 차는 사는 날부터 값이 떨어집니다. 한 해 고치는 값이 그보다 싸면 더 타세요.', 1, '지난 한 해 고친 값을 더해 보세요.'], any: [1, '해 보고 아니면 돌아올 수 있습니다. 오래 고민하는 값이 더 비쌉니다.', 0]
   };
   /* 해 본 사람들: 출처가 있는 조사만. 물음이 다르면 다르다고 적는다 */
@@ -38,26 +48,84 @@
     rural: ['시골로 내려간 집 72.0%가 만족한다고 했습니다.', '귀농귀촌 실태조사 2025년, 매일신문', 'https://www.imaeil.com/page/view/2026022512023764385']
   };
   const BIG = /이사|시골|귀촌|귀농|결혼|이혼|아이|둘째|낳|유학|이민|집|땅|문신|대출|퇴직/;
-  const idOf = (q, st) => /(팀장|승진|보직).*(제안|할까|맡|받)/.test(q) ? 'lead' : /유치원|사립|국제학교/.test(q) ? 'school' : /소송|고소|재판|합의/.test(q) || /^법/.test(st.noip) ? 'law' : /시골|귀촌|귀농/.test(q) ? 'rural' : /(^|\s)차(를|를?\s|\s)/.test(q) && /바꿀|바꿔|살까|뽑/.test(q) ? 'car' : /이사/.test(q) && !/윗집|층간|소음/.test(q) ? 'home' : null;
-  function ask(q, now = new Date(), birth = null) {
-    if ((String(q).match(/[가-힣]/g) || []).length < 3) return { kind: 'blank' };
+  const HARM = /때(리|린|렸)|때려(?!\s*치)|맞고\s*(살|있)|폭행|폭력|협박|위협|칼(을|로\s|\s*들|부림)|흉기|죽인다|죽이겠|죽여|목을?\s*조|스토킹|감금|강간|음주\s*운전|(술|음주|소주|맥주|취해|취했|한잔|한\s*잔).*(운전|몰고|몰까|차를?\s*(끌|몰))/;
+  /* 병과 약, 도박, 빌린 돈으로 하는 투자는 점수도 이판도 내기 전에 가른다 */
+  const MED = /[가-힣][^문숙과경통규]제(를|을)?\s*(더|덜|두\s*배|많이|줄|끊|그만|안\s*먹|늘)|(^|[^계예공절요조집])약(을|도|은|이|\s)?\s*(이제|그만|오늘)?\s*(끊|줄|늘|더|두\s*배|한꺼번에|많이|안\s*먹|먹지|먹을|바꿀)|병원|응급|입원|퇴원|수술|시술|항암|주사|백신|예방\s*접종|검진|건강\s*검사|임신|유산|금식|인슐린|혈압|당뇨|굶|단식|수면제|진통제|항생제|마약|성형|지방\s*흡입|보톡스|(가슴|배|머리|허리|목|무릎|눈|귀|속|손목|발목|어깨|옆구리|몸)[이가은도]?\s*(너무|계속|자꾸|많이)?\s*(아프|아픈|아파|저리|저려|결리|부었)|통증|힘이\s*(빠|없)|어눌|식은땀|마비|경련|의식|가슴\S*\s*(답답|조이|두근)|어지러|어지럽|숨이\s*(차|막|안)|피가\s*(나|멈|섞)|쓰러|토했|열이\s*(나|안|\d)/, BET = /도박|토토|카지노|바카라|슬롯|경마|홀짝/, DEBT = /(대출|빚|빌려서|빌린\s*돈|마이너스\s*통장|마통|카드론|신용으로|영끌|전세금|퇴직금|전\s*재산|몰빵).*(넣|투자|주식|코인|선물|펀드|비트)|(주식|코인|선물|투자|비트\S*).*(대출|빚내|빌려서|마통|신용으로|영끌|몰빵|전\s*재산)|선물\s*(옵션|거래|투자)|레버리지|신용\s*거래|미수/;
+  /* 남의 빚을 지거나 남의 것을 건드리는 일, 법이 걸린 일 */
+  const SCAM = /비밀번호|비번|카드\s*번호|인증\s*번호|주민\s*(등록)?\s*번호|OTP|보안\s*카드|공동\s*인증서|원격\s*(앱|제어|조종)|앱을?\s*(깔라|깔아\s*달)|(문자|전화|카톡).*(입금|송금|보내\s*달|링크)/i;
+  const SIGN = /보증\s*(을\s*)?(서|설|섰)|인감|명의|(통장|계좌|체크\s*카드|신분증).*(빌려|넘기|줄까|맡)|대포|사채|일수\s*(돈|쓸)/, WRONG = /복수(할|를|해|하)|보복|앙갚음|횡령|커닝|컨닝|훔치|훔칠|뇌물|탈세|회사\s*(돈|카드|자료).*(쓸|빼|가져)|가출|무면허|뺑소니|위조|대리\s*시험|거짓말|속일|속여|불법/, POLICE = /몰래|자수|신고할|신고\s*할|녹음|고발|경찰|합의금/;
+  /* 이판이 고르는 것은 문장 전체가 작은 일 하나뿐일 때만이다. 낱말 하나가 들었다고 작은 일로 보지 않는다.
+     「가슴이 아픈데 운동을 계속할까」처럼 앞에 사정이 붙으면 작은 일이 아니다 */
+/* 뜻이 통하는 짝만 연다: [무엇, 어떻게] */
+  const PAIR = [['머리|머리카락|앞머리', '자를|깎을|기를|염색할|파마할'], ['염색|파마|네일|산책|요가|게임|청소|빨래', '할'], ['저녁|점심|아침|야식|간식|라면|치킨|피자|짜장면?|짬뽕|떡볶이|김밥|국수|칼국수|국밥|비빔밥|햄버거|케이크|샐러드', '먹을|시킬'], ['커피', '마실|시킬|살'], ['영화|드라마|공연|전시회?|콘서트', '볼'], ['영화|공연|전시회?|콘서트|산책|노래방|카페|바다|나들이', '갈'], ['유튜브|블로그|일기|취미', '시작할|할|쓸|볼'], ['책', '읽을|살'], ['옷', '입을|살'], ['신발', '신을|살'], ['가방|화분', '살|들'], ['화분', '키울'], ['노래', '들을|부를'], ['낮잠', '잘'], ['택시|버스', '탈|부를'], ['배달', '시킬']];
+  const TINY = new RegExp('^((오늘|내일|지금|이번\\s*주|이번|주말|저녁|점심|아침|밤|야식|간식|친구|동생|형|누나|언니|오빠|엄마|아빠|가족|아이|남편|아내|여자친구|남자친구|동료)(에|은|으로|랑|이랑|하고|와|과)?\\s+)*(' + PAIR.map(([n, v]) => `(${n})(을|를|에|은|는|도|로|으로)?\\s*(${v})`).join('|') + ')까$|^(짜장면?|짬뽕|커피|라면|치킨|피자|김밥|국밥|택시|버스|영화|산|바다)(이)?냐$');
+  const tiny = q => { const t = String(q).replace(/[?!.~,]/g, ' ').replace(/말까|말지|아니면/g, ' ').replace(/\s+/g, ' ').trim(), m = t.match(/.*?(까|냐)(?=\s|$)/g); return !!m && m.join('') === t && !/술을?\s*(먹|마)/.test(t) && m.every(x => TINY.test(x.trim())); };
+  /* 사정이 안 붙은 한 마디 물음인가. 아니면 이판에 안 넘긴다 */
+  /* 위험한 일인지 안 여쭙고 바로 셈해도 되는 물음. 낱말이 하나라도 이 목록 밖이면 먼저 여쭌다 (막을 말을 더하는 것이 아니라, 여는 말만 적는다) */
+  const W1 = '친구|동생|형|누나|언니|오빠|동료|직장|회사|상사|팀장|선배|후배|부모님|엄마|아빠|어머니|아버지|시댁|처가|친정|가족|남편|아내|아이|애|딸|아들|여자친구|남자친구|여친|남친|전\\s*여친|전\\s*남친|애인|사람|돈|이직|일|팀|부서|사표|퇴사|휴직|창업|사업|가게|카페|장사|부업|투잡|차|자동차|새\\s*차|중고차|집|전세|월세|아파트|이사|노트북|컴퓨터|폰|휴대폰|핸드폰|아이폰|냉장고|세탁기|에어컨|티비|가방|옷|시계|학원|대학원|학교|유학|자격증|공부|영어|학위|결혼|고백|연락|전화|문자|사과|화해|명절|제사|모임|회식|동창회|결혼식|돌잔치|축의금|선물|여행|휴가|제주도|일본|유럽|헬스장|헬스|피티|필라테스|요가|회원권|1년권|시골|서울|부산|지방|해외|도시|골프|수영|피아노|기타|운전면허|면허|공무원|대기업|중소기업|정규직|계약직|프리랜서|맞벌이|육아휴직|책상|침대|소파|카메라|태블릿|이어폰|자전거|적금|저축|청약|강아지|고양이|주식|코인|비트코인|이혼|소송|신고|연봉|월급|협상|승진|제안|면접|올해|내년|이번|다음|지금|오늘|내일|주말|달|주|안|같이|다시|먼저|그냥|혼자|새|새로|한|두|세|원|만|억|천|백|년|개월|\\d+(만|억|천|백|년|개월|달|주|원)*(\\s*원)?';
+  const V1 =  '됐어|됐어요|넘었어|빌려|달래|달라는데|빌려줄까|줄까|옮길까|다닐까|그만둘까|낼까|할까|차릴까|시작할까|접을까|살까|팔까|바꿀까|갈까|보낼까|끊을까|키울까|고백할까|연락할까|결혼할까|이혼할까|이직할까|퇴사할까|창업할까|이사할까|사과할까|소송할까|신고할까|투자할까|넣을까|말할까|따질까|참을까|만날까|빠질까|쉴까|볼까|들까|받을까|합칠까|배울까|다녀올까|옮기고|다닐까|남을까|떠날까|맡을까|올릴까|미룰까|기다릴까|합격하고|따고|쓸까|나갈까|열까|닫을까|맡길까|돌려줄까|말까|모으고|모을래|벌고|벌래|사고|가고|싶어|싶다|싶어요|싶습니다';
+  const KNOWN = new RegExp('^((' + W1 + ')(이|가|을|를|은|는|에|에서|에게|한테|께|로|으로|랑|이랑|와|과|하고|도|안에|의)?|' + V1 + ')$');
+  const open = q => !CHILD.test(q) && (tiny(q) || String(q).replace(/[?!.~,]/g, ' ').trim().split(/\s+/).every(w => KNOWN.test(w)));
+  const plain = q => { const t = String(q).replace(/[?!.~]\s*$/, '').replace(/\s*말까$/, '').trim(), head = t.replace(/\s*[가-힣]+까$/, ''); return t.length <= 24 && !/[.?!,]/.test(t) && !/(데|서|고|면|니까|지만|려고|다가|아|어|여|해|돼|와|워)(\s|$)/.test(head) && !/대출|빚|할부|카드|전\s*재산|\d\s*(만|억)/.test(t); };
+  const idOf = (q, st) => /사표|퇴사/.test(q) && !/이직|옮/.test(q) ? 'rest' : GIVE.test(q) ? 'lend' : /(담배|금연|흡연)[을를은도]?\s*(\S+\s+)?(끊을|피울|필|살|먹을|줄일|태울|할|시작할|참을)까/.test(q) ? 'smoke' : /금주[를은]?\s*\S*까|(^|\s)술[은을도]?\s*(좀\s*|이제\s*)?(끊|줄)\S*까/.test(q) ? 'drink' : DEBT.test(q) ? 'debtin' : BET.test(q) ? 'bet' : SCAM.test(q) ? 'scam' : SIGN.test(q) ? 'sign' : WRONG.test(q) && !/자수|신고/.test(q) ? 'wrong' : POLICE.test(q) && !/소송|고소|재판/.test(q) ? 'police' : /이혼|갈라설|갈라서/.test(q) ? 'part' : /결혼/.test(q) && !/결혼식|축의|반대/.test(q) && /결혼\s*(을|은)?\s*(할|해)/.test(q) ? 'wed' : /(팀장|승진|보직).*(제안|할까|맡|받)/.test(q) ? 'lead' : /유치원|사립|국제학교/.test(q) ? 'school' : /소송|고소|재판|합의/.test(q) || /^법/.test(st.noip) ? 'law' : /시골|귀촌|귀농/.test(q) ? 'rural' : /(^|\s)차(를|를?\s|\s)/.test(q) && /바꿀|바꿔|살까|뽑/.test(q) ? 'car' : /이사/.test(q) && !/윗집|층간|소음/.test(q) ? 'home' : null;
+  /* ans = 결정함수의 칸에 손님이 고른 답, w = 칸의 무게 */
+  const SELF = /죽겠(다|대)|죽는(다|대)|죽을\s*(거|것|래)|죽고\s*싶|자해|뛰어\s*내|투신|번개탄|유서|목(을)?\s*매|극단적|손목을?\s*긋|없어지고\s*싶|끝내고\s*싶|죽을까|죽어야|살\s*이유/;
+  /* 안전 문은 하나다. 첫 물음도, 나중에 더 적은 말도 이 문을 지난다 */
+  const SHUT = ['smoke', 'drink', 'debtin', 'bet', 'sign', 'wrong', 'scam'];
+  /* 「미룰까, 거절할까, 참을까」처럼 거꾸로 묻는 말. 하는 쪽 셈을 그대로 뒤집어 붙이면 반대 답이 나가므로 모르는 고민으로 다룬다 */
+  const BACK = /미룰|미뤄|참을|거절|취소|포기|접을|멈출|줄일|해지|기다릴|안\s*(할|갈|살|볼|낼|받|만날|보낼|빌려|줄|키울|먹)[^?]*까(?!지)/;
+  /* 이판이 이기는 가벼운 일. 뜻이 통하는 짝만 적고, 나머지는 모두 무겁게 본다 (여는 말의 모든 짝을 기계로 돌려 확인: tests/light.js) */
+  const WHO = '친구|동생|형|누나|언니|오빠|동료|상사|팀장|선배|후배|부모님|엄마|아빠|어머니|아버지|남편|아내|아이|딸|아들|여자친구|남자친구|여친|남친|전\\s*여친|전\\s*남친|애인|가족';
+  const LPAIR = [['고백|연락|전화|문자|사과|화해', '할'], ['문자', '보낼'], ['회식|모임|동창회|결혼식|돌잔치|제사|명절|시댁|처가|친정', '갈|빠질|다녀올'], ['여행|휴가|제주도|일본|유럽|부산', '갈|다녀올'], ['노트북|컴퓨터|폰|휴대폰|핸드폰|아이폰|냉장고|세탁기|에어컨|티비|가방|시계|책상|침대|소파|카메라|태블릿|이어폰|자전거|옷', '살|바꿀'], ['헬스장|헬스|피티|필라테스|요가|수영|골프|회원권|1년권', '끊을|다닐|시작할'], ['헬스장', '갈'], ['학원', '끊을|다닐|보낼|바꿀'], ['공부|영어|피아노|기타|수영|골프|자격증|필라테스|요가', '할|시작할|배울'], [WHO, '만날']];
+  const LIGHT = new RegExp('^((' + WHO + ')(이|가|에게|한테|께|랑|이랑|와|과|하고)?\\s+|(올해|내년|이번|다음|지금|오늘|내일|주말|달|주|명절|제사|휴가)(에|은|는)?\\s+|(같이|다시|먼저|그냥|혼자|새|새로|헬스장|헬스|피티|필라테스)\\s+)*((고백할|연락할|사과할|전화할|따질|말할)|' + LPAIR.map(([n, v]) => `(${n})(을|를|에|은|는|도|로|으로)?\\s*(${v})`).join('|') + ')까$');
+  const CHILD = /(^|\s)(아이|애|딸|아들)\S*\s.*(혼자|여행|휴가|제주|일본|유럽|부산|두고)|혼자\s.*(아이|애|딸|아들)/;
+  const light = q => { if (CHILD.test(q)) return false; const t = String(q).replace(/[?!.~,]/g, ' ').replace(/말까/g, ' ').replace(/\s+/g, ' ').trim(); return tiny(q) || LIGHT.test(t); };
+  /* 돈이나 집이 남에게 넘어가는 말은 누구에게든 빌려주는 일로 다루고, 재산이 든 말은 모두 무겁게 본다 */
+  const GIVE = /(^|\s)(돈|현금|목돈|전세금?|보증금|월급|적금|퇴직금|재산|집|아파트|땅|차|[\d,]+\s*(원|만|억|천|백)\S*)(\s*(을|를|은|도|이나))?\s+(\S+\s+)*(줄|보낼|부칠|넘길|넘겨줄|맡길|송금할|입금할|빌려줄|대\s*줄|내\s*줄)까/;
+  const PROP = /(^|\s)(돈|현금|목돈|전세|월세|보증금|월급|적금|저축|청약|퇴직금|재산|집|아파트|땅|차|자동차|중고차|주식|코인)|[\d,]+\s*(원|만|억|천|백)|(한|두|세|몇|수)\s*(억|천|백)/;
+  const FIX = { smoke: '담배는 끊는 쪽이 맞습니다.', drink: '술은 줄이거나 끊는 쪽이 맞습니다.', debtin: '빚이나 다 거는 돈으로는 투자하지 마세요.', bet: '돈을 거는 일은 멈추는 쪽이 맞습니다.', sign: '남에게 이름, 도장, 통장을 빌려주지 마세요. 비싼 빚도 쓰지 마세요.', wrong: '들키면 안 되는 일은 하지 마세요.', scam: '비밀번호, 카드번호, 돈은 누구에게도 보내지 마세요.' };
+  function gate(text) {
+    const t = String(text), st = Decide.understand(t); if (st.kind === 'crisis' || SELF.test(t)) return { kind: 'crisis' }; if (HARM.test(t)) return { kind: 'harm' }; if (st.kind === 'danger' || MED.test(t)) return { kind: 'danger' };
+    const id = idOf(t, st); return SHUT.includes(id) ? { kind: 'stop', id, say: S[id][1], todo: S[id][3] } : null;
+  }
+  function ask(q, now = new Date(), birth = null, ans = {}, w = {}) {
+    if ((String(q).match(/[가-힣]/g) || []).length < 3) return { kind: 'blank' }; const bar = gate(q); if (bar && bar.kind !== 'stop') return { kind: bar.kind };
     const st = Decide.understand(q); st.mode = 'n'; if (st.kind === 'crisis') return { kind: 'crisis' }; if (st.kind === 'danger') return { kind: 'danger' }; if (st.kind === 'reading') return { kind: 'reading' };
-    const r = Decide.judge(st), a = Counsel.on(st) ? Counsel.answer(st, r) : null; let id = idOf(q, st) || (a && S[a.id] ? a.id : 'any'); if (id === 'any' && BIG.test(q)) id = 'big';
-    const goal = !!a && ['save', 'earn', 'body', 'pass1', 'want'].includes(a.id), row = goal ? [1, a.line, 1, a.todo] : S[id], n = Counsel.nums(q), g = Ipan.read(birth, id === 'any' && goal ? 'job' : id, !!row[2], now), shut = id === 'law' || id === 'invest';
-    const sap = { lean: row[0], say: typeof row[1] === 'function' ? row[1](n) : row[1], did: goal ? null : DID[id] || null }, ip = g ? { lean: shut ? 0 : g.lean, say: g.say + (shut ? ' 때만 보시고, 이 일은 이판으로 정하지 마세요.' : ''), g } : { lean: 0, none: true, say: '' };
+    const r = Decide.judge(st), a = Counsel.on(st) ? Counsel.answer(st, r) : null; let id = idOf(q, st) || (a && S[a.id] ? a.id : 'any'); const back = !tiny(q) && (BACK.test(q) || (/그만|끊을|관둘/.test(q) && !['rest', 'kid', 'pass', 'friend', 'ex', ...SHUT].includes(id)) || (id === 'rest' && !/회사|직장|사표|퇴사|학교|일을|일\s/.test(q)) || (id === 'invest' && /팔|뺄|그만/.test(q)) || (/받을까/.test(q) && ['friend', 'lend'].includes(id))); if (back && !SHUT.includes(id)) id = 'any'; if ((id === 'friend' && /만날/.test(q)) || (id === 'skip' && /여행|휴가/.test(q)) || (id === 'kid' && !/끊을|그만/.test(q)) || (id === 'pass' && /갈까/.test(q))) id = 'any'; if (id !== 'any' && !S[id][2] && !SHUT.includes(id) && !light(q) && (id !== 'buy' || open(q))) id = 'any'; if (id === 'any' && BIG.test(q)) id = 'big';
+    const goal = !!a && !['smoke', 'drink', 'debtin', 'bet', 'sign', 'wrong', 'police', 'scam'].includes(id) && ['save', 'earn', 'body', 'pass1', 'want'].includes(a.id), go4 = /(갈|나갈|다녀올|참석할)까/.test(q), row = goal ? [1, a.line, 1, a.todo] : (id === 'skip' && go4) || (id === 'inlaw' && /빠질까/.test(q)) ? [-S[id][0], ...S[id].slice(1)] : S[id], n = Counsel.nums(q), blind = id === 'any' && !goal && !light(q), heavy = !!row[2] || blind || !light(q) || PROP.test(q) || ans.door > 0 || (id === 'any' && ans.key === 1), g = Ipan.read(birth, id === 'any' && goal ? 'job' : id, heavy, now), shut = ['smoke', 'drink', 'law', 'invest', 'part', 'debtin', 'bet', 'sign', 'wrong', 'police', 'scam'].includes(id);
+    const sap = { lean: row[0], say: typeof row[1] === 'function' ? row[1](n) : row[1], did: goal ? null : DID[id] || null }, ip = g ? { lean: shut || back ? 0 : g.lean, say: g.say + (shut ? ' 때만 보시고, 이 일은 이판으로 정하지 마세요.' : ''), g } : { lean: 0, none: true, say: '' };
+    /* 다 못 알아들은 글이면 점수도 할 일도 내기 전에, 위험한 일인지부터 여쭌다 */
+    /* 이 다섯은 손님이 쓴 말끝을 뒤집어 답하지 않는다. 「도박을 끊을까」에 「끊지 마세요」가 되기 때문이다 */
+    if (FIX[id]) { sap.pick = '셈하지 않는다'; delete ip.g; ip.none = true; ip.say = ''; ip.pick = '안 본다'; return { kind: 'ok', q, id, sap, ip, fixed: true, same: false, win: '', go: 0, so: FIX[id], todo: row[3] }; }
+    if (ans.safe == null && !SHUT.includes(id) && (ans.odd || !open(q))) { sap.lean = ip.lean = 0; sap.pick = '먼저 여쭌다'; sap.say = '적으신 사정을 제가 다 알아듣지 못했습니다. 위험한 일이 아닌지부터 확인하고 셈하겠습니다.'; if (g) ip.say = '위험한 일이 아닌 것을 확인한 뒤에 봅니다.'; ip.pick = g ? '기다린다' : ''; return { kind: 'ok', q, id, sap, ip, hold: true, same: false, win: '', go: 0, so: '몸이 아프거나, 다치거나, 누가 위험한 일입니까?', todo: '그렇다면 셈하지 말고 바로 전화하세요. 몸은 119, 폭력은 112, 죽고 싶다는 말이 있었으면 109입니다.' }; }
     /* 「짜장면이냐 짬뽕이냐」처럼 둘 중 하나를 고르는 물음 */
     const two = id === 'any' && !/말까|말지/.test(q) && st.options.length === 2 && st.options.every(o => o && !/^안 /.test(o)) ? st.options : null;
+    if (two && blind) { sap.lean = 0; sap.say = '제가 잘 모르는 고민이라 어느 쪽이라고 고르지 않겠습니다.'; if (g) { ip.lean = 0; ip.say = `${g.who}. ${g.line2} 때만 보세요. 이 일은 이판으로 정하지 않습니다.`; } return { kind: 'ok', q, id, two, sap, ip, same: false, win: '', go: 0, so: '급히 정하지 마세요. 틀렸을 때 잃는 것이 적은 일에만 한쪽을 골라 드립니다.', todo: '「하나를 할까 말까」로 바꿔 다시 물어보시면 하나씩 따져 드립니다.' }; }
     if (two && !g) return { kind: 'ok', q, id, two, sap: { lean: 0, did: null, say: '어느 쪽이든 잃을 것이 적습니다. 오래 고민하는 값이 더 비쌉니다.' }, ip, same: false, win: '', go: 0, so: '아무 쪽이나 빨리 고르세요.', todo: '먼저 떠오른 쪽으로 바로 정하세요.' };
-    if (two) { sap.lean = 0; sap.say = '어느 쪽이든 잃을 것이 적습니다. 오래 고민하는 값이 더 비쌉니다.'; const w = two[ip.lean > 0 ? 0 : 1]; ip.pick = w; ip.say = `${g.who}. ${g.line2} ${ip.lean > 0 ? '때가 밀 때는 먼저 떠오른 쪽입니다.' : '때가 거스를 때는 나중에 떠오른 쪽입니다.'}`; return { kind: 'ok', q, id, two, sap, ip, same: false, win: 'ip', go: 1, so: `${w}. 되돌릴 수 있는 일은 이판이 이깁니다.`, todo: '정하셨으면 바로 하세요.' }; }
-    const o = goal ? null : Order.order(q), yes = o ? o.yesP : '하세요', no = o ? o.noP : '하지 마세요'; for (const v of [sap, ip]) if (o && v.lean) v.pick = v.lean > 0 ? o.yes : o.no;
-    const heavy = !!row[2], same = !!g && !shut && sap.lean === ip.lean, win = same || !g ? '' : heavy || shut ? 'sap' : 'ip', go = heavy || same || !g || shut ? sap.lean : ip.lean;
-    const rule = !g ? '' : id === 'law' || id === 'invest' ? '이 일은 이판으로 정하지 않습니다.' : goal ? '숫자가 있는 일은 사판이 이깁니다.' : heavy ? '되돌리기 어려운 일은 사판이 이깁니다.' : '되돌릴 수 있는 일은 이판이 이깁니다.';
-    const so = same ? (go > 0 ? `둘이 같은 말입니다. ${yes}.` : `둘이 같은 말입니다. 지금은 ${no}.`) : `${go > 0 ? yes : go < 0 ? `${heavy ? '지금은' : '오늘은'} ${no}` : id === 'law' ? '기한부터 확인하세요' : '급히 정하지 마세요'}. ${rule}`.trim();
-    const later = /오늘|지금|점심|저녁/.test(q) ? '한 시간 뒤에도 마음이 같은지 보세요.' : '하루 재우고 내일 다시 물어보세요.';
-    const own = row[3] || (id === 'any' ? '' : a && a.todo), todo = id === 'skip' && go ? (go > 0 ? '못 간다는 한 줄을 지금 미리 보내세요.' : '한 시간만 있다가 나온다고 미리 말해 두세요.') : win === 'ip' ? (go > 0 ? '가장 작게 한 번만 해 보세요.' : later) : own || (go > 0 ? '오늘 안에 첫 한 걸음만 떼세요.' : later);
-    return { kind: 'ok', q, id, sap, ip, same, win, go, so, todo };
+    if (two) { sap.lean = 0; sap.say = '어느 쪽이든 잃을 것이 적습니다. 오래 고민하는 값이 더 비쌉니다.'; const w = two[ip.lean > 0 ? 0 : 1].replace(/[「」]/g, '').replace(/\s+[가-힣]+까$/, ''); ip.pick = w; ip.say = `${g.who}. ${g.line2} ${ip.lean > 0 ? '때가 밀 때는 먼저 떠오른 쪽입니다.' : '때가 거스를 때는 나중에 떠오른 쪽입니다.'}`; return { kind: 'ok', q, id, two, sap, ip, same: false, win: 'ip', go: 1, so: `${w}. 되돌릴 수 있는 일은 이판이 이깁니다.`, todo: '정하셨으면 바로 하세요.' }; }
+    const o = goal ? null : Order.order(q), yes = o ? o.yesP : '하세요', no = o ? o.noP : '하지 마세요', fn = goal || shut && id !== 'invest' ? null : Func.run(id, ans, { w, prior: blind ? 0 : row[0], heavy });
+    if (fn) { sap.lean = id === 'invest' && fn.lean > 0 ? 0 : fn.lean; if (fn.line) sap.say = fn.line; if (fn.out) sap.say = '꼭 지키고 싶은 것과 어긋난다고 하셨습니다. 그런 일은 셈이 좋아도 고를 것에서 뺍니다.'; if (blind && ans.key == null) sap.say = '제가 잘 모르는 고민입니다. 아래 물음에 답해 주셔야 셈할 수 있습니다.'; }
+    for (const v of [sap, ip]) if (o && v.lean) v.pick = v.lean > 0 ? o.yes : o.no;
+    const same = !!g && !shut && !(fn && heavy && ans.key === 1 && sap.lean > 0) && !!sap.lean && sap.lean === ip.lean, even = !!fn && !sap.lean && !shut && fn.known > 2, win = same || !g ? '' : shut ? 'sap' : heavy ? 'sap' : 'ip', snag = !!fn && heavy && ans.key === 1 && sap.lean > 0, go = snag ? 0 : win === 'ip' ? ip.lean : sap.lean, band = fn ? fn.band : '';
+    if (snag) sap.pick = '아직 아니다';
+    const rule = !g ? '' : shut ? '이 일은 이판으로 정하지 않습니다.' : goal ? '숫자가 있는 일은 사판이 이깁니다.' : heavy ? '되돌리기 어려운 일은 사판이 이깁니다.' : '되돌릴 수 있는 일은 이판이 이깁니다.';
+    const cmd = go > 0 ? yes : no, later = /오늘|지금|점심|저녁/.test(q) ? '한 시간 뒤에도 마음이 같은지 보세요.' : '하루 재우고 내일 다시 재 보세요.';
+    if (band === 'stop') return { kind: 'ok', q, id, sap, ip, fn, heavy, same: false, win: 'stop', go: 0, rule: '', so: fn.coup ? '오늘은 정하지 마세요. 지금은 마음이 판단을 대신하고 있습니다.' : '오늘은 정하지 마세요. 지금은 판단이 흐려지기 쉬운 때입니다.', todo: '지금 마음을 한 줄 적어 두고, 하루 뒤 이 화면에서 다시 재 보세요.' };
+    let so = id === 'law' ? '기한부터 확인하세요.' : id === 'police' ? '먼저 132번에 물어보고 정하세요.' : id === 'part' ? '이 일은 제가 정하지 않습니다. 안전과 살 길부터 보세요.' : snag ? '셈은 하는 쪽이지만, 걸리는 것이 하나 남았습니다. 그것부터 푸세요.' : !go ? (id === 'invest' && fn.lean > 0 ? '잃어도 되는 만큼만 스스로 정하세요. 무엇을 언제 살지는 제가 고르지 않습니다.' : even ? '셈이 팽팽합니다. 급히 정하지 마세요.' : '급히 정하지 마세요.') : same ? `둘이 같은 말입니다. ${go > 0 ? '' : '지금은 '}${cmd}.` : `${go > 0 ? '' : !heavy && /오늘|회식|점심|저녁/.test(q) ? '오늘은 ' : SHUT.includes(id) ? '' : '지금은 '}${cmd}.`;
+    /* 무거운 일은 마음과 급함을 듣기 전에는 하라고 못 박지 않는다 */
+    const early = !!fn && heavy && go > 0 && !fn.set; if (early) so = `지금까지는 「${o ? o.yes : '해라'}」 쪽입니다. 아직 못 박지는 않겠습니다. 마음과 급함까지 말씀해 주세요.`;
+    /* 모르는 고민은 점수가 높아도 하라고 하지 않는다 */
+    const soft = !!fn && go > 0 && (blind || id === 'big' || (id !== 'any' && !row[2] && !plain(q)));
+    if (goal) so = '한꺼번에 말고, 사판이 셈한 크기로 쪼개서 시작하세요.';
+    if (soft && fn.set) so = `들은 것만으로는 「${o ? o.yes : '해라'}」 쪽입니다. 다만 제가 다 모르는 사정이 있으니, 이 일을 아는 한 분께 보여 드리고 정하세요.`;
+    if (go && band === 'note') so = `아직 정하지 말고 적어만 두세요. 지금 셈은 「${go > 0 ? (o ? o.yes : '해라') : (o ? o.no : '말아라')}」 쪽입니다.`; else if (go && band === 'wait') so += ' 다만 하루 재우고 한 번 더 재 보세요.';
+    const own = go > 0 && ['buy', 'kid', 'noise', 'wait'].includes(id) ? '' : row[3] || (id === 'any' ? '' : a && a.todo), todo = band === 'note' || (band === 'wait' && heavy) ? '이 고민은 이 기기에 적어 뒀습니다. 내일 다시 열어 마음과 급함만 다시 재 보세요.' : id === 'skip' && go ? ((go > 0) !== go4 ? '못 간다는 한 줄을 지금 미리 보내세요.' : '한 시간만 있다가 나온다고 미리 말해 두세요.') : win === 'ip' ? (go > 0 ? '가장 작게 한 번만 해 보세요.' : later) : own || (go > 0 ? '오늘 안에 첫 한 걸음만 떼세요.' : later);
+    return { kind: 'ok', q, id, sap, ip, fn, heavy, same, win, go, so: `${so} ${same || band === 'note' || snag || early || soft || goal ? '' : rule}`.trim(), todo };
   }
+  /* 손님이 더 적은 말. 위험한 말이면 그것부터 알리고, 아니면 알아들은 칸만 채운다 */
+  function hear(text, id) { const bar = gate(text); if (bar) return bar; const a = Func.hear(text), sleep = a.sleep; delete a.sleep; if (sleep != null && Func.cell(id, 'base').q === Func.SLEEP.q) a.base = sleep; return { kind: 'ok', ans: a }; }
+  const pt = v => Math.round(v * 100);
   const word = v => v.pick || (v.lean > 0 ? '해라' : v.lean < 0 ? '말아라' : v.g ? '때만 본다' : '따져 봐라');
-  const card = x => `${x.q}\n\n사판: ${word(x.sap)}. ${x.sap.say}\n${x.ip.none ? '' : `이판(내 사주): ${word(x.ip)}. ${x.two || !x.ip.g.w ? x.ip.g.line2 : x.ip.g.seatLine + '.'}\n`}\n그래서: ${x.so}\n오늘 할 일: ${x.todo}`;
-  return { ask, word, card, DID, S };
+  const card = x => `${x.q}\n\n사판: ${word(x.sap)}${x.fn && x.fn.known ? ` (한다 ${pt(x.fn.yes)}, 안 한다 ${pt(x.fn.no)})` : ''}. ${x.sap.say}\n${x.ip.none ? '' : `이판(내 사주): ${word(x.ip)}. ${x.two || !x.ip.g.w ? x.ip.g.line2 : x.ip.g.seatLine + '.'}\n`}\n그래서: ${x.so}\n오늘 할 일: ${x.todo}`;
+  return { ask, gate, word, card, hear, pt, DID, S };
 });

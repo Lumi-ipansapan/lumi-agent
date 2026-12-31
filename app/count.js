@@ -19,8 +19,10 @@
     const x = read(); if (!here || !x || x.off) return ''; const d = dayOf(now), k = !press ? (x.gopen ? '' : 'gopen') : !x.gfirst ? 'gfirst' : x.gfirst !== d && !x.gback ? 'gback' : ''; if (!k) return '';
     if (!write({ ...x, [k]: d })) return ''; const name = 'go-' + k.slice(1); if (!(await ping(name))) { const y = read() || {}; delete y[k]; write(y); return ''; } return name;
   }
+  /* 이판사판 화면(pan/)만 따로 센다: pan-first, pan-back. 기기 수이지 사람 수가 아니다 */
+  async function pan(now = new Date()) { const x = read(); if (!here || !x || x.off || x.pback) return ''; const d = dayOf(now), k = !x.pfirst ? 'pfirst' : x.pfirst !== d ? 'pback' : ''; if (!k || !write({ ...x, [k]: d })) return ''; const name = 'pan-' + k.slice(1); if (!(await ping(name))) { const y = read() || {}; delete y[k]; write(y); return ''; } return name; }
   /* 되묻는 꼴 둘을 손님에게 반반 보여 드리고, 어느 쪽 분이 더 다시 오시는지 센다. 세지 않는 자리에서는 늘 w */
   function arm() { const x = read(); if (!here || !x || x.off) return 'w'; if (!x.arm) { x.arm = (root.Math || Math).random() < 0.5 ? 'w' : 'q'; if (!write(x)) return 'w'; } return x.arm; }
   const set = on => { const x = read() || {}; if (on) delete x.off; else x.off = 1; write(x); };
-  return { used, go, set, arm, here, on: () => here && !!read() && !read().off };
+  return { used, go, pan, set, arm, here, on: () => here && !!read() && !read().off };
 });
