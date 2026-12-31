@@ -1,0 +1,118 @@
+name: "예측 내기 / Make your forecast (1 min)"
+description: "물음 열 개에 확률을 고르세요. 무료, 상금 없음. / Pick a probability for 10 questions. Free, no prizes."
+title: "[FORECAST] 2027-opening"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **마감 2027년 03월 20일 00시 (한국 시각) / Deadline 2027-03-19 15:00 UTC**
+        5개 이상 고르면 됩니다. 반반은 0점, 자신 있게 맞히면 크게 얻고 자신 있게 틀리면 크게 잃습니다.
+        Answer at least 5. A toss-up scores 0. Confident and right wins big, confident and wrong loses big.
+        생일이나 이름, 연락처는 적지 마세요. / Do not post birthdays, names or contact details.
+  - type: dropdown
+    id: q1
+    attributes:
+      label: "Q1. 메이저리그 정규시즌 경기가 3월 31일(미국 날짜)까지 한 경기라도 열린다 / At least one MLB regular-season game is played by March 31 (US date)"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q2
+    attributes:
+      label: "Q2. 3월 20일 한국 프로야구 개막전에서 LG가 한화를 이긴다 / LG Twins beat Hanwha Eagles on KBO opening day, March 20"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q3
+    attributes:
+      label: "Q3. 3월 20일 개막 다섯 경기 가운데 홈 팀이 세 번 이상 이긴다 / Home teams win 3 or more of the 5 KBO opening-day games, March 20"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q4
+    attributes:
+      label: "Q4. 3월 20일 개막 다섯 경기의 점수를 모두 더하면 50점 이상이다 / The 5 KBO opening-day games produce 50 or more total runs"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q5
+    attributes:
+      label: "Q5. 이정후의 4월 OPS가 0.721보다 높다 / Jung Hoo Lee's April OPS is above .721"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q6
+    attributes:
+      label: "Q6. 김하성의 4월 OPS가 0.625보다 높다 / Ha-Seong Kim's April OPS is above .625"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q7
+    attributes:
+      label: "Q7. 김혜성의 4월 OPS가 0.691보다 높다 / Hyeseong Kim's April OPS is above .691"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q8
+    attributes:
+      label: "Q8. 오타니의 4월 OPS가 0.951보다 높다 / Shohei Ohtani's April OPS is above .951"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q9
+    attributes:
+      label: "Q9. 저지의 4월 OPS가 1.048보다 높다 / Aaron Judge's April OPS is above 1.048"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: dropdown
+    id: q10
+    attributes:
+      label: "Q10. 서울의 낮 기온이 4월 안에 28도를 한 번이라도 넘는다 / Seoul's daily high goes above 28°C at least once in April"
+      options:
+        - "10% 거의 아니다 / Very unlikely"
+        - "30% 아닐 듯 / Unlikely"
+        - "50% 반반 / Toss-up"
+        - "70% 그럴 듯 / Likely"
+        - "90% 거의 그렇다 / Very likely"
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "확인 / Confirm"
+      options:
+        - label: "깃허브 아이디가 순위에 보이는 것을 압니다. / My GitHub username may appear on the public leaderboard."
+          required: true

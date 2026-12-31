@@ -1,0 +1,34 @@
+name: Forecast arena
+on:
+  issues:
+    types: [opened, edited]
+  schedule:
+    - cron: '23 3 4 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  receipt:
+    if: github.event_name == 'issues' && startsWith(github.event.issue.title, '[FORECAST]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    concurrency:
+      group: arena-${{ github.event.issue.number }}
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 arena/arena.py receipt
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  board:
+    if: github.event_name != 'issues'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - run: python3 arena/arena.py board >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

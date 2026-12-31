@@ -1,0 +1,12 @@
+[
+{"q": 1, "ko": "메이저리그 정규시즌 경기가 3월 31일(미국 날짜)까지 한 경기라도 열린다", "en": "At least one MLB regular-season game is played by March 31 (US date)", "source": "mlb.com", "house": "none", "rule": "미국 동부 날짜로 3월 31일까지 정규시즌 경기가 공식 기록으로 끝나면 O. 결정: statsapi.mlb.com"},
+{"q": 2, "ko": "3월 20일 한국 프로야구 개막전에서 LG가 한화를 이긴다", "en": "LG Twins beat Hanwha Eagles on KBO opening day, March 20", "source": "news", "house": "none", "rule": "3월 20일에 정식 경기로 끝난 결과. 비김은 X, 그날 안 끝나면 뺌. 결정: koreabaseball.com 공식 결과(사람이 봄)"},
+{"q": 3, "ko": "3월 20일 개막 다섯 경기 가운데 홈 팀이 세 번 이상 이긴다", "en": "Home teams win 3 or more of the 5 KBO opening-day games, March 20", "source": "news", "house": "none", "rule": "다섯 경기가 모두 3월 20일에 정식 경기로 끝나야 셈. 하나라도 빠지면 뺌. 비김은 이긴 것이 아님. 결정: koreabaseball.com"},
+{"q": 4, "ko": "3월 20일 개막 다섯 경기의 점수를 모두 더하면 50점 이상이다", "en": "The 5 KBO opening-day games produce 50 or more total runs", "source": "news", "house": "none", "rule": "3번과 같은 조건"},
+{"q": 5, "ko": "이정후의 4월 OPS가 0.721보다 높다", "en": "Jung Hoo Lee's April OPS is above .721", "source": "mlb.com", "house": "808982", "rule": "미국 날짜 4월 1~30일의 정규시즌 OPS. 40타석 미만이면 뺌. 소수 셋째 자리까지 견주고 같으면 X. 5월 3일에 받은 statsapi.mlb.com 값으로 정하고 뒤에 고쳐져도 안 바꿈"},
+{"q": 6, "ko": "김하성의 4월 OPS가 0.625보다 높다", "en": "Ha-Seong Kim's April OPS is above .625", "source": "mlb.com", "house": "673490", "rule": "미국 날짜 4월 1~30일의 정규시즌 OPS. 40타석 미만이면 뺌. 소수 셋째 자리까지 견주고 같으면 X. 5월 3일에 받은 statsapi.mlb.com 값으로 정하고 뒤에 고쳐져도 안 바꿈"},
+{"q": 7, "ko": "김혜성의 4월 OPS가 0.691보다 높다", "en": "Hyeseong Kim's April OPS is above .691", "source": "mlb.com", "house": "808975", "rule": "미국 날짜 4월 1~30일의 정규시즌 OPS. 40타석 미만이면 뺌. 소수 셋째 자리까지 견주고 같으면 X. 5월 3일에 받은 statsapi.mlb.com 값으로 정하고 뒤에 고쳐져도 안 바꿈"},
+{"q": 8, "ko": "오타니의 4월 OPS가 0.951보다 높다", "en": "Shohei Ohtani's April OPS is above .951", "source": "mlb.com", "house": "660271", "rule": "미국 날짜 4월 1~30일의 정규시즌 OPS. 40타석 미만이면 뺌. 소수 셋째 자리까지 견주고 같으면 X. 5월 3일에 받은 statsapi.mlb.com 값으로 정하고 뒤에 고쳐져도 안 바꿈"},
+{"q": 9, "ko": "저지의 4월 OPS가 1.048보다 높다", "en": "Aaron Judge's April OPS is above 1.048", "source": "mlb.com", "house": "592450", "rule": "미국 날짜 4월 1~30일의 정규시즌 OPS. 40타석 미만이면 뺌. 소수 셋째 자리까지 견주고 같으면 X. 5월 3일에 받은 statsapi.mlb.com 값으로 정하고 뒤에 고쳐져도 안 바꿈"},
+{"q": 10, "ko": "서울의 낮 기온이 4월 안에 28도를 한 번이라도 넘는다", "en": "Seoul's daily high goes above 28°C at least once in April", "source": "weather.go.kr", "house": "none", "rule": "서울 관측소(108번) 일 최고기온이 28.0도보다 높은 날이 4월 1~30일에 하루라도 있으면 O. 28.0도는 X. 결정: 기상청"}
+]

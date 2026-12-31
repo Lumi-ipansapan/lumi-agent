@@ -1,0 +1,9 @@
+{
+ "open": false,
+ "pack": "2027-opening",
+ "closes": "2027-03-19T15:00:00Z",
+ "min_account_days": 30,
+ "min_answers": 5,
+ "board_issue": null,
+ "house_sha256": null
+}
