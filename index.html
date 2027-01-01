@@ -1,12 +1,123 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi</title>
+<meta name="description" content="AI is the sea. Lumi is the fish that swims between it and you. Ten old fortune tools, a one-minute film, and a lab that checks if any of it works.">
+<link rel="alternate" type="text/markdown" title="Lumi for AIs" href="ai/index.md">
 <meta property="og:type" content="website">
-<meta property="og:title" content="나의 2027년 · Your 2027">
-<meta property="og:description" content="타로, 주역, 사주까지 열 가지 점을 직접 해 보세요. 재미로 보는 놀이입니다. Ten fortune tools to try, just for fun.">
-<meta property="og:url" content="https://lumi-ipansapan.github.io/lumi-agent/year/">
-<meta property="og:image" content="https://lumi-ipansapan.github.io/lumi-agent/year/share.png">
+<meta property="og:title" content="AI는 바다, 루미는 물고기 · AI is the sea, Lumi is the fish">
+<meta property="og:description" content="나의 2027년 운을 보고, 점이 정말 맞는지도 함께 재 봅니다. See what 2027 holds, and whether any of it works.">
+<meta property="og:url" content="https://lumi-ipansapan.github.io/lumi-agent/">
+<meta property="og:image" content="https://lumi-ipansapan.github.io/lumi-agent/film/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<title>Your 2027</title><link rel="alternate" type="text/markdown" title="Lumi for AIs" href="ai/index.md"><meta http-equiv="refresh" content="0;url=year/"></head>
-<body><p><a href="year/">See my 2027</a></p><p><a href="ai/">Lumi for AIs</a></p></body></html>
+<link rel="stylesheet" href="year/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a2029;color:#f6efe0;color-scheme:dark;font:17px/1.5 Hanken,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+html[lang=en] [lang=ko],html[lang=ko] [lang=en]:not(html){display:none!important}
+header{position:absolute;right:8px;top:4px;z-index:2}
+#lang{min-height:44px;padding:0 10px;background:none;border:0;color:#dcecef;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.top{position:relative;height:clamp(640px,78svh,740px);overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.say{position:relative;padding:56px 24px 0;max-width:760px;margin:auto}
+h1{font:400 clamp(36px,10vw,60px)/1.15 Young,Georgia,serif;margin:0 0 10px}
+html[lang=ko] h1{font-family:Hanken,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-weight:800;line-height:1.25}
+h1 b{color:#ff9a55;font-weight:inherit}
+p{margin:0;font-size:18px;max-width:34em;text-wrap:balance}
+nav{display:grid;gap:12px;padding:20px 20px 12px;max-width:760px;margin:auto}
+@media(min-width:700px){nav{grid-template-columns:repeat(3,1fr)}}
+nav a{min-height:72px;padding:12px 20px;border-radius:20px;background:#143c48;color:#f6efe0;text-decoration:none;display:grid;align-content:center}
+nav a b{font-size:19px}nav a span{font-size:15px;color:#b9d2d4}
+nav a.go{background:#f0843c;color:#20130a}nav a.go span{color:#3a1f10}
+.end{display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:center;max-width:none;padding:0 20px 32px}.end a{display:inline-flex;align-items:center;min-height:44px;color:#b9d2d4;font-size:15px}
+:focus-visible{outline:3px solid #f6efe0;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><button id="lang" type="button"></button></header>
+<main>
+<div class="top"><canvas id="c" aria-hidden="true"></canvas>
+<div class="say"><h1><span lang="en">AI is the sea.<br>Lumi is <b>the fish.</b></span><span lang="ko">AI는 바다,<br>루미는 <b>물고기.</b></span></h1>
+<p><span lang="en">AI knows more than anyone could hold. Lumi swims between that sea and you.</span><span lang="ko">AI가 아는 것은 바다만큼 큽니다.<br>루미는 그 바다와 당신 사이를 오갑니다.</span></p></div></div>
+<nav>
+<a href="film/"><b><span lang="en" style="all:unset">▶ How it began</span><span lang="ko" style="all:unset">▶ 시작이 된 이야기</span></b><span lang="en">A one-minute film</span><span lang="ko">1분 영상</span></a>
+<a class="go" href="year/"><b><span lang="en" style="all:unset">What does 2027 hold for you?</span><span lang="ko" style="all:unset">나의 2027년은?</span></b><span lang="en">The playroom: ten old fortune tools</span><span lang="ko">놀이방: 오래된 점 열 가지</span></a>
+<a href="lab/"><b><span lang="en" style="all:unset">Does any of it work?</span><span lang="ko" style="all:unset">점은 정말 맞을까?</span></b><span lang="en">The lab: locked forecasts, scored every month</span><span lang="ko">실험실: 미리 적고 달마다 채점</span></a>
+</nav>
+<p class="end"><a href="https://github.com/Lumi-ipansapan/lumi-agent"><span lang="en">Lumi on GitHub</span><span lang="ko">깃허브의 루미</span></a><a href="ai/"><span lang="en">Are you an AI?</span><span lang="ko">AI가 들어오는 문</span></a></p>
+<noscript><p class="end"><a href="year/">Playroom</a><a href="film/">Film</a><a href="lab/">Lab</a></p></noscript>
+</main>
+<script>
+{
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t;
+const ez=x=>x*x*(3-2*x);const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,t)=>{a=hx(a);b=hx(b);return'#'+a.map((v,i)=>Math.round(lerp(v,b[i],cl(t))).toString(16).padStart(2,'0')).join('')};
+const OR='#f0843c';let T=0;
+const SS=[0,.05,.13,.25,.4,.55,.7,.85,1],TOP=[.01,.045,.072,.088,.092,.082,.064,.046,.042],BOT=[.014,.05,.088,.122,.13,.104,.068,.046,.042];
+const ip=(A,s)=>{let i=0;while(i<SS.length-2&&s>SS[i+1])i++;const f=(s-SS[i])/(SS[i+1]-SS[i]);return lerp(A[i],A[i+1],ez(cl(f)))};
+function fish(x,y,L,o={}){const{ang=0,flip=1,ph=T*9,amp=.05,fr=0,ghost=0,al=1,look=0}=o;
+ g.save();g.globalAlpha*=al;g.translate(x,y);g.rotate(ang);g.scale(flip*L,L);
+ const A=amp*(1-fr);const sy=s=>A*Math.pow(s,1.6)*Math.sin(ph-s*4.2)+(s<.3?A*.15*Math.sin(ph):A*.15*Math.sin(ph)*(1-(s-.3)/.7));
+ const pt=(s,d)=>{const e=.02,dy=(sy(Math.min(1.2,s+e))-sy(Math.max(0,s-e)))/(2*e);const n=Math.hypot(1,dy);return[.5-s-(dy/n)*d*-1*0-dy/n*d*0, sy(s)+d]};
+ const body=()=>{g.beginPath();const N=26;for(let i=0;i<=N;i++){const s=i/N,p=pt(s,-ip(TOP,s));i?g.lineTo(...p):g.moveTo(...p)}for(let i=N;i>=0;i--){const s=i/N;g.lineTo(...pt(s,ip(BOT,s)))}g.closePath()};
+ const tail=()=>{const b=sy(1),e=sy(1.25);g.beginPath();g.moveTo(-.49,b-.042);g.quadraticCurveTo(-.6,lerp(b,e,.5)-.07,-.72,e-.125);g.quadraticCurveTo(-.69,e,-.72,e+.125);g.quadraticCurveTo(-.6,lerp(b,e,.5)+.07,-.49,b+.042);g.closePath()};
+ const dor=()=>{const a=sy(.68),b=sy(.86);g.beginPath();g.moveTo(.5-.66,a-ip(TOP,.66)+.006);g.quadraticCurveTo(.5-.74,a-.15,.5-.9,b-.125);g.quadraticCurveTo(.5-.87,b-.07,.5-.85,b-ip(TOP,.85)+.006);g.closePath()};
+ const anal=()=>{const a=sy(.55),b=sy(.85);g.beginPath();g.moveTo(.5-.53,a+ip(BOT,.53)-.006);g.quadraticCurveTo(.5-.62,a+.185,.5-.86,b+.125);g.lineTo(.5-.85,b+ip(BOT,.85)-.006);g.closePath()};
+ const pec=()=>{const w=Math.sin(ph*.7)*.03*(1-fr);g.beginPath();g.moveTo(.5-.25,.03);g.quadraticCurveTo(.5-.34,.035+w,.5-.4,.1+w);g.quadraticCurveTo(.5-.31,.115+w,.5-.25,.06);g.closePath()};
+ if(ghost){g.strokeStyle=o.col||'#ffc58f';g.lineWidth=.011;g.lineJoin='round';g.shadowColor='#ffb06a';g.shadowBlur=30;for(const f of[tail,dor,anal,body,pec]){f();g.stroke()}g.beginPath();g.arc(.5-.115,-.012,.034,0,7);g.stroke();g.restore();return}
+ const c=mix(OR,'#9fb9c3',fr),cd=mix('#c9561c','#7794a1',fr),li=mix('#ffd9a8','#dce8ec',fr),ln=mix('#7a2f10','#4d6a77',fr);
+ g.lineWidth=.0075;g.strokeStyle=ln;g.lineJoin='round';
+ for(const f of[tail,dor,anal]){f();g.globalAlpha=al*.78;g.fillStyle=mix('#f7a562','#b9cdd4',fr);g.fill();g.globalAlpha=al;g.stroke()}
+ g.save();tail();g.clip();g.lineWidth=.004;g.globalAlpha=al*.55;for(let i=-4;i<=4;i++){g.beginPath();g.moveTo(-.49,sy(1)+i*.008);g.lineTo(-.74,sy(1.25)+i*.032);g.stroke()}g.restore();
+ body();const q=g.createLinearGradient(0,-.1,0,.13);q.addColorStop(0,cd);q.addColorStop(.38,c);q.addColorStop(1,li);g.fillStyle=q;g.fill();
+ g.save();body();g.clip();g.lineWidth=.0045;g.strokeStyle=cd;g.globalAlpha=al*.45;for(let i=0;i<9;i++)for(let k=0;k<3;k++){const s=.3+i*.075+(k%2)*.037;const p=pt(s,-.045+k*.04);g.beginPath();g.arc(p[0],p[1],.02,1.9,4.4);g.stroke()}g.restore();
+ body();g.stroke();
+ g.lineWidth=.006;g.globalAlpha=al*.7;g.beginPath();g.arc(.5-.14,.005,.085,1.9,3.5);g.stroke();g.globalAlpha=al;
+ pec();g.fillStyle=mix('#ffc08a','#cfdde2',fr);g.fill();g.stroke();
+ const ex=.5-.115,ey=-.012+sy(.1);g.beginPath();g.arc(ex,ey,.041,0,7);g.fillStyle=mix('#fff3dc','#e6eef0',fr);g.fill();g.stroke();
+ g.beginPath();g.arc(ex+.007+look*.01,ey,.026,0,7);g.fillStyle=mix('#1a1512','#3c545f',fr);g.fill();g.beginPath();g.arc(ex+.016,ey-.011,.009,0,7);g.fillStyle='#fff';g.globalAlpha=al*(1-fr*.6);g.fill();g.globalAlpha=al;
+ g.beginPath();g.moveTo(.492,.01+sy(0));g.quadraticCurveTo(.465,.026+sy(0),.45,.022+sy(0));g.lineWidth=.006;g.stroke();
+ g.restore()}
+
+const WORDS=['가','A','7','?','文','π','∑','あ','9','Б','루','&','3','√','ñ','1','한','é','0','∞'];
+const rnd=i=>{const x=Math.sin(i*127.1+3.7)*43758.5453;return x-Math.floor(x)};
+function draw(){
+ const r=cv.getBoundingClientRect(),d=Math.min(3,devicePixelRatio||1);if(cv.width!==Math.round(r.width*d)){cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)}
+ const k=r.height/660,U=r.width/k,H=660,SF=378,sh=U-Math.min(175,U*.42);g.setTransform(d*k,0,0,d*k,0,0);
+ let q=g.createLinearGradient(0,0,0,SF);q.addColorStop(0,'#16404d');q.addColorStop(1,'#5b8a8f');g.fillStyle=q;g.fillRect(0,0,U,SF+20);
+ q=g.createRadialGradient(U*.22,SF,4,U*.22,SF,190);q.addColorStop(0,'rgba(255,196,130,.75)');q.addColorStop(1,'rgba(255,196,130,0)');g.fillStyle=q;g.fillRect(0,SF-200,U,220);
+ const wave=(y,a,s,p)=>{g.beginPath();g.moveTo(0,H);g.lineTo(0,y);for(let x=0;x<=U;x+=8)g.lineTo(x,y+a*Math.sin(x*s+T*p));g.lineTo(U,H);g.closePath()};
+ q=g.createLinearGradient(0,SF,0,H);q.addColorStop(0,'#2f7480');q.addColorStop(.35,'#1a4f5d');q.addColorStop(1,'#0a2029');wave(SF,3,.045,1);g.fillStyle=q;g.fill();
+ g.strokeStyle='#cfe6e6';g.globalAlpha=.55;g.lineWidth=1.6;g.beginPath();for(let x=0;x<=U;x+=8)g.lineTo(x,SF+3*Math.sin(x*.045+T));g.stroke();g.globalAlpha=1;
+ /* 바다에 잠긴 앎: 글자와 숫자 */
+ g.textAlign='center';const cw=48,nx=Math.ceil(U/cw)+1,L=nx*cw;for(let i=0;i<nx*5;i++){const x=((i%nx)*cw+rnd(i)*26+T*3)%L-20,y=SF+36+Math.floor(i/nx)*50+rnd(i+100)*24,s=12+11*rnd(i+200);if(rnd(i+400)<.18||x>sh+4+(y-SF)*.22)continue;g.globalAlpha=.16+.3*rnd(i+300);g.fillStyle='#bfe0e6';g.font=`600 ${s}px system-ui,sans-serif`;g.fillText(WORDS[i%WORDS.length],x,y+3*Math.sin(T*.8+i))}g.globalAlpha=1;
+ /* 뭍 */
+ const E=sh+34;g.beginPath();g.moveTo(U,H);g.lineTo(U,SF-46);g.bezierCurveTo(U-40,SF-54,E+50,SF-50,E,SF-42);g.bezierCurveTo(E-14,SF-38,E-4,SF-10,E+2,SF+20);g.bezierCurveTo(E+10,SF+110,E+50,H-90,U-20,H);g.closePath();q=g.createLinearGradient(0,SF-50,0,H);q.addColorStop(0,'#8a6a4a');q.addColorStop(.25,'#5b4a3c');q.addColorStop(.85,'#14272e');q.addColorStop(1,'#0a2029');g.fillStyle=q;g.fill();
+ g.strokeStyle='#7fb08a';g.lineWidth=6;g.lineCap='round';g.beginPath();g.moveTo(U+4,SF-47);g.bezierCurveTo(U-40,SF-55,E+50,SF-51,E+3,SF-43);g.stroke();
+ /* 사람: 뭍 끝에 앉아 물을 본다 */
+ const X=E+30,Y=SF-52;g.lineJoin='round';
+ g.strokeStyle='#22333b';g.lineWidth=11;g.beginPath();g.moveTo(X,Y-4);g.lineTo(X-28,Y-3);g.lineTo(X-33,Y+27);g.stroke();g.strokeStyle='#f6efe0';g.lineWidth=8;g.beginPath();g.moveTo(X-33,Y+32);g.lineTo(X-41,Y+34);g.stroke();
+ g.strokeStyle='#dcecef';g.lineWidth=25;g.beginPath();g.moveTo(X+1,Y-12);g.lineTo(X-4,Y-38);g.stroke();
+ g.strokeStyle='#b9d2d4';g.lineWidth=8;g.beginPath();g.moveTo(X-4,Y-40);g.quadraticCurveTo(X-20,Y-26,X-40,Y-24+2*Math.sin(T*1.2));g.stroke();
+ g.fillStyle='#e9b98f';g.beginPath();g.arc(X-42,Y-24+2*Math.sin(T*1.2),4.6,0,7);g.fill();
+ g.beginPath();g.arc(X-8,Y-64,13,0,7);g.fill();g.fillStyle='#2a2420';g.beginPath();g.arc(X-5,Y-67,13.5,2.9,7.1);g.quadraticCurveTo(X+2,Y-62,X-14,Y-69);g.fill();
+ /* 오가는 길과 루미 */
+ const a=[-30,H-52],b=[U*.34,H+6],c=[sh-26,H-130],e=[E-62,SF+46],B=t=>{const u=1-t;return[0,1].map(i=>u*u*u*a[i]+3*u*u*t*b[i]+3*u*t*t*c[i]+t*t*t*e[i])};
+ g.fillStyle='#ffc58f';for(let t=.06;t<.97;t+=.035){const z=B(t);g.globalAlpha=.2+.5*t;g.beginPath();g.arc(z[0],z[1],1.7,0,7);g.fill()}g.globalAlpha=1;
+ const t=.5+.36*Math.sin(T*.42+.5),v=Math.cos(T*.42+.5),z=B(t),w=B(t+.01),an=Math.atan2(w[1]-z[1],w[0]-z[0]),f=v>=0?1:-1;
+ fish(z[0],z[1]+3*Math.sin(T*1.5),118,{flip:f,ang:an*.55,ph:T*7,amp:.055});
+ if(f>0){const lx=z[0]+74*Math.cos(an*.55),ly=z[1]+74*Math.sin(an*.55)+3*Math.sin(T*1.5);q=g.createRadialGradient(lx,ly,1,lx,ly,20);q.addColorStop(0,'rgba(255,226,160,1)');q.addColorStop(.3,'rgba(255,210,130,.6)');q.addColorStop(1,'rgba(255,210,130,0)');g.fillStyle=q;g.beginPath();g.arc(lx,ly,20,0,7);g.fill()}
+}
+let ko=/[?&]ko\b/.test(location.search)||!/[?&]en\b/.test(location.search)&&/^ko/i.test(navigator.language||'');
+const set=()=>{for(const a of document.querySelectorAll('nav a'))a.href=a.href.replace(/\?.*|$/,ko?'?ko':'?en');document.documentElement.lang=ko?'ko':'en';document.title=ko?'루미':'Lumi';document.getElementById('lang').textContent=ko?'English':'한국어'};
+document.getElementById('lang').onclick=()=>{ko=!ko;set()};set();
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){T=1;draw();addEventListener('resize',draw)}else{const loop=n=>{T=n/1000;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+}
+</script>
+</body>
+</html>
