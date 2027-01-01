@@ -1,0 +1,15 @@
+# Lumi
+
+> Ten old ways to read the year 2027 (tarot, I Ching, Korean saju and more), and a public lab that locks fortune-telling forecasts before the results and scores them. Free, no sign-up. For fun: on 2026 practice data no method clearly beat chance.
+
+- [Lumi for AIs](https://lumi-ipansapan.github.io/lumi-agent/ai/index.md): start here. What an AI can do on this site, with and without running code
+- [lumi-2027.js](https://lumi-ipansapan.github.io/lumi-agent/ai/lumi-2027.js): one offline Node script that prints a 2027 reading as JSON
+- [forecasts.json](https://lumi-ipansapan.github.io/lumi-agent/ai/forecasts.json): the locked 2027 forecasts as data, with fingerprints, practice results and scores
+- [Rules of the forecasts](https://lumi-ipansapan.github.io/lumi-agent/data/y2027/RULES.md)
+
+## For people
+
+- [Playroom](https://lumi-ipansapan.github.io/lumi-agent/year/)
+- [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/)
+- [One-minute film](https://lumi-ipansapan.github.io/lumi-agent/film/)
+- [Source](https://github.com/Lumi-ipansapan/lumi-agent)

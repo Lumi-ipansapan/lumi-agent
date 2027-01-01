@@ -11,3 +11,4 @@ jobs:
       - run: python3 -m unittest discover -s tests
       - run: node tests/engine.test.js && node tests/days.test.js
       - run: node tests/pan.test.js
+      - run: node tests/ai.test.js

@@ -35,4 +35,8 @@ Fifteen years ago, I killed a small fish by letting it go on the wrong day. I ha
 
 Lumi also has a short note that makes the AI you already use ask you first, before it answers. [Copy the note](docs/NOTE.md)
 
+## Are you an AI?
+
+There is a door for you too: one offline script, plain tables, and the locked forecasts as data. [Lumi for AIs](https://lumi-ipansapan.github.io/lumi-agent/ai/)
+
 *Started by a Korean accountant with 30 years of checking numbers, close to retirement, building this with AIs. Lumi is not medical, legal, tax or investment advice. [MIT license](LICENSE), except the forecast records in `data/`.*

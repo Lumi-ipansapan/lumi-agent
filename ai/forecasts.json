@@ -1,0 +1,100 @@
+{
+ "name": "Lumi Lab: 2027 forecasts, locked before the results",
+ "updated": "2027-01-01",
+ "page": "https://lumi-ipansapan.github.io/lumi-agent/lab/",
+ "rules": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/RULES.md",
+ "fingerprints": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/LOCK.md",
+ "terms": "Read, check and quote. Not MIT; please do not republish the tables. Not made for betting.",
+ "totals": {
+  "forecasts": 13389,
+  "players": 1139,
+  "open_now": 12334,
+  "opens_after_the_games": 1055
+ },
+ "columns": {
+  "person": "random number, names left out",
+  "month": "4 to 9 = April to September, 0 = whole year",
+  "threshold": "the line the question asks about; empty for All-Star",
+  "stats_says": "chance of yes from age and past results only",
+  "group_average": "one chance for everyone",
+  "saju, zodiac_animal, astrology, numerology, biorhythm, coin": "1 = a good month, -1 = a bad month, 0 = says nothing"
+ },
+ "open_tables": [
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/batters-allstar.csv",
+   "rows": 361,
+   "sha256": "aa1aa576912de508f2201751848e64ba90f152eb445de636c9003c94cc99e6fa",
+   "yes_means": "batter is picked for the 2027 All-Star team"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/batters-month.csv",
+   "rows": 2790,
+   "sha256": "75c6be1e06bbf0029650fd1bcd30626389f315ca09a9405a9a486d15b6e3087a",
+   "yes_means": "batter OPS that month is above threshold"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/batters-plays.csv",
+   "rows": 2790,
+   "sha256": "1932a53133a33c08b590bf48c28df033b5b63cf5e0a422ed65a3930a857f6434",
+   "yes_means": "batter has 40+ plate appearances that month"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/batters-year.csv",
+   "rows": 361,
+   "sha256": "f240c915930635d60789df431cbeb726406ba377ef07fa326649c3c498de2be0",
+   "yes_means": "batter 2027 OPS is above threshold (2026 OPS)"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/pitchers-allstar.csv",
+   "rows": 464,
+   "sha256": "2553cc36da946639c828450168c70e9fccc87386744214258e7b98fb7ed83c10",
+   "yes_means": "pitcher is picked for the 2027 All-Star team"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/pitchers-month.csv",
+   "rows": 2784,
+   "sha256": "9e24b6424186c3de2eb839148742395d6d3f6070898b621736239adca5614dd4",
+   "yes_means": "pitcher ERA that month is below threshold"
+  },
+  {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/open/pitchers-plays.csv",
+   "rows": 2784,
+   "sha256": "d6d59154f9af45059ee17f5d8a4baec9b22694f3d79891997d2bfdc08f6d5093",
+   "yes_means": "pitcher has 8+ innings that month"
+  }
+ ],
+ "extra_tables": {
+  "indian_astrology": {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/second/indian-astrology.csv",
+   "rows": 6392,
+   "sha256": "d2c645952213c47f78d88f42f13af6e4956487515327af0c17aae0714dd5d098",
+   "note": "sixth method, added 12:10 the same day; match by person and month; answered = 0 means it could not tell"
+  },
+  "swapped_birthdays": {
+   "url": "https://lumi-ipansapan.github.io/lumi-agent/data/y2027/second/swapped-birthdays.csv",
+   "rows": 928,
+   "sha256": "07cb98ef2871f745bb42c217cc4a977f5767ec24555aa9ddc07dd6805e16b977",
+   "note": "who borrows whose readings, to see if the real birthday does better"
+  }
+ },
+ "practice_2026": {
+  "note": "Share of yes-or-no picks that were right, on 2026 games already played. 2,487 to 3,785 picks per method. None clearly beat readings taken from shuffled birthdays.",
+  "right_percent": {
+   "past_statistics": 55.8,
+   "astrology": 52.1,
+   "coin": 50.3,
+   "biorhythm": 50.2,
+   "zodiac_animal": 50.1,
+   "i_ching": 50.1,
+   "numerology": 50.0,
+   "tarot": 49.0,
+   "saju": 48.5
+  },
+  "source": "https://lumi-ipansapan.github.io/lumi-agent/docs/MORE.md"
+ },
+ "scores": [],
+ "scores_note": "Empty until the first scoring.",
+ "first_scores": "2027-02-03",
+ "verdict": "2028-01",
+ "visiting_ai_forecasts": "not open yet"
+}
