@@ -3,7 +3,7 @@
 A fingerprint (SHA-256) changes completely if even one letter of a file changes. Same fingerprint, same file.
 지문(SHA-256)은 파일의 글자 하나만 바뀌어도 통째로 달라진다. 지문이 같으면 같은 파일이다.
 
-**Check it yourself / 직접 맞대 보기:** press the button at [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), or run `sha256sum open/*.csv`.
+**Check it yourself / 직접 맞대 보기:** press the button at [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), or run `sha256sum open/*.csv second/*.csv`.
 
 **What this proves, and what it doesn't.** It shows the files haven't changed since this page went up on GitHub on January 1, 2027. We say we locked the original files between 08:09 and 08:16 that morning, Korea time. For those hours you only have our word.
 **무엇을 보여 주고 무엇은 못 보여 주나.** 이 글이 2027년 1월 1일 깃허브에 올라온 뒤로 파일이 안 바뀌었음을 보여 준다. 원본을 그날 아침 08:09부터 08:16 사이(한국 시각)에 잠갔다는 것은 우리의 말이다.
@@ -22,6 +22,18 @@ Cut from the locked files at about noon the same day. Names were replaced with r
 | [pitchers-allstar.csv](open/pitchers-allstar.csv) | 464 | `2553cc36da946639c828450168c70e9fccc87386744214258e7b98fb7ed83c10` |
 | [pitchers-month.csv](open/pitchers-month.csv) | 2,784 | `9e24b6424186c3de2eb839148742395d6d3f6070898b621736239adca5614dd4` |
 | [pitchers-plays.csv](open/pitchers-plays.csv) | 2,784 | `d6d59154f9af45059ee17f5d8a4baec9b22694f3d79891997d2bfdc08f6d5093` |
+
+## Second lock: Indian astrology / 둘째 잠금: 인도 점성술
+
+We added one more method, Indian astrology, at 12:10 that day, Korea time. It answers the same questions. The first lock was not touched. Its rules and the fingerprints of the full files are in [LOCK2.md](second/LOCK2.md) and [RULES2.md](second/RULES2.md) (Korean). A stricter rule was added at 12:12: [addendum 1](second/RULES2_addendum1.md). As before, the times are our word.
+같은 날 12시 10분(한국 시각)에 점 하나, 인도 점성술을 더했다. 물음은 처음 잠근 것 그대로이고, 첫 잠금은 건드리지 않았다. 규칙과 전체 파일의 지문은 [RULES2.md](second/RULES2.md)와 [LOCK2.md](second/LOCK2.md)에 있다. 12시 12분에 더 까다로운 규칙 하나를 [덧붙였다](second/RULES2_addendum1.md). 잠근 때는 앞과 같이 우리의 말이다.
+
+These two tables are the baseball part, with the same numbers in place of names. / 아래 두 표는 그 가운데 야구만 뽑아, 이름 대신 위와 같은 번호를 넣은 것이다.
+
+| File | Rows | SHA-256 |
+|---|---|---|
+| [indian-astrology.csv](second/indian-astrology.csv) | 6,392 | `d2c645952213c47f78d88f42f13af6e4956487515327af0c17aae0714dd5d098` |
+| [swapped-birthdays.csv](second/swapped-birthdays.csv) | 928 | `07cb98ef2871f745bb42c217cc4a977f5767ec24555aa9ddc07dd6805e16b977` |
 
 ## Football tables, opened after the games / 경기가 끝난 뒤에 열 미식축구 표
 

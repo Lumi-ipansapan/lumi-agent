@@ -13,7 +13,7 @@ Free, no sign-up. Some ways don't ask for a birthday at all. If you enter one, i
 Tarot, I Ching, Plum Blossom numerology, runes, geomancy, saju, Purple Star astrology, Western astrology, Vedic astrology, numerology
 </details>
 
-*For fun and for thinking, not for big decisions. We tested five of the ten on 2026 sports results, and none clearly beat chance. [See all the scores](docs/MORE.md)*
+*For fun and for thinking, not for big decisions. We tested six of the ten on 2026 sports results, and none clearly beat chance. [See all the scores](docs/MORE.md)*
 
 [한국어로 보기](README.ko.md)
 

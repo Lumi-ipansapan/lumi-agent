@@ -2,6 +2,8 @@
 
 [English](RULES.md) · [루미 실험실](https://lumi-ipansapan.github.io/lumi-agent/lab/)
 
+> 같은 날 12시 10분에 인도 점성술을 더해 겨루는 점이 여섯이 되었다. 더한 규칙은 [둘째 잠금의 규칙](second/RULES2.md)과 [덧붙임 1](second/RULES2_addendum1.md)에 있다. 가리는 법은 그 글이 앞선다.
+
 사람마다 물음을 내고, 점치는 법 다섯 가지와 보통 예측과 동전을 나란히 잠근 뒤, 달마다 공개 기록으로 채점한다.
 **돈을 거는 데 쓰라고 만든 것이 아닙니다. 재미와 실험입니다. / Not made for betting.**
 
