@@ -32,7 +32,7 @@ const zchart = () => { const q = moonDay(); return M.ziwei(q.y, q.m, q.d, S.char
 const used = () => { const b = S.birth, q = S.birth.lun || M.lunar(Date.UTC(b.y, b.m - 1, b.d) / DAY, krs()), d = dayf(Date.UTC(b.y, b.m - 1, b.d), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); return `<p class="used">${t('used', { s: d, l: S.l ? `${q.y}년 ${q.leap ? '윤' : ''}${q.m}월 ${q.d}일` : `${q.y}, ${q.leap ? 'leap ' : ''}month ${q.m}, day ${q.d}` })} <button class="link" type="button" id="change">${t('change')}</button></p>`; };
 const poke = k => `<p class="poke">${tx(X.about[k].poke)}</p>`;
 const SITE = 'https://lumi-ipansapan.github.io/lumi-agent/', LAB = SITE + 'lab/';
-function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'jyotish', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
+function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'jyotish', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}${S.l ? '?ko' : '?en'}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
 
 const home = () => sec('hero', `${A.hero(SITE + 'film/fish.webp')}<h1>${t('title')}</h1><p>${t('lead')}</p><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
 
@@ -128,7 +128,7 @@ function test(k) {
   }
   const q = S.test[k]; if (q.pairs.length < 3) return '';
   const p = q.pairs[q.at], n = U.test_k[S.l][k], T = (x, v) => josa(t(x, { k: n, ...v }));
-  return `<section id="test" data-k="${k}"><h2>${T('test_h')}</h2><p>${T('test_p')}</p>${k === 'saju' ? '' : `<p class="note">${t('test_r_' + k)}</p>`}<p aria-live="polite">${q.said ? T(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${T('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}">${t('lab_b')}</a>`}</section>`;
+  return `<section id="test" data-k="${k}"><h2>${T('test_h')}</h2><p>${T('test_p')}</p>${k === 'saju' ? '' : `<p class="note">${t('test_r_' + k)}</p>`}<p aria-live="polite">${q.said ? T(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${T('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}${S.l ? '?ko' : '?en'}">${t('lab_b')}</a>`}</section>`;
 }
 
 /* ---- 별자리 ---- */
@@ -299,7 +299,7 @@ function draw(top) {
   const q = S.l ? '?ko' : '?en'; $('#nav').innerHTML = `<a href="${SITE}${q}"><img src="${SITE}film/fish.webp" width="443" height="132" alt="Lumi"></a><a href="${SITE}film/${q}">${t('nav_f')}</a><a href="${SITE}year/${q}" id="room" ${S.view === 'home' ? 'aria-current="page"' : 'aria-current="true"'}>${t('nav_y')}</a><a href="${LAB}${q}">${t('nav_l')}</a><button id="lang" type="button">${S.l ? 'English' : '한국어'}</button>`;
   $('#home').textContent = t('home'); $('#home').hidden = S.view === 'home';
   $('#main').innerHTML = needs[S.view] && (!S.chart || S.birth.dateOnly && S.view !== 'numbers') ? form() : view();
-  $('#foot').innerHTML = `${S.view === 'home' ? `<p><a href="${SITE}film/${S.l ? '?ko' : '?en'}">${t('film')}</a></p>` : ''}<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p>`;
+  $('#foot').innerHTML = `${S.view === 'home' ? `<p><a href="${SITE}film/${S.l ? '?ko' : '?en'}">${t('film')}</a></p>` : ''}<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p><p><a href="${SITE}ai/">${S.l ? 'AI가 들어오는 문' : 'Are you an AI? Come in here'}</a></p>`;
   if (top) scrollTo(0, 0); picture();
 }
 function show(v) { S.view = v; S.want = v; draw(true); const h = '#' + v; if (location.hash !== h) try { history.pushState(null, '', h); } catch { /* 틀 안에서는 안 될 수 있다 */ } }

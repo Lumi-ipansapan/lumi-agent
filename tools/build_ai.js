@@ -10,25 +10,31 @@ const self = {};
 ${SRC.map(rd).join('\n')}
 })();
 ${rd('ai/cli.js')}`;
-function born(cli, y) {
-  const W = ['W', 'B', 'S'], rows = [];
-  for (let t = Date.UTC(y, 0, 1); t < Date.UTC(y + 1, 0, 1); t += 864e5) {
-    const s = new Date(t).toISOString().slice(0, 10), d = new Date(t), { r, unsure } = cli.fromBirth({ y, m: d.getUTCMonth() + 1, d: d.getUTCDate(), h: null, i: null, lun: null, city: null }), v = cli.verdict(r).map(x => x.w), c = k => r[k].map(w => W[w + 1]).join('') + (unsure.includes(k) ? '?' : '');
-    rows.push(`| ${s} | ${v.map(w => W[w + 1]).join('')} | ${['saju', 'jyotish', 'stars', 'numbers'].map(c).join(' | ')} |`);
+const two = n => String(n).padStart(2, '0'), YEARS = Array.from({ length: 107 }, (_, i) => 1920 + i), MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+/* 한 달 한 쪽. 긴 쪽은 AI의 여는 도구가 앞부분만 읽는다(2027-01-01 피클의 시험) */
+function born(cli, y, m) {
+  const W = ['Wait', 'Build', 'Start'], rows = [];
+  for (let d = 1; d <= new Date(Date.UTC(y, m, 0)).getUTCDate(); d++) {
+    const { r, unsure } = cli.fromBirth({ y, m, d, h: null, i: null, lun: null, city: null }), w = a => a.map(x => W[x + 1]).join(', ');
+    rows.push(`| ${y}-${two(m)}-${two(d)} | **${w(cli.verdict(r).map(x => x.w))}** | ${['saju', 'jyotish', 'stars', 'numbers'].map(k => w(r[k]) + (unsure.includes(k) ? ' ?' : '')).join(' | ')} |`);
   }
-  return `# Born in ${y}: what four old methods say about 2027
+  return `# Born in ${MON[m - 1]} ${y}: 2027 in four old readings
 
-Two letters: first half of 2027, then second half. S = Start (begin something new), B = Build (strengthen what you already do), W = Wait (put new things off). "?" = born near the edge of two months or signs, so this one is shaky.
-"Together" counts one vote per method; ties go to saju, then Indian astrology, then Western astrology.
-Dates are the Western calendar, birth hour unknown. With a birth hour and city, every column except numerology could change; the script on the page below does that. For fun: in our 2026 test none of these clearly beat chance. [How to use this](https://lumi-ipansapan.github.io/lumi-agent/ai/index.md)
+Each cell is the first half of 2027, then the second half. Start = begin something new. Build = strengthen what you already do. Wait = put new things off.
 
-| Born | Together | Saju | Indian astrology | Western astrology | Numerology |
+| Born | Lumi's answer | Saju | Indian astrology | Western astrology | Numerology |
 |---|---|---|---|---|---|
 ${rows.join('\n')}
-`;
+
+Lumi's answer counts one vote per method. Ties go to saju, then Indian astrology, then Western astrology. "?" = born near the edge of two months or signs, so this one is shaky.
+
+Western calendar, birth hour unknown. With an hour and a city, every column except numerology could change. For fun: on 2026 sports results none of these clearly beat chance. Not for decisions about health, money or law.
+
+[All of ${y}](./) · [Lumi for AIs](../../)`;
 }
+const bornYear = y => `# Born in ${y}\n\n${MON.map((n, i) => `- [${n} ${y}](${two(i + 1)}.html)`).join('\n')}\n\n[Lumi for AIs](../../)`;
 /* index.md 하나를 고치면 index.html이 따라온다. 아는 꼴만 바꾼다: 제목, 목록, 표, 코드, 굵게, 이음 */
-function page(md) {
+function page(md, title = 'Lumi for AIs', about = 'A door for AI agents: ten ways to read 2027 as one offline script, lookup tables by birth month, and the locked 2027 forecasts as data.', alt = '<link rel="alternate" type="text/markdown" href="index.md">\n') {
   const e = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'), L = s => e(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>');
   const body = md.trim().split('\n\n').map(b => {
     if (b.startsWith('```')) return `<pre>${e(b.replace(/^```\w*\n|\n```$/g, ''))}</pre>`;
@@ -39,18 +45,17 @@ function page(md) {
   }).join('\n');
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lumi for AIs</title>
-<meta name="description" content="A door for AI agents: ten ways to read 2027 as one offline script, lookup tables by birth year, and the locked 2027 forecasts as data.">
-<link rel="alternate" type="text/markdown" href="index.md">
-<style>:root{color-scheme:dark}body{margin:0 auto;max-width:44rem;padding:2rem 1.2rem 4rem;background:#0d1b24;color:#e8eef0;font:17px/1.6 system-ui,sans-serif;overflow-wrap:break-word}h1,h2{line-height:1.25}h2{margin-top:2.4rem}a{color:#ffb27a}pre{background:#071218;padding:1rem;border-radius:8px;overflow-x:auto;font-size:14px}code{font-size:.92em}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border-bottom:1px solid #2b4250;padding:.4rem .8rem .4rem 0;text-align:left;vertical-align:top}</style></head>
+<title>${title}</title>
+<meta name="description" content="${about}">
+${alt}<style>:root{color-scheme:dark}body{margin:0 auto;max-width:44rem;padding:2rem 1.2rem 4rem;background:#0d1b24;color:#e8eef0;font:17px/1.6 system-ui,sans-serif;overflow-wrap:break-word}h1,h2{line-height:1.25}h2{margin-top:2.4rem}a{color:#ffb27a}pre{background:#071218;padding:1rem;border-radius:8px;overflow-x:auto;font-size:14px}code{font-size:.92em}table{border-collapse:collapse;display:block;overflow-x:auto}td,th{border-bottom:1px solid #2b4250;padding:.4rem .8rem .4rem 0;text-align:left;vertical-align:top}</style></head>
 <body>
 ${body}
 </body></html>
 `;
 }
-module.exports = { bundle, born, page };
+const bornPage = (cli, y, m) => { const md = m ? born(cli, y, m) : bornYear(y); return page(md, /^# (.*)/.exec(md)[1], 'What four old methods say about 2027, by birthday. For fun.', ''); };
+module.exports = { bundle, bornPage, page, YEARS };
 if (require.main === module) {
-  fs.writeFileSync(path.join(R, 'ai/lumi-2027.js'), bundle()); const cli = require('../ai/lumi-2027.js'); fs.mkdirSync(path.join(R, 'ai/born'), { recursive: true });
-  fs.writeFileSync(path.join(R, 'ai/index.html'), page(rd('ai/index.md')));
-  for (let y = 1920; y <= 2026; y++) fs.writeFileSync(path.join(R, `ai/born/${y}.md`), born(cli, y));
+  fs.writeFileSync(path.join(R, 'ai/lumi-2027.js'), bundle()); const cli = require('../ai/lumi-2027.js'); fs.writeFileSync(path.join(R, 'ai/index.html'), page(rd('ai/index.md')));
+  for (const y of YEARS) { const d = path.join(R, `ai/born/${y}`); fs.mkdirSync(d, { recursive: true }); fs.writeFileSync(d + '/index.html', bornPage(cli, y)); for (let m = 1; m < 13; m++) fs.writeFileSync(`${d}/${two(m)}.html`, bornPage(cli, y, m)); }
 }
