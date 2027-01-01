@@ -31,7 +31,8 @@ const zchart = () => { const q = moonDay(); return M.ziwei(q.y, q.m, q.d, S.char
 /* 어느 날로 셈했는지 보여 준다. 음력과 양력이 뒤바뀌면 바로 보이게 */
 const used = () => { const b = S.birth, q = S.birth.lun || M.lunar(Date.UTC(b.y, b.m - 1, b.d) / DAY, krs()), d = dayf(Date.UTC(b.y, b.m - 1, b.d), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); return `<p class="used">${t('used', { s: d, l: S.l ? `${q.y}년 ${q.leap ? '윤' : ''}${q.m}월 ${q.d}일` : `${q.y}, ${q.leap ? 'leap ' : ''}month ${q.m}, day ${q.d}` })} <button class="link" type="button" id="change">${t('change')}</button></p>`; };
 const poke = k => `<p class="poke">${tx(X.about[k].poke)}</p>`;
-function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>`); }
+const LAB = 'https://lumi-ipansapan.github.io/lumi-agent/lab/';
+function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
 
 const home = () => sec('hero', `${A.hero()}<h1>${t('title')}</h1><p>${t('lead')}</p><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
 
@@ -118,7 +119,7 @@ function test(c) {
   }
   const q = S.test; if (q.pairs.length < 3) return '';
   const p = q.pairs[q.at];
-  return `<section id="test"><h2>${t('test_h')}</h2><p>${t('test_p')}</p><p aria-live="polite">${q.said ? t(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${t('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="https://lumi-ipansapan.github.io/lumi-agent/lab/">${t('lab_b')}</a>`}</section>`;
+  return `<section id="test"><h2>${t('test_h')}</h2><p>${t('test_p')}</p><p aria-live="polite">${q.said ? t(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${t('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}">${t('lab_b')}</a>`}</section>`;
 }
 
 /* ---- 별자리 ---- */
@@ -193,7 +194,7 @@ function ziwei() {
 function jyotish() {
   const j = jchart(), nk = X.nak[j.nak], L = X.lord[j.lord], sn = S.l ? X.signs[j.sign][1] : `${X.signs[j.sign][0]} (${X.rashi[j.sign]})`;
   return sec('', `<h1>${t('jy_h', { s: sn })}</h1>${poke('jyotish')}<p>${t('jy_p')}</p><div class="nk">${A.door('jyotish')}<div><div class="when">${t('jy_nak', { n: j.nak + 1 })}</div><h2>${tx(nk.n)}</h2><p class="note">${tx(nk.s)}</p><p>${tx(nk.t)}</p></div></div>${j.signNear || j.nakNear ? `<p class="note">${t('jy_near')}</p>` : ''}${used()}`)
-    + sec('mid', `<h2>${t('jy_sky')}</h2><p>${t('jy_w')}</p><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_t[S.l][i]}</span></div><h3>${t('jy_jup', { n: j.jup[i] })}</h3><p>${tx(X.jplace[j.jup[i] - 1])}</p></div>`).join('')}${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_st[S.l][i]}</span></div><h3>${t('jy_sat', { n: j.sat[i] })}</h3><p>${tx(X.sat[j.sat[i] - 1])}</p></div>`).join('')}</div>${j.sade[0] || j.sade[1] ? `<p>${t('sade')}</p>` : ''}<div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(j.halves[i])}</span>`).join('')}</div>`)
+    + sec('mid', `<h2>${t('jy_sky')}</h2><p>${t('jy_w')}</p><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_t[S.l][i]}</span></div><h3>${t('jy_jup', { n: j.jup[i] })}</h3><p>${tx(X.jplace[j.jup[i] - 1])}</p></div>`).join('')}${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_st[S.l][i]}</span></div><h3>${t('jy_sat', { n: j.sat[i] })}</h3><p>${tx(X.sat[j.sat[i] - 1])}</p></div>`).join('')}</div><p class="note">${t('jy_x', { a: j.jup[1], b: j.jup[1] % 12 + 1 })}</p>${j.sade[0] || j.sade[1] ? `<p>${t('sade')}</p>` : ''}<div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(j.halves[i])}</span>`).join('')}</div>`)
     + sec('', `<h2>${t('jy_d')}</h2><p>${t('jy_dp', { p: tx(L.n), y: new Date(j.until).getUTCFullYear() })}</p><p>${tx(L.t)}</p>${S.chart.known ? '' : `<p class="note">${t('jy_dn')}</p>`}`) + path('jyotish') + about('jyotish') + after();
 }
 
