@@ -1,5 +1,7 @@
 /* node tests/engine.test.js : 만세력, 셈, 두 판 맞대기, AI 답 검사. 모두 지어낸 손님이다. */
 'use strict';
+/* 해가 바뀌면 「내년」이 달라져 보기가 틀어진다. 이 시험의 오늘은 2026-12-31 낮으로 못 박는다. */
+const Real = Date, FIX = +new Real(2026, 11, 31, 12); global.Date = class extends Real { constructor(...a) { super(...(a.length ? a : [FIX])); } static now() { return FIX; } };
 const A = require('assert'), S = require('../app/saju.js'), D = require('../app/decide.js'), B = require('../app/brain.js');
 let n = 0; const t = (name, f) => { f(); n++; console.log('ok', name); };
 const born = { y: 1991, m: 11, d: 7, h: 23, i: 40, cal: 'solar', sex: '여', city: '서울' };
