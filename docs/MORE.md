@@ -28,6 +28,8 @@ The last column is what each method scores when we hand its readings to a differ
 
 Astrology's 52.1% looks good on its own: about 5% of its shuffled versions did as well. But with seven methods competing, the luckiest shuffle does that well 29% of the time. So no method clearly beat its shuffled version.
 
+We later ran the same 2026 test on Indian astrology. It didn't beat its shuffled version either (corrected p 0.96 or higher). [Rules, in Korean](../data/y2027/second/RULES2.md)
+
 A method may also say nothing, so each was scored on 2,487 to 3,785 picks. This was a practice run on games already played. Each method was one fixed set of rules, so a loss is a loss for those rules, not for every reader of tarot or saju. The real contest is 2027: we locked the forecasts on January 1, and the first scores come on February 3. See [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), the [rules](../data/y2027/RULES.md) and the [fingerprints](../data/y2027/LOCK.md). In 2027 we don't score tarot or the I Ching, because you have to draw those yourself. The practice data itself is not public yet.
 </details>
 
