@@ -4,7 +4,7 @@
 
 [Read in English](README.md)
 
-[<img src="film/fish.ko.webp" width="270" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](film/fish.ko.mp4)
+[<img src="film/fish-silent.ko.webp" width="270" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](film/fish.ko.mp4)
 
 *1분짜리이고 여기서는 소리가 없습니다. [소리 있는 영상 받기](film/fish.ko.mp4) (5MB)*
 

@@ -4,7 +4,7 @@
 
 [한국어로 읽기](README.ko.md)
 
-[<img src="film/fish.webp" width="270" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](film/fish.mp4)
+[<img src="film/fish-silent.webp" width="270" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](film/fish.mp4)
 
 *One minute, no sound here. [Get the version with sound](film/fish.mp4) (5 MB).*
 
