@@ -1,6 +1,6 @@
 {
 const X = self.TEXT, U = X.ui, E = self.Engine, A = self.ART, I = self.ICHING, M = self.More, $ = q => document.querySelector(q), HOUSE = 'https://github.com/Lumi-ipansapan/lumi-agent';
-const S = { l: /^ko/i.test(navigator.language || '') ? 1 : 0, view: 'home', birth: null, chart: null, tarot: null, toss: null, coins: null, month: null, test: null, plum: null, runes: null, sand: null, want: '', ask: '' };
+const S = { l: /^ko/i.test(navigator.language || '') ? 1 : 0, view: 'home', birth: null, chart: null, tarot: null, toss: null, coins: null, month: null, test: null, plum: null, runes: null, sand: null, want: '', ask: '', seen: {} };
 const t = (k, v) => fill(U[k][S.l], v), fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (_, k) => v[k]) : s, tx = a => a[S.l];
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pill = w => `<span class="pill p${w}">${U.water[S.l][w + 1]}</span>`;
@@ -12,7 +12,9 @@ const SOON = []; // 아직 확인이 안 끝난 방
 const DAY = 864e5, sec = (cls, h) => `<section class="${cls}">${h}</section>`, needs = { saju: 1, ziwei: 1, stars: 1, jyotish: 1, numbers: 1 }, WAYS = ['tarot', 'coins', 'plum', 'runes', 'sand', 'saju', 'ziwei', 'stars', 'jyotish', 'numbers'].filter(k => !SOON.includes(k));
 
 /* ---- 열의 답을 같은 말로 ---- */
-function answers() {
+/* 손님이 실제로 연 방만 센다. 생일 하나로 셈되는 나머지는 손님이 함께 넣자고 할 때만 */
+const answers = () => Object.fromEntries(Object.entries(every()).filter(([k]) => !needs[k] || S.seen[k])), rest = () => Object.keys(every()).filter(k => needs[k] && !S.seen[k]);
+function every() {
   const r = {};
   if (S.tarot && S.tarot.got.length === 3) r.tarot = S.tarot.got.slice(0, 2).map(i => X.cards[i][2]);
   if (S.coins && S.coins.length === 6) { const q = I.read(S.coins); r.coins = [I.H[q.first - 1].w, I.H[q.then - 1].w]; }
@@ -230,7 +232,7 @@ function verdict(r, j) {
 function after() {
   const r = answers(), ks = Object.keys(r); if (!ks.length) return '';
   const V = [0, 1].map(j => verdict(r, j)), all = V.map(x => x.w);
-  return sec('pale', `${ks.length > 2 ? `<h2>${t('all_h', { n: ks.length })}</h2><p class="big"><b>${tx(U.yr[all.join()])} ${tx(U.one[all.join()])}</b></p>${all.includes(-1) ? `<p>${t('nobad')}</p>` : ''}<div class="tl">${[0, 1].map(j => `<p class="row"><span class="when">${U.h[S.l][j]}</span>${pill(all[j])}<b>${V[j].say}</b></p>${V[j].why ? `<p>${V[j].why}</p>` : ''}`).join('')}</div><p class="note">${t('all_p')} ${t('play')}</p>` : `<h2>${t('board_h')}</h2><p>${t('board_p')}</p>`}<div class="board"><span></span><span class="hd">${U.h[S.l][0]}</span><span class="hd">${U.h[S.l][1]}</span>${ks.map(k => `<b>${t('d_' + k)}</b>${r[k].map(pill).join('')}`).join('')}</div>${ks.length < WAYS.length ? `<h3>${t('left')}</h3><div class="chips">${WAYS.filter(k => !r[k]).map(k => `<button class="btn two" type="button" data-go="${k}">${t('d_' + k)}</button>`).join('')}</div>` : ''}<p class="note">${t('coin')}</p>`)
+  return sec('pale', `${ks.length > 2 ? `<h2>${t('all_h', { n: ks.length })}</h2><p class="big"><b>${tx(U.yr[all.join()])} ${tx(U.one[all.join()])}</b></p>${all.includes(-1) ? `<p>${t('nobad')}</p>` : ''}<div class="tl">${[0, 1].map(j => `<p class="row"><span class="when">${U.h[S.l][j]}</span>${pill(all[j])}<b>${V[j].say}</b></p>${V[j].why ? `<p>${V[j].why}</p>` : ''}`).join('')}</div><p class="note">${t('all_p')} ${t('play')}</p>` : ks.length > 1 ? `<h2>${t('board_h')}</h2><p>${t('board_p')}</p>` : `<h2>${t('one_h')}</h2>`}<div class="board"><span></span><span class="hd">${U.h[S.l][0]}</span><span class="hd">${U.h[S.l][1]}</span>${ks.map(k => `<b>${t('d_' + k)}</b>${r[k].map(pill).join('')}`).join('')}</div>${rest().length ? `<div><button class="btn two" type="button" id="add">${t('add', { n: rest().length })}</button></div><p class="note">${t('add_p', { a: list(rest().map(k => t('d_' + k))) })}</p>` : ''}${ks.length < WAYS.length ? `<h3>${t('left')}</h3><div class="chips">${WAYS.filter(k => !r[k]).map(k => `<button class="btn two" type="button" data-go="${k}">${t('d_' + k)}</button>`).join('')}</div>` : ''}<p class="note">${t('coin')}</p>`)
     + sec('pale', `<h2>${t('ask_h')}</h2><label for="ask" style="color:inherit;font-size:17px">${t('ask_p')}</label><textarea id="ask" placeholder="${t('ask_e')}">${esc(S.ask)}</textarea><button class="btn" type="button" id="cai">${t('copy_ai')}</button><p id="cm" role="status"></p>`)
     + sec('', `<h2>${t('share_h')}</h2><img id="shareimg" alt="${esc(shareText())}"><p class="note">${t('share_p')}</p><button class="btn two" type="button" id="csh">${t('share_b')}</button><p id="cs" role="status"></p><details class="how"><summary>${t('how')}</summary>${U.how_t[S.l].map(p => `<p>${p}</p>`).join('')}</details>`);
 }
@@ -247,7 +249,7 @@ function lines() {
 const shareText = () => `${S.l ? '나의 2027년' : 'My 2027'}\n` + lines().map(([k, n, w]) => `${k}: ${n} (${word(w)})`).join('\n') + `\n${t('share_q')}`;
 function aiText() {
   const o = lines().map(([k, n, w]) => `- ${k}: ${n}. ${U.h[S.l][0]}: ${U.water[S.l][w[0] + 1]}, ${U.h[S.l][1]}: ${U.water[S.l][w[1] + 1]}`), c = S.chart;
-  if (c && !S.birth.dateOnly) { const ms = monthsOf(c), g = w => ms.filter(m => m.w === w).map(mname).join(', ') || '-'; o.push(S.l ? `- 사주 여덟 글자: 년 ${c.Y.h} 월 ${c.M.h} 일 ${c.D.h} 시 ${c.T ? c.T.h : '모름'}. 시작할 달: ${g(1)}. 기다릴 달: ${g(-1)}` : `- Saju pillars: year ${c.Y.h}, month ${c.M.h}, day ${c.D.h}, hour ${c.T ? c.T.h : 'unknown'}. Months to start: ${g(1)}. Months to wait: ${g(-1)}`); }
+  if (c && answers().saju) { const ms = monthsOf(c), g = w => ms.filter(m => m.w === w).map(mname).join(', ') || '-'; o.push(S.l ? `- 사주 여덟 글자: 년 ${c.Y.h} 월 ${c.M.h} 일 ${c.D.h} 시 ${c.T ? c.T.h : '모름'}. 시작할 달: ${g(1)}. 기다릴 달: ${g(-1)}` : `- Saju pillars: year ${c.Y.h}, month ${c.M.h}, day ${c.D.h}, hour ${c.T ? c.T.h : 'unknown'}. Months to start: ${g(1)}. Months to wait: ${g(-1)}`); }
   const q = S.ask.trim();
   return S.l ? `올해 정해야 할 일이 있어.\n${q || '(여기에 고민을 적어 주세요)'}\n\n답하기 전에, 내가 무엇을 바라는 것 같은지 한 줄로 말해 줘. 그다음 이 차례로 해 줘.\n1. 내 말이 두 가지 뜻일 수 있으면 둘 다 보여 주고, 어느 쪽인지 물어본 뒤 내 대답을 기다려.\n2. 뜻이 분명해지면, 네 답을 가장 크게 바꿀 사실 하나를 물어보고 왜 중요한지 말한 뒤 내 대답을 기다려. 내가 이미 말한 것은 다시 묻지 말고, 짐작하지도 마.\n3. 그다음 답하고, 얼마나 자신 있는지 말해 줘. 아직 꼭 필요한 사실이 모자라면 결론을 미루고, 무엇이 모자란지 말하고, 자신도 낮춰 줘.\n쉬운 말로 짧게. 정하는 건 나야.\n\n재미로 본 2027년 운세야. 증거가 아니라 거울로만 써 줘. 사실과 다르면 사실이 먼저야.\n${o.join('\n')}\n(시작 = 새 일을 벌이기, 다지기 = 하던 일을 단단히 하기, 기다리기 = 새 일을 미루기)\n\n안전이 먼저야. 누가 위험할 수 있으면 이 형식은 버리고 가까운 긴급 도움부터 알려 줘. 약을 끊으라고 하지 말고, 의사나 변호사가 필요하면 말해 줘. 살 주식이나 상품을 찍어 주지 마.`
     : `I have something to decide this year:\n${q || '(write your question here)'}\n\nBefore you answer, tell me in one line what you think I want. Then go in this order.\n1. If my words could mean two things, show me both, ask which one I mean, and wait for my answer.\n2. Once the meaning is clear, ask me for the one fact that would change your answer most, say why, and wait for my answer. Don't ask for anything I've already told you, and don't guess.\n3. Then answer, and say how sure you are. If a fact you need is still missing, hold off on a conclusion, say what is missing, and be less sure.\nKeep it short and plain. The decision is mine.\n\nHere is a 2027 fortune I drew for fun. Use it as a mirror, not as evidence. If it clashes with facts, facts win.\n${o.join('\n')}\n(Start = begin something new, Build = strengthen what you already do, Wait = put new things off)\n\nSafety comes first. If anyone may be in danger, drop this format and give local emergency help first. Don't tell me to stop a medicine. If I need a doctor or a lawyer, say so. Don't name stocks or products to buy.`;
@@ -276,7 +278,7 @@ async function picture() {
 /* ---- 그리기와 손 ---- */
 const VIEW = { home, tarot, coins, plum, runes, sand, saju, ziwei, stars, jyotish, numbers };
 function view() { // 답이 나온 방은 루미의 답이 맨 위. 뽑기를 권하던 큰 글은 뺀다
-  const k = S.view, h = VIEW[k](); if (k === 'home' || !answers()[k]) return h;
+  const k = S.view; if (needs[k]) S.seen[k] = 1; const h = VIEW[k](); if (k === 'home' || !answers()[k]) return h;
   return answer(k) + (needs[k] ? h : h.replace(/<h1>.*?<\/h1>/, '').replace(U[k + '_p'] ? `<p>${t(k + '_p')}</p>` : '', ''));
 }
 function draw(top) {
@@ -308,7 +310,8 @@ document.addEventListener('click', e => {
   if (b.id === 'toss') { S.toss = [rand(2), rand(2), rand(2)]; S.coins.push(6 + S.toss[0] + S.toss[1] + S.toss[2]); draw(); const q = $('#toss'); if (q) q.focus({ preventScroll: true }); else scrollTo(0, 0); return; }
   if (b.id === 'retoss') { S.coins = S.toss = null; return draw(true); }
   if (b.id === 'sample') { S.draft = null; setBirth({ sample: 1, y: 1990, m: 5, d: 15, h: 14, i: 30, city: cities().find(c => c.n === 'London') }); return draw(true); }
-  if (b.id === 'change') { S.chart = S.birth = null; return draw(true); }
+  if (b.id === 'add') { rest().forEach(k => { S.seen[k] = 1; }); const x = scrollY; draw(); scrollTo(0, x); return; }
+  if (b.id === 'change') { S.chart = S.birth = null; S.seen = {}; return draw(true); }
   if (d.mo) { const x = scrollY; S.month = +d.mo; draw(); scrollTo(0, x); return; }
   if (d.yr) { const q = S.test, p = q.pairs[q.at], w = p[0][1] > p[1][1] ? p[0][0] : p[1][0], ok = +d.yr === w; q.hit += ok; q.said = [ok ? 'hit' : 'miss', w]; q.at++; const x = scrollY; draw(); scrollTo(0, x); return; }
   if (b.id === 'cai') return copy(aiText(), '#cm', 'copied');

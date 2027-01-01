@@ -33,6 +33,7 @@ Object.assign(X.ui, {
   scene: ['These lines only paint the scene. Lumi’s answer on when to start and when to wait is at the top.', '여기는 장면을 그린 이야기입니다. 시작할 때와 기다릴 때를 가른 루미의 답은 맨 위에 있습니다.'],
   meet: ['When 2027 meets you', '2027년이 당신을 만나면'],
   all_h: ['All {n} together, in one answer', '{n}가지를 모은 한 가지 답'], all_p: ['One vote per tool, and the word with the most votes wins. If it ties, Lumi sides with one tool, in an order set in advance, saju first. The counting rule and the order are ours, and being first doesn’t mean it’s more accurate.', '점마다 한 표씩, 가장 많이 나온 말을 골랐습니다. 비기면 미리 정한 차례대로 한 점의 편을 듭니다. 맨 앞은 사주입니다. 세는 법과 차례는 저희가 정했고, 앞에 있다고 더 잘 맞는다는 뜻은 아닙니다.'],
+  one_h: ['Your answer so far', '지금까지 본 점'], add: ['Add {n} more from the same birthday', '같은 생일로 보는 점 {n}가지도 함께 넣기'], add_p: ['{a}. They only go in if you tap this.', '{a}입니다. 이 단추를 눌러야 들어갑니다.'],
   tally: ['{c} of {n} votes', '{n}표 중 {c}표'], tied: ['{a}: tied at {c} each', '{a} {c}표씩 비김'],
   side: ['Lumi goes with {w}, siding with {k}. {y} {k} said: {r}', '루미의 답은 「{w}」입니다. {k}의 편을 듭니다. {y} {k}의 까닭은 이렇습니다. {r}'],
   trust: { // 비겼을 때 편드는 차례와 까닭
