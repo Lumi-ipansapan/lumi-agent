@@ -25,7 +25,7 @@ We don't know, so we're measuring. On January 1, 2027 we wrote down 13,389 fortu
 
 ## Why would a numbers person build this?
 
-[<img src="film/fish-play.webp" width="220" alt="A one-minute film: a small orange fish is let go in a winter river and freezes to death. It ends with the question: How do you know when?">](https://lumi-ipansapan.github.io/lumi-agent/film/?en)
+[<img src="film/fish-play.webp" width="220" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](https://lumi-ipansapan.github.io/lumi-agent/film/?en)
 
 **[▶ Watch the film, with sound](https://lumi-ipansapan.github.io/lumi-agent/film/?en)** (1 minute)
 

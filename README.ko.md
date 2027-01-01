@@ -25,7 +25,7 @@
 
 ## 숫자만 믿던 사람이 왜 이런 걸 만들까요?
 
-[<img src="film/fish-play.ko.webp" width="220" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 죽습니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)
+[<img src="film/fish-play.ko.webp" width="220" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)
 
 **[▶ 눌러서 소리와 함께 보기](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)** (1분)
 
