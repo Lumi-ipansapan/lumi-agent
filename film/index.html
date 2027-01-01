@@ -15,10 +15,12 @@
 *{box-sizing:border-box}
 body{margin:0;background:#0d2831;color:#f6efe0;color-scheme:dark;font:17px/1.5 Hanken,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
 html[lang=en] [lang=ko],html[lang=ko] [lang=en]:not(html){display:none!important}
-header{display:flex;justify-content:flex-end;padding:4px 12px}
-#lang{min-height:44px;background:none;border:0;color:#b9d2d4;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+header{display:flex;align-items:center;gap:2px;padding:6px 12px;background:#0d2831}
+header a,header button{min-height:44px;display:inline-flex;align-items:center;padding:0 8px;background:none;border:0;color:#b9d2d4;font:inherit;font-size:16px;text-decoration:none;cursor:pointer;white-space:nowrap}
+header a[aria-current]{color:#f6efe0;font-weight:700;text-decoration:underline;text-decoration-color:#f0843c;text-decoration-thickness:3px;text-underline-offset:7px}
+header img{width:62px;height:auto;display:block}header button{margin-left:auto;font-size:15px;text-decoration:underline;text-underline-offset:4px}
 main{display:grid;justify-items:center;gap:16px;padding:0 16px 40px}
-.v{position:relative;width:min(100%,420px,calc((100svh - 130px)*9/16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#06171d}
+.v{position:relative;width:min(100%,420px,calc((100svh - 146px)*9/16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#06171d}
 video{width:100%;height:100%;display:block}
 #play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding-top:110%}
 #play[hidden]{display:none}
@@ -32,7 +34,7 @@ p{margin:0}p a{color:#ffb27d;display:inline-block;padding:10px 0}
 </style>
 </head>
 <body>
-<header><button id="lang" type="button"></button></header>
+<header><a href="../"><img src="../film/fish.webp" width="443" height="132" alt="Lumi"></a><a href="../film/" aria-current="page"><span lang="en">Film</span><span lang="ko">영상</span></a><a href="../year/"><span lang="en">Playroom</span><span lang="ko">놀이방</span></a><a href="../lab/"><span lang="en">Lab</span><span lang="ko">실험실</span></a><button id="lang" type="button"></button></header>
 <main>
 <div class="v"><video id="film" playsinline preload="metadata"></video><button id="play" type="button"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" fill="#20130a"/></svg></span></button></div>
 <nav><a href="../year/"><span lang="en">See what 2027 holds for you</span><span lang="ko">나의 2027년 운 보기</span></a><a href="../lab/"><span lang="en">Does it work? Visit Lumi Lab</span><span lang="ko">점은 정말 맞을까? 루미 실험실</span></a></nav>
@@ -43,7 +45,7 @@ p{margin:0}p a{color:#ffb27d;display:inline-block;padding:10px 0}
 const $=i=>document.getElementById(i),v=$('film'),b=$('play'),q=location.search;
 let ko=/[?&]ko\b/.test(q)||!/[?&]en\b/.test(q)&&/^ko/i.test(navigator.language||'');
 const go=()=>v.play().then(()=>{b.hidden=true;v.controls=true});
-function set(){const x=ko?'.ko':'';document.documentElement.lang=ko?'ko':'en';document.title=ko?'송사리와 겨울 강':'The fish and the winter river';$('lang').textContent=ko?'English':'한국어';b.setAttribute('aria-label',ko?'소리와 함께 보기':'Play with sound');v.controls=false;b.hidden=false;v.poster=`poster${x}.jpg`;v.src=`fish${x}.mp4`}
+function set(){const x=ko?'.ko':'';document.documentElement.lang=ko?'ko':'en';document.title=ko?'송사리와 겨울 강':'The fish and the winter river';for(const a of document.querySelectorAll('header a,nav a'))a.href=a.href.replace(/\?.*|$/,ko?'?ko':'?en');$('lang').textContent=ko?'English':'한국어';b.setAttribute('aria-label',ko?'소리와 함께 보기':'Play with sound');v.controls=false;b.hidden=false;v.poster=`poster${x}.jpg`;v.src=`fish${x}.mp4`}
 $('lang').onclick=()=>{ko=!ko;set()};
 b.onclick=()=>go().catch(()=>{b.hidden=true;v.controls=true});
 v.onplay=()=>{b.hidden=true;v.controls=true};
