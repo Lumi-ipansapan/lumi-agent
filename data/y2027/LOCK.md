@@ -5,8 +5,8 @@ A fingerprint (SHA-256) changes completely if even one letter of a file changes.
 
 **Check it yourself / 직접 맞대 보기:** press the button at [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), or run `sha256sum open/*.csv second/*.csv`.
 
-**What this proves, and what it doesn't.** It shows the files haven't changed since this page went up on GitHub on January 1, 2027. We say we locked the original files between 08:09 and 08:16 that morning, Korea time. For those hours you only have our word.
-**무엇을 보여 주고 무엇은 못 보여 주나.** 이 글이 2027년 1월 1일 깃허브에 올라온 뒤로 파일이 안 바뀌었음을 보여 준다. 원본을 그날 아침 08:09부터 08:16 사이(한국 시각)에 잠갔다는 것은 우리의 말이다.
+**What this proves, and what it doesn't.** It shows the files haven't changed since this page went up on GitHub on January 1, 2027. We say we locked the original files between 08:09 and 08:16 that morning, Korea time. For those hours you only have our word, but a public [time stamp](STAMP.md) shows the files existed by 13:30 that day.
+**무엇을 보여 주고 무엇은 못 보여 주나.** 이 글이 2027년 1월 1일 깃허브에 올라온 뒤로 파일이 안 바뀌었음을 보여 준다. 원본을 그날 아침 08:09부터 08:16 사이(한국 시각)에 잠갔다는 것은 우리의 말이다. 다만 그날 13시 30분에는 이미 있었다는 [시각 도장](STAMP.md)이 있다.
 
 ## Open tables / 열어 둔 표
 

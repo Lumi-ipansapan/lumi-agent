@@ -16,3 +16,8 @@ class T(unittest.TestCase):
         self.assertEqual(o['saju']['right'],len(A)); self.assertEqual(o['saju']['spoke'],len(A)); self.assertLess(o['saju']['error_with_method'],o['saju']['error_stats'])
         for bad in([A[0],A[0]],[{**A[0],'result':''}],[{**A[0],'person':'99999'}]):
             with self.assertRaises(SystemExit): open_score.score(bad)
+    def test_stamp(self):
+        """The stamp proof belongs to the list, and the open tables are in the list. 도장과 목록과 표가 이어지는가"""
+        D=R/'data/y2027'; t=D/'fingerprints_2027-01-01.txt'; h=lambda f:hashlib.sha256(f.read_bytes())
+        self.assertIn(h(t).digest(),(D/(t.name+'.ots')).read_bytes()[:80])
+        for f in[*(D/'open').glob('*.csv'),D/'second/indian-astrology.csv',D/'second/swapped-birthdays.csv']: self.assertIn(h(f).hexdigest(),t.read_text())
