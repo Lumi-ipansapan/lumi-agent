@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The fish and the winter river</title>
+<meta name="description" content="A one-minute film. How do you know when? 1분 영상: 당신은 때를 어떻게 아시나요?">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How do you know when? · 때를 어떻게 아시나요?">
+<meta property="og:description" content="A one-minute film about a small fish and a winter river. 송사리와 겨울 강, 1분 영상입니다.">
+<meta property="og:url" content="https://lumi-ipansapan.github.io/lumi-agent/film/">
+<meta property="og:image" content="https://lumi-ipansapan.github.io/lumi-agent/film/poster.jpg">
+<link rel="stylesheet" href="../year/fonts.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0d2831;color:#f6efe0;color-scheme:dark;font:17px/1.5 Hanken,system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;word-break:keep-all}
+html[lang=en] [lang=ko],html[lang=ko] [lang=en]:not(html){display:none!important}
+header{display:flex;justify-content:flex-end;padding:4px 12px}
+#lang{min-height:44px;background:none;border:0;color:#b9d2d4;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+main{display:grid;justify-items:center;gap:16px;padding:0 16px 40px}
+.v{position:relative;width:min(100%,420px,calc((100svh - 130px)*9/16));aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#06171d}
+video{width:100%;height:100%;display:block}
+#play{position:absolute;inset:0;width:100%;border:0;background:none;cursor:pointer;display:grid;place-items:center;padding-top:110%}
+#play[hidden]{display:none}
+#play span{width:92px;height:92px;border-radius:50%;background:#f0843c;border:3px solid #f6efe0;display:grid;place-items:center}
+#play svg{width:40px;height:40px;margin-left:7px}
+nav{display:grid;gap:12px;width:min(100%,420px)}
+nav a{min-height:50px;display:grid;place-items:center;text-align:center;border-radius:26px;padding:10px 20px;background:#f0843c;color:#20130a;font-weight:700;text-decoration:none}
+nav a+a{background:none;color:#f6efe0;border:2px solid #b9d2d4}
+p{margin:0}p a{color:#ffb27d;display:inline-block;padding:10px 0}
+:focus-visible{outline:3px solid #f6efe0;outline-offset:3px}
+</style>
+</head>
+<body>
+<header><button id="lang" type="button"></button></header>
+<main>
+<div class="v"><video id="film" playsinline preload="metadata"></video><button id="play" type="button"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0v10l9-5z" fill="#20130a"/></svg></span></button></div>
+<nav><a href="../year/"><span lang="en">See what 2027 holds for you</span><span lang="ko">나의 2027년 운 보기</span></a><a href="../lab/"><span lang="en">Does it work? Visit Lumi Lab</span><span lang="ko">점은 정말 맞을까? 루미 실험실</span></a></nav>
+<p><a lang="en" href="https://github.com/Lumi-ipansapan/lumi-agent/blob/main/docs/WHY.md">Read the whole story</a><a lang="ko" href="https://github.com/Lumi-ipansapan/lumi-agent/blob/main/docs/WHY.ko.md">긴 이야기 읽기</a></p>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),v=$('film'),b=$('play'),q=location.search;
+let ko=/[?&]ko\b/.test(q)||!/[?&]en\b/.test(q)&&/^ko/i.test(navigator.language||'');
+const go=()=>v.play().then(()=>{b.hidden=true;v.controls=true});
+function set(){const x=ko?'.ko':'';document.documentElement.lang=ko?'ko':'en';document.title=ko?'송사리와 겨울 강':'The fish and the winter river';$('lang').textContent=ko?'English':'한국어';b.setAttribute('aria-label',ko?'소리와 함께 보기':'Play with sound');v.controls=false;b.hidden=false;v.poster=`poster${x}.jpg`;v.src=`fish${x}.mp4`}
+$('lang').onclick=()=>{ko=!ko;set()};
+b.onclick=()=>go().catch(()=>{b.hidden=true;v.controls=true});
+v.onplay=()=>{b.hidden=true;v.controls=true};
+set();
+/* 저절로 틀어 본다. 기기가 막으면 큰 단추가 그대로 남는다 */
+go().catch(()=>{});
+}
+</script>
+</body>
+</html>

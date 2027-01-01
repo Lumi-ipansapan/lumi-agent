@@ -25,9 +25,11 @@
 
 ## 숫자만 믿던 사람이 왜 이런 걸 만들까요?
 
-[<img src="film/fish-silent.ko.webp" width="220" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](film/fish.ko.mp4)
+[<img src="film/fish-play.ko.webp" width="220" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)
 
-15년 전, 나는 작은 송사리를 때가 아닌 날에 놓아주어 죽게 했습니다. 평생 숫자를 믿었으면서 「언제」를 물을 생각을 못 했습니다. [긴 이야기](docs/WHY.ko.md) · [소리 있는 영상](film/fish.ko.mp4) (5MB)
+**[▶ 눌러서 소리와 함께 보기](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)** (1분)
+
+15년 전, 나는 작은 송사리를 때가 아닌 날에 놓아주어 죽게 했습니다. 평생 숫자를 믿었으면서 「언제」를 물을 생각을 못 했습니다. [긴 이야기](docs/WHY.ko.md)
 
 ## 진짜 못 정하는 일이 있으신가요?
 

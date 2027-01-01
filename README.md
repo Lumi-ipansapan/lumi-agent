@@ -25,9 +25,11 @@ We don't know, so we're measuring. On January 1, 2027 we wrote down 13,389 fortu
 
 ## Why would a numbers person build this?
 
-[<img src="film/fish-silent.webp" width="220" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](film/fish.mp4)
+[<img src="film/fish-play.webp" width="220" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](https://lumi-ipansapan.github.io/lumi-agent/film/?en)
 
-Fifteen years ago, I killed a small fish by letting it go on the wrong day. I had trusted numbers all my life, and I never thought to ask *when*. [The story](docs/WHY.md) · [Film with sound](film/fish.mp4) (5 MB)
+**[▶ Watch the film, with sound](https://lumi-ipansapan.github.io/lumi-agent/film/?en)** (1 minute)
+
+Fifteen years ago, I killed a small fish by letting it go on the wrong day. I had trusted numbers all my life, and I never thought to ask *when*. [The story](docs/WHY.md)
 
 ## Stuck on a real decision?
 

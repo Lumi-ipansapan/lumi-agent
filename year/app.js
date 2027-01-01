@@ -298,7 +298,7 @@ function draw(top) {
   document.documentElement.lang = S.l ? 'ko' : 'en'; document.title = S.l ? '나의 2027년' : 'Your 2027';
   $('#home').textContent = t('home'); $('#home').hidden = S.view === 'home'; $('#lang').textContent = S.l ? 'English' : '한국어';
   $('#main').innerHTML = needs[S.view] && (!S.chart || S.birth.dateOnly && S.view !== 'numbers') ? form() : view();
-  $('#foot').innerHTML = `<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p>`;
+  $('#foot').innerHTML = `${S.view === 'home' ? `<p><a href="https://lumi-ipansapan.github.io/lumi-agent/film/${S.l ? '?ko' : ''}">${t('film')}</a></p>` : ''}<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p>`;
   if (top) scrollTo(0, 0); picture();
 }
 function show(v) { S.view = v; S.want = v; draw(true); const h = '#' + v; if (location.hash !== h) try { history.pushState(null, '', h); } catch { /* 틀 안에서는 안 될 수 있다 */ } }
