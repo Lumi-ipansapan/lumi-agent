@@ -49,7 +49,7 @@ function coins() {
   let out = `<h1>${t('coins_h')}</h1>${poke('coins')}<p>${t('coins_p')}</p>`;
   if (n < 6) out += `<div class="coins" aria-hidden="true">${(S.toss || [1, 0, 1]).map(h => `<span class="coin ${h ? '' : 't'} ${S.toss ? 'spin' : ''}"></span>`).join('')}</div>${hex(q.map(x => x % 2), old)}<button class="btn" type="button" id="toss">${t('toss')}</button><p class="note" aria-live="polite">${t('tossn', { n: n + 1 })}</p>`;
   else {
-    const r = I.read(q), same = r.first === r.then, one = (no, ls, o, w) => `<div class="fade">${hex(ls, o)}<div class="when" style="margin-top:14px">${w}</div><h2>${no}. ${tx(I.H[no - 1].n)}</h2><p>${tx(I.H[no - 1].t)}</p>${pill(I.H[no - 1].w)}</div>`;
+    const r = I.read(q), same = r.first === r.then, one = (no, ls, o, w) => `<div class="fade">${hex(ls, o)}<div class="when" style="margin-top:14px">${w}</div><h2>${t('gua', { n: no })}${tx(I.H[no - 1].n)}</h2><p>${tx(I.H[no - 1].t)}</p>${pill(I.H[no - 1].w)}</div>`;
     out += `<div class="twohex">${same ? one(r.first, r.a, [], t('sat_t')) : one(r.first, r.a, old, U.pos[S.l][0]) + one(r.then, r.b, [], U.pos[S.l][1])}</div><p class="note">${same ? t('still') : t('moving')}</p><div class="row"><button class="btn two" type="button" id="retoss">${t('again2')}</button><span class="note">${t('again2_n')}</span></div>`;
   }
   return sec('', out) + (n === 6 ? path('coins') : '') + about('coins') + (n === 6 ? after() : '');
@@ -101,11 +101,14 @@ function saju() {
 }
 const span = m => S.l ? `${dayf(m.from, { month: 'numeric', day: 'numeric' })}부터` : `from ${dayf(m.from, { month: 'short', day: 'numeric' })}`;
 const mname = m => dayf(m.from + 15 * DAY, { month: 'long' });
+const mfull = m => new Date(m.from + 15 * DAY).getFullYear() > 2027 ? t('mo_y', { m: mname(m) }) : mname(m);
 const monthsOf = c => { const k = E.pickSchool(c); return E.months(c, 2027).map(m => ({ ...m, v: m.votes[k], w: m.votes[k] })); };
+/* 이어진 달은 「2월부터 7월까지」로 묶는다 */
+const spans = (ms, w) => list(ms.reduce((a, m, i) => { if (m.w === w) { const z = a[a.length - 1]; if (z && z[1] === i - 1) z[1] = i; else a.push([i, i]); } return a; }, []).flatMap(([a, b]) => b - a > 1 ? t('to', { a: mfull(ms[a]), b: mfull(ms[b]) }) : ms.slice(a, b + 1).map(mfull)));
+const josa = s => s.replace(/(.)\|(와|는)/g, (_, c, j) => { const f = (c.charCodeAt(0) - 44032) % 28 > 0; return c + (j === '와' ? f ? '과' : '와' : f ? '은' : '는'); });
 function river(c) {
-  const ms = monthsOf(c), mx = Math.max(...ms.map(m => m.v)), mn = Math.min(...ms.map(m => m.v)), pick = v => list(ms.filter(m => m.v === v).slice(0, v > 0 ? 3 : 12).map(m => dayf(m.from + 15 * DAY, { month: 'long' })));
-  const s = S.month != null ? ms[S.month] : null;
-  return `<h2>${t('river_h')}</h2><p>${mx > 0 ? t('best', { m: pick(mx) }) : ''} ${mn < 0 ? t('slow', { m: pick(mn) }) : ''}</p><div class="year">${ms.map((m, i) => `<button class="mo" type="button" data-mo="${i}" aria-pressed="${S.month === i}">${A.tile(m.w)}<span><b>${mname(m)}</b>${U.water[S.l][m.w + 1]}</span></button>`).join('')}</div><div id="mo" aria-live="polite">${s ? `<p><b>${mname(s)}</b> <span class="note">(${span(s)})</span></p><div class="votes">${s.votes.map((v, i) => `<span>${tx(X.masters[i].n)} ${pill(v)}</span>`).join('')}</div>${s.touch ? `<p class="note">${U.touch[S.l][s.touch + 1]}</p>` : ''}` : `<p class="note">${t('river_p')}</p>`}</div>`;
+  const ms = monthsOf(c), k = E.pickSchool(c), sch = tx(X.masters[k].n), has = w => ms.some(m => m.w === w), s = S.month != null ? ms[S.month] : null, same = s && s.votes.every(v => v === s.w), wd = s && U.water[S.l][s.w + 1];
+  return `<h2>${t('river_h')}</h2><p>${t('river_k', { s: sch })}</p><p>${has(1) ? `<b>${t('best', { m: spans(ms, 1) })}</b><br>` : ''}${has(-1) ? `<b>${t('slow', { m: spans(ms, -1) })}</b>` : ''}</p><ul class="keys">${[1, 0, -1].filter(has).map(w => `<li>${A.tile(w)}<span>${U.keys[S.l][w + 1]}</span></li>`).join('')}</ul><p class="note">${t('river_p')}</p><div class="year">${ms.map((m, i) => `<button class="mo" type="button" data-mo="${i}" aria-pressed="${S.month === i}">${A.tile(m.w)}<span><b>${mfull(m)}</b>${U.water[S.l][m.w + 1]}</span></button>`).join('')}</div><div id="mo" aria-live="polite">${s ? `<h3>${t('mo_h', { m: mfull(s) })} <span class="note">(${span(s)})</span></h3><div class="vt">${s.votes.map((v, i) => `<p><span><b>${tx(X.masters[i].n)}</b> <small>${tx(X.masters[i].b)}</small></span>${pill(v)}</p>`).join('')}</div><p>${same ? t('mo_same', { w: wd }) : t('mo_split', { s: sch, w: wd })}</p>${s.touch ? `<p class="note">${josa(fill(U.touch[S.l][s.touch + 1], { a: tx(X.animal[s.g.b]), b: tx(X.animal[c.D.b]) }))}</p>` : ''}` : ''}</div><p class="note">${t('river_w')}</p>`;
 }
 function test(c) {
   if (!S.test) {
@@ -115,21 +118,21 @@ function test(c) {
   }
   const q = S.test; if (q.pairs.length < 3) return '';
   const p = q.pairs[q.at];
-  return `<section id="test"><h2>${t('test_h')}</h2><p>${t('test_p')}</p><p aria-live="polite">${q.said ? t(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${q.at + 1} / 3</p>` : `<h3>${t('score', { a: q.hit })}</h3>`}</section>`;
+  return `<section id="test"><h2>${t('test_h')}</h2><p>${t('test_p')}</p><p aria-live="polite">${q.said ? t(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${t('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="https://lumi-ipansapan.github.io/lumi-agent/lab/">${t('lab_b')}</a>`}</section>`;
 }
 
 /* ---- 별자리 ---- */
 function stars() {
   const c = S.chart, s = E.stars(S.birth, c), big = [[s.sun, X.sun, s.sunNear], [s.moon, X.moon, s.moonNear], [s.rise, X.rise]], h = s.houses;
   return sec('', `<h1>${S.l ? tx(X.signs[s.sun]) : X.signs[s.sun][0]}</h1><div class="big3">${big.map(([v, w, near], i) => `<div>${A.wheel(v == null ? -1 : v)}<small>${U.big[S.l][i]}</small><b>${v == null ? '?' : tx(X.signs[v])}</b><small>${U.big_s[S.l][i]}</small><span>${v == null ? t(c.known ? 'polar' : 'norise') : tx(w[v])}</span>${near ? `<small>${t('near')}</small>` : ''}</div>`).join('')}</div>${used()}${poke('stars')}<p class="note">${t('stars_p')}</p>`)
-    + sec('mid', `<h2>${t('stars_h')}</h2><h3>${t('jup')}</h3><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jup_t[S.l][i]}</span></div><h3>${tx(X.house[h.jup[i]])}</h3><p>${tx(X.jup[h.jup[i]])}</p></div>`).join('')}</div><h3>${t('sat')}</h3><div><span class="when">${t('sat_t')}</span><h3>${tx(X.house[h.sat])}</h3><p>${tx(X.sat[h.sat])}</p></div><p class="note">${t('scene')}</p>`) + path('stars') + about('stars') + after();
+    + sec('mid', `<h2>${t('stars_h')}</h2><p>${t('stars_w')}</p><h3>${t('jup')}</h3><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jup_t[S.l][i]}</span></div><h3>${tx(X.house[h.jup[i]])}</h3><p>${tx(X.jup[h.jup[i]])}</p></div>`).join('')}</div><h3>${t('sat')}</h3><div><span class="when">${t('sat_t')}</span><h3>${tx(X.house[h.sat])}</h3><p>${tx(X.sat[h.sat])}</p></div><p class="note">${t('scene')}</p>`) + path('stars') + about('stars') + after();
 }
 
 /* ---- 루미가 읽은 길: 본 것, 문파마다의 말, 고른 것과 까닭, 답 ---- */
 const el = e => tx(X.el[e]), sg = i => S.l ? X.signs[i][1] : X.signs[i][0], sgn = Math.sign, sumw = a => sgn(a.reduce((x, y) => x + y, 0));
 const clean = s => s.replace(/\(.*/, '');
 function facts(k) { // {saw, list: [{n, way, got, w}], pick, why}
-  const p = X.path[k], f = (a, v) => fill(tx(a), v), L = (i, way, got, w, v) => ({ n: tx(p.n[i]), way: f(p.way[i], way), got: got ? f(got, v) : '', w });
+  const p = X.path[k], f = (a, v) => fill(tx(a), v), L = (i, way, got, w, v) => ({ n: tx(p.n[i]), b: p.b && tx(p.b[i]), way: f(p.way[i], way), got: got ? f(got, v) : '', w });
   if (k === 'saju') {
     const c = S.chart, Y = E.year(c, 2027), me = E.SE[c.D.s], st = E.strength(c), mon = tx(X.season[c.M.b]), names = [[c.Y.s, 's'], [c.M.s, 's'], c.T && [c.T.s, 's'], [c.Y.b, 'b'], [c.M.b, 'b'], [c.D.b, 'b'], c.T && [c.T.b, 'b']].filter(Boolean);
     const mine = names.filter(([i, t]) => [0, 4].includes(E.relation(me, t === 's' ? E.SE[i] : E.BE[i]))).map(([i, t]) => t === 's' ? `${E.SH[i]}(${el(E.SE[i])})` : `${E.BH[i]}(${el(E.BE[i])})`), good = q => listOr(E.good(c, q).map(el)), jo = E.johu(c);
@@ -148,14 +151,14 @@ function facts(k) { // {saw, list: [{n, way, got, w}], pick, why}
 }
 function path(k) {
   const q = facts(k), P = q.list[q.pick], v = w => w ? `<div class="votes">${[0, 1].map(j => `<span>${U.h[S.l][j]} ${pill(w[j])}</span>`).join('')}</div>` : '', same = q.list.filter((x, i) => i !== q.pick && x.w && x.w.join() === P.w.join()).length;
-  return sec('pale path', `<h2>${t('path_h')}</h2><h3><i>1</i>${t('p1')}</h3>${q.saw.map(x => `<p>${x}</p>`).join('')}<h3><i>2</i>${t(k === 'saju' ? 'p2' : 'p2b')}</h3><div class="ms">${q.list.map((m, i) => `<div class="m ${i === q.pick ? 'pk' : ''}"><div class="row"><h4>${m.n}</h4>${i === q.pick ? `<b class="tag">${t('picked')}</b>` : ''}${m.b ? `<small>${m.b}</small>` : ''}</div><p>${m.way}</p>${m.got ? `<p>${m.got}</p>` : ''}${v(m.w)}</div>`).join('')}</div><h3><i>3</i>${t('p3')}</h3><p><b>${P.n}.</b> ${q.why}</p><p class="note">${t('ours')}</p><h3><i>4</i>${t('p4')}</h3><p class="big">${tx(U.one[P.w.join()])}</p><p>${t(same === 2 ? 'agree' : same ? 'agree2' : 'agree0')}</p><p class="note">${t('key')}</p>`);
+  return sec('pale path', `<h2>${t('path_h')}</h2><h3><i>1</i>${t('p1')}</h3>${q.saw.map(x => `<p>${x}</p>`).join('')}<h3><i>2</i>${t(k === 'saju' ? 'p2' : 'p2b')}</h3><div class="ms">${q.list.map((m, i) => `<div class="m ${i === q.pick ? 'pk' : ''}"><div class="row"><h4>${m.n}</h4>${i === q.pick ? `<b class="tag">${t('picked')}</b>` : ''}</div>${m.b ? `<p><b>${m.b}</b></p>` : ''}<p>${m.way}</p>${m.got ? `<p>${m.got}</p>` : ''}${v(m.w)}</div>`).join('')}</div><h3><i>3</i>${t('p3')}</h3><p><b>${P.n}.</b> ${q.why}</p><p class="note">${t('ours')}</p><h3><i>4</i>${t('p4')}</h3><p class="big">${tx(U.one[P.w.join()])}</p><p>${t(same === 2 ? 'agree' : same ? 'agree2' : 'agree0')}</p><p class="note">${t('key')}</p>`);
 }
 
 /* ---- 매화역수 ---- */
 function plum() {
   const q = S.plum, head = `<h1>${t('plum_h')}</h1>${poke('plum')}`;
   if (!q) return sec('', `${head}<button class="btn" type="button" id="moment">${t('plum_go')}</button><form id="pf" novalidate autocomplete="off"><p>${t('plum_or')}</p><fieldset class="f2"><label>${t('n1')}<input id="p1" type="number" inputmode="numeric" min="1" value="${S.p1 || ''}"></label><label>${t('n2')}<input id="p2" type="number" inputmode="numeric" min="1" value="${S.p2 || ''}"></label></fieldset><p class="err" id="er" role="alert"></p><button class="btn two">${t('plum_go2')}</button></form>`) + about('plum');
-  const one = (no, ls, o, w, it, rel) => `<div class="fade">${hex(ls, o)}<div class="when" style="margin-top:14px">${w}</div><h2>${no}. ${tx(I.H[no - 1].n)}</h2><p><b>${t('you_is', { a: tx(X.tri[q.me]) })}, ${t('it_is', { b: tx(X.tri[it]) })}.</b> ${tx(X.rel[rel])}</p>${pill([1, 1, 0, 0, -1][rel])}</div>`;
+  const one = (no, ls, o, w, it, rel) => `<div class="fade">${hex(ls, o)}<div class="when" style="margin-top:14px">${w}</div><h2>${t('gua', { n: no })}${tx(I.H[no - 1].n)}</h2><p><b>${t('you_is', { a: tx(X.tri[q.me]) })}, ${t('it_is', { b: tx(X.tri[it]) })}.</b> ${tx(X.rel[rel])}</p>${pill([1, 1, 0, 0, -1][rel])}</div>`;
   return sec('', `${head}<p class="note">${q.from ? t('plum_from', q.from) : t('plum_nums', q.nums)}</p><div class="twohex">${one(q.first, q.a, q.a.map((_, i) => i === q.line), U.pos[S.l][0], q.it, q.rel[0])}${one(q.then, q.b, [], U.pos[S.l][1], q.it2, q.rel[1])}</div><p><b>${t('plum_mid')}: ${tx(I.H[q.middle - 1].n)}.</b> ${tx(I.H[q.middle - 1].t)}</p><button class="btn two" type="button" id="plumre">${t('plum_again')}</button>`) + path('plum') + about('plum') + after();
 }
 
@@ -178,7 +181,7 @@ function sand() {
 const BHAN = '子丑寅卯辰巳午未申酉戌亥', SPOT = [[4, 3], [4, 2], [4, 1], [3, 1], [2, 1], [1, 1], [1, 2], [1, 3], [1, 4], [2, 4], [3, 4], [4, 4]];
 function ziwei() {
   if (!S.chart.known) return sec('', `<h1>${t('d_ziwei')}</h1>${poke('ziwei')}<p>${t('ziwei_need')}</p><button class="btn" type="button" id="addtime">${t('add_time')}</button>`) + about('ziwei') + after();
-  const z = zchart(), y = M.ziweiYear(z), room = X.room[y.room], who = b => M.starsIn(z, b), mon = m => dayf(M.lunarMonthStart(2027, m) + 15 * DAY, { month: 'long' });
+  const z = zchart(), y = M.ziweiYear(z), room = X.room[y.room], who = b => M.starsIn(z, b), mon = m => mfull({ from: M.lunarMonthStart(2027, m) });
   const sit = (b, h) => { const own = who(b), a = own.length ? own : who((b + 6) % 12); return `<h3>${h}</h3>${own.length ? '' : `<p class="note">${t('empty')}</p>`}<ul class="st">${a.map(i => `<li><b>${tx(X.big[i].n)}</b> ${tx(X.big[i].t)}</li>`).join('')}</ul>`; };
   const grid = SPOT.map(([r, c], b) => { const k = z.rooms.indexOf(b); return `<div class="zr ${b === 7 ? 'lit' : ''} ${k === 0 ? 'mine' : ''}" style="grid-area:${r}/${c}"><small>${BHAN[b]} ${tx(X.room[k].n).replace(/\(.*|’s? room| room/g, '')}</small>${who(b).map(i => `<span>${tx(X.big[i].n)}</span>`).join('')}</div>`; }).join('');
   return sec('', `<h1>${t('ziwei_h', { r: S.l ? room.n[1].replace(/\(.*/, '') : room.n[0] })}</h1>${poke('ziwei')}<p class="big">${tx(room.t)}</p><p class="note">${t('scene')}</p><div class="zw">${grid}<div class="zc">${A.fish()}</div></div><p class="note">${t('ziwei_p')}</p>${used()}`)
@@ -190,7 +193,7 @@ function ziwei() {
 function jyotish() {
   const j = jchart(), nk = X.nak[j.nak], L = X.lord[j.lord], sn = S.l ? X.signs[j.sign][1] : `${X.signs[j.sign][0]} (${X.rashi[j.sign]})`;
   return sec('', `<h1>${t('jy_h', { s: sn })}</h1>${poke('jyotish')}<p>${t('jy_p')}</p><div class="nk">${A.door('jyotish')}<div><div class="when">${t('jy_nak', { n: j.nak + 1 })}</div><h2>${tx(nk.n)}</h2><p class="note">${tx(nk.s)}</p><p>${tx(nk.t)}</p></div></div>${j.signNear || j.nakNear ? `<p class="note">${t('jy_near')}</p>` : ''}${used()}`)
-    + sec('mid', `<h2>${t('jy_sky')}</h2><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_t[S.l][i]}</span></div><h3>${t('jy_jup', { n: j.jup[i] })}</h3><p>${tx(X.jplace[j.jup[i] - 1])}</p></div>`).join('')}${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_st[S.l][i]}</span></div><h3>${t('jy_sat', { n: j.sat[i] })}</h3><p>${tx(X.sat[j.sat[i] - 1])}</p></div>`).join('')}</div>${j.sade[0] || j.sade[1] ? `<p>${t('sade')}</p>` : ''}<div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(j.halves[i])}</span>`).join('')}</div>`)
+    + sec('mid', `<h2>${t('jy_sky')}</h2><p>${t('jy_w')}</p><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_t[S.l][i]}</span></div><h3>${t('jy_jup', { n: j.jup[i] })}</h3><p>${tx(X.jplace[j.jup[i] - 1])}</p></div>`).join('')}${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_st[S.l][i]}</span></div><h3>${t('jy_sat', { n: j.sat[i] })}</h3><p>${tx(X.sat[j.sat[i] - 1])}</p></div>`).join('')}</div>${j.sade[0] || j.sade[1] ? `<p>${t('sade')}</p>` : ''}<div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(j.halves[i])}</span>`).join('')}</div>`)
     + sec('', `<h2>${t('jy_d')}</h2><p>${t('jy_dp', { p: tx(L.n), y: new Date(j.until).getUTCFullYear() })}</p><p>${tx(L.t)}</p>${S.chart.known ? '' : `<p class="note">${t('jy_dn')}</p>`}`) + path('jyotish') + about('jyotish') + after();
 }
 
@@ -210,7 +213,7 @@ function because(k) { // 상반기, 하반기 답의 까닭을 점괘에서 그�
   if (k === 'coins') { const q = I.read(S.coins); return [q.first, q.then].map(n => `<b>${tx(I.H[n - 1].n)}.</b> ${tx(I.H[n - 1].t)}`); }
   if (k === 'plum') return two(j => tx(X.rel[S.plum.rel[j]]));
   if (k === 'sand') return M.shield(S.sand.map(n => n % 2)).W.map(w => { const d = X.sand[M.figure(w)]; return `<b>${tx(d.n)}, ${tx(d.m)}.</b> ${tx(d.t)}`; });
-  if (k === 'ziwei') { const y = M.ziweiYear(zchart()), mon = m => dayf(M.lunarMonthStart(2027, m) + 15 * DAY, { month: 'long' }); return two(j => y.sub.map((s, i) => [s, i]).filter(([s]) => +(s.month > 6) === j).map(([s, i]) => fill(U.passes[S.l][i], { s: tx(X.big[s.star].n), m: mon(s.month) })).join(' ') || t('nopass')); }
+  if (k === 'ziwei') { const y = M.ziweiYear(zchart()), mon = m => mfull({ from: M.lunarMonthStart(2027, m) }); return two(j => y.sub.map((s, i) => [s, i]).filter(([s]) => +(s.month > 6) === j).map(([s, i]) => fill(U.passes[S.l][i], { s: tx(X.big[s.star].n), m: mon(s.month) })).join(' ') || t('nopass')); }
   const pl = U.P[S.l];
   if (k === 'stars') { const q = E.stars(S.birth, S.chart), b = q.by[q.pick]; return two(j => `${star(pl[0], b.jup[j], hp(b.houses.jup[j]))} ${star(pl[1], b.sat, hp(b.houses.sat))}`); }
   if (k === 'jyotish') { const q = jchart(); return two(j => `${star(pl[0], [2, 5, 7, 9, 11].includes(q.jup[j]) ? 1 : 0, mp(q.jup[j]))} ${star(pl[1], [12, 1, 2].includes(q.sat[j]) ? -1 : [3, 6, 11].includes(q.sat[j]) ? 1 : 0, mp(q.sat[j]))}`); }
@@ -219,7 +222,7 @@ function because(k) { // 상반기, 하반기 답의 까닭을 점괘에서 그�
 const f2 = (a, v) => fill(tx(a), v);
 function answer(k) {
   const q = facts(k), w = q.list[q.pick].w, why = because(k);
-  return sec('ans', `<p class="when">${t('d_' + k)} · ${t('ans')}</p><h1 id="ans" tabindex="-1">${tx(U.yr[w.join()])}</h1>${w.includes(-1) ? `<p>${t('nobad')}</p>` : ''}<div class="halves">${[0, 1].map(j => `<div><div class="row"><span class="when">${U.h[S.l][j]}</span>${pill(w[j])}</div><p class="big">${U.act[S.l][w[j] + 1]}</p><p>${why[j]}</p></div>`).join('')}</div><p><span class="when">${t('how_h')}</span><br>${tx(U.school[k + q.pick])}</p><p class="note">${t('more')} ${t('play')}</p>`);
+  return sec('ans', `<p class="when">${t('d_' + k)} · ${t('ans')}</p><h1 id="ans" tabindex="-1">${tx(U.yr[w.join()])}</h1>${w.includes(-1) ? `<p>${t('nobad')}</p>` : ''}<div class="halves">${[0, 1].map(j => `<div><div class="row"><span class="when">${U.h[S.l][j]}</span>${pill(w[j])}</div><p class="big">${U.act[S.l][w[j] + 1]}</p><p>${why[j]}</p></div>`).join('')}</div><p><span class="when">${t('how_h')}</span><br>${tx(U.school[k + q.pick])}</p><p class="note">${t('less')} ${t('play')}</p>`);
 }
 /* 모은 답: 한 점에 한 표. 비기면 TRUST 차례로, 비긴 말을 한 점 가운데 맨 앞의 편을 든다 */
 const TRUST = ['saju', 'ziwei', 'jyotish', 'stars', 'coins', 'plum', 'tarot', 'sand', 'runes', 'numbers'];
