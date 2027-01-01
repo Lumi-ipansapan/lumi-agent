@@ -7,6 +7,8 @@ We ask questions about people, write down what six kinds of fortune telling, pla
 
 The baseball tables are open in [`open/`](open/), without names. The football tables open after their games are played. For those, the list of names, and the award and news tables, we publish only fingerprints for now ([LOCK.md](LOCK.md)). This page leaves out the parts about a private bundle; for that bundle too, only fingerprints are public. If this page and the [Korean page](RULES.ko.md) differ, the Korean one counts.
 
+Added 2027-01-02: the `football-fall` table means September to December 2027. [Addendum](RULES_addendum1.md)
+
 ## What we ask
 
 | Table | Who | "Yes" means | Left out of the score |
