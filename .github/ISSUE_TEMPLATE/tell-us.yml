@@ -1,0 +1,47 @@
+name: "Tell us what happened (English or any language)"
+description: "A question an AI got wrong, or a bug. No coding."
+title: "[Tell us] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Please leave out names, contact details, real birthdays, amounts of money and company secrets. Use a made-up version, not your real worry. Write in any language.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: "What did you bring?"
+      options:
+        - "A vague question an AI got wrong"
+        - "A calendar mismatch"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: asked
+    attributes:
+      label: "What did you ask or run?"
+      placeholder: "Example: Should I move my shop?"
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: "What happened, or what surprised you?"
+      description: "If an AI missed something you had left out, tell us what it was."
+      placeholder: "Example: It told me to move. I had not said that my lease ends in three months."
+    validations:
+      required: true
+  - type: input
+    id: ai
+    attributes:
+      label: "Which AI? (optional)"
+      placeholder: "ChatGPT, Claude, Gemini..."
+  - type: checkboxes
+    id: agree
+    attributes:
+      label: "Before you post"
+      options:
+        - label: "No names, contact details, amounts or secrets, mine or anyone else's."
+          required: true
+        - label: "These are my own words. Lumi may adapt them, and anyone may use them under this project's MIT license."
+          required: true

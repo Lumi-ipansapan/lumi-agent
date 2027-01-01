@@ -1,0 +1,14 @@
+name: "Better, same or worse? (one choice)"
+description: "You tried the note with your AI. How did it go? / 나았다, 비슷했다, 못했다"
+title: "Better, Same or Worse"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Please don't write your worry here. This page is public** and shows your GitHub name. Your answer is already in the title. Just press the green button.
+        **고민은 적지 마세요. 누구나 볼 수 있는 자리입니다.** 답은 제목에 이미 적혀 있습니다. 초록 단추만 누르시면 됩니다.
+  - type: input
+    id: why
+    attributes:
+      label: "Why, in a few words? (optional) / 왜 그런가요? (안 적으셔도 됩니다)"
+      placeholder: "It asked the right thing. / It asked too much. / 물음이 뻔했다."
