@@ -42,6 +42,15 @@ These two tables are the baseball part, with the same numbers in place of names.
 | football-fall.csv | 844 | `c478d90da9409bc8869a889cf7d9a6102a9a94c714f2d4f9418384eb5a56a239` |
 | football-jan.csv | 211 | `7598def52f103efed72a7a51bec31a92dce598b107a787c069146b8565a3365c` |
 
+The Indian astrology part of the football tables, cut from the second lock in the afternoon of January 1, 2027. It opens together with the tables above.
+미식축구 표에 붙는 인도 점성술 줄이다. 2027년 1월 1일 오후에 둘째 잠금에서 뽑았고, 위의 표와 함께 연다.
+
+| File | Rows | SHA-256 |
+|---|---|---|
+| indian-astrology-football-fall.csv | 844 | `4663fa09e7359e25d335b8c192e2e0b438209a71b9708f7d32261db0a4391c34` |
+| swapped-birthdays-football.csv | 211 | `08409384ab9131dfad6a1c41ea3fabcb5b5462ef1e3e669fff08b3aacc312fed` |
+| indian-astrology-football-jan.csv | 211 | `852b7e8d8a20ee2e370ebc5dd7d46a006a5194f0ffc25b9eb942c2e5749dbbd2` |
+
 ## Closed files / 닫아 둔 파일
 
 Bundle 1 (names, and the awards and news tables are in here) / 첫째 묶음 (이름, 시상식과 신문 표가 여기 있다)
