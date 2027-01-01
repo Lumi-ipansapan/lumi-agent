@@ -1,6 +1,6 @@
 # 루미 더 보기
 
-[첫 장으로](README.ko.md) · [English](MORE.md)
+[첫 장으로](../README.ko.md) · [English](MORE.md)
 
 마법이 맞는다고 주장하지 않습니다. 알아보고 싶고, 진 것은 우리 것까지 공개합니다.
 
@@ -43,7 +43,7 @@
 
 - **AI가 엉뚱하게 답한 물음 가져오기.** 무엇을 빠뜨리셨나요? 진짜 고민 말고 지어낸 꼴로 바꿔 주세요. [양식 열기](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=tell-us.yml)
 - **AI에게 잘 묻는 나만의 방법 나누기.** [노하우 양식](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=knowhow.yml)
-- **함께 짓거나 깨 보기.** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **함께 짓거나 깨 보기.** [CONTRIBUTING.md](../CONTRIBUTING.md)
 
 **손님이 바꾼 것:** 아직 없습니다. 시험에서 루미를 낫게 만든 첫 생각을, 앞뒤 답과 함께 여기에 적겠습니다.
 
@@ -56,4 +56,4 @@
 - 여기 적는 것은 모두 공개됩니다. 이름, 연락처, 진짜 생일, 금액, 남의 이야기는 빼 주세요.
 - 예측은 실험입니다. 돈을 거는 데 쓰라고 만든 것이 아닙니다. 루미는 의료, 법, 세금, 투자 조언이 아닙니다.
 - 옛 웹 화면은 답 가운데 위험한 것이 있어 멈춰 두었습니다. 더 나은 것이 시험을 넘을 때만 다시 엽니다. 어떻게 돌았는지는 [INSIDE.md](INSIDE.md)에 있습니다.
-- 프로그램과 글은 [MIT](LICENSE)입니다. `data/`의 예측 기록은 들지 않고, 조건을 따로 정합니다.
+- 프로그램과 글은 [MIT](../LICENSE)입니다. `data/`의 예측 기록은 들지 않고, 조건을 따로 정합니다.

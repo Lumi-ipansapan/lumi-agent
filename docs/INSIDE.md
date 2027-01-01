@@ -1,4 +1,4 @@
-> 이 글은 2026년에 만든 첫 웹 판의 속 이야기입니다. 화면은 지금 멈춰 있습니다. 새 첫 장은 [README.md](README.md)입니다. / Notes on the paused 2026 web version, mostly in Korean.
+> 이 글은 2026년에 만든 첫 웹 판의 속 이야기입니다. 화면은 지금 멈춰 있습니다. 새 첫 장은 [README.md](../README.md)입니다. / Notes on the paused 2026 web version, mostly in Korean.
 
 # Lumi Agent | 루미에이전트
 **Free experimental dual-track assistant / 무료 공개 연구용 시제품**
@@ -8,7 +8,7 @@
 **루미 열기** (지금은 닫힘): 할까 말까를 물으면 한 줄로 답합니다. 「그게 아니라 이거」라고 고쳐 말하면 바로 다시 셈하고, 무엇이 바뀌었는지 보여 줍니다.
 
 ## 내 AI에 넣어 쓰기
-**lumi.zip 받기** (지금은 닫힘): 챗지피티, 클로드, 제미나이처럼 쓰시던 AI에 두 파일을 넣으면 루미로 답합니다. 공짜이고 가입이 없습니다. 넣는 법은 [brain/README.md](brain/README.md)에 있습니다.
+**lumi.zip 받기** (지금은 닫힘): 챗지피티, 클로드, 제미나이처럼 쓰시던 AI에 두 파일을 넣으면 루미로 답합니다. 공짜이고 가입이 없습니다. 넣는 법은 [brain/README.md](../brain/README.md)에 있습니다.
 
 ## 루미가 하는 일
 - **사판 (Sapan)**: 셈으로 닫히는 것. 쓸 일, 돈, 판돈, 되돌릴 수 있는지를 점수로 셈합니다.
@@ -49,13 +49,13 @@ node tests/days.test.js
 `lumi.py` needs no API key, network or fee and uses the Python 3 standard library only. The web page needs no build step; its two calendar libraries (MIT) are in the repository.
 
 ## For external AI agents
-Read [service-manifest.json](service-manifest.json) to discover capabilities and limits; use the local JSON entrypoint as above. [DEMO.md](DEMO.md) explains the public synthetic issue path. A live A2A/MCP server and real customer consultation are **not yet provided**. No automatic model-to-model consultation or actual search ranking is claimed.
+Read [service-manifest.json](../service-manifest.json) to discover capabilities and limits; use the local JSON entrypoint as above. [DEMO.md](DEMO.md) explains the public synthetic issue path. A live A2A/MCP server and real customer consultation are **not yet provided**. No automatic model-to-model consultation or actual search ranking is claimed.
 
 ## Contribute a specialist
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [specialists.json](specialists.json). Each specialist needs a documented input/output contract, evidence limits, failure tests and an independent reproduction. No personal records or private agent brain may be committed.
+See [CONTRIBUTING.md](../CONTRIBUTING.md) and [specialists.json](../specialists.json). Each specialist needs a documented input/output contract, evidence limits, failure tests and an independent reproduction. No personal records or private agent brain may be committed.
 
 ## 라이선스 (License)
-프로그램과 글은 [MIT](LICENSE)입니다. 누구나 쓰고, 고치고, 나눌 수 있습니다. **`data/`에 쌓는 예측 기록은 MIT에 들지 않고** 조건을 따로 정합니다([data/README.md](data/README.md)). 함께 든 달력 셈틀은 저마다의 MIT 이름표를 그대로 둡니다.
+프로그램과 글은 [MIT](../LICENSE)입니다. 누구나 쓰고, 고치고, 나눌 수 있습니다. **`data/`에 쌓는 예측 기록은 MIT에 들지 않고** 조건을 따로 정합니다([data/README.md](../data/README.md)). 함께 든 달력 셈틀은 저마다의 MIT 이름표를 그대로 둡니다.
 
 Code and text: MIT, except everything under `data/`, which is not covered.
 

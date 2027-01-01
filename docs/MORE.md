@@ -1,6 +1,6 @@
 # More about Lumi
 
-[Back to the first page](README.md) · [한국어](MORE.ko.md)
+[Back to the first page](../README.md) · [한국어](MORE.ko.md)
 
 We don't claim that magic works. We want to find out, and we publish the losses, ours included.
 
@@ -43,7 +43,7 @@ These need a free GitHub account. You don't need to code, and any language is fi
 
 - **Bring a question where AI missed the point.** What had you left out? Use a made-up version, not your real worry. [Open the form](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=tell-us.yml)
 - **Share how you ask AI.** [Know-how form](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=knowhow.yml)
-- **Build or break something with us.** [CONTRIBUTING.md](CONTRIBUTING.md)
+- **Build or break something with us.** [CONTRIBUTING.md](../CONTRIBUTING.md)
 
 **What visitors changed:** nothing yet. The first idea that makes Lumi better in a test will be listed here, with the answer before and after.
 
@@ -62,4 +62,4 @@ Run `python3 brain/lumi_saju.py 1988-03-14 09:20` with any made-up Seoul birthda
 - Everything here is public. Please leave out names, contact details, real birthdays, amounts of money and other people's stories.
 - The forecasts are an experiment. They are not made for betting. Lumi is not medical, legal, tax or investment advice.
 - The old web demo is paused because some of its answers were unsafe. It returns only if something better passes our tests. How it worked: [INSIDE.md](INSIDE.md).
-- Code and text are under the [MIT license](LICENSE). Forecast records in `data/` are not; their terms will be set separately.
+- Code and text are under the [MIT license](../LICENSE). Forecast records in `data/` are not; their terms will be set separately.

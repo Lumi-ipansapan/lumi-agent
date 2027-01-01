@@ -2,7 +2,7 @@
 import json, math, sys
 SAMPLES = {
     "LUMI-DEMO-001": {"calendar": "solar", "fictional": True, "pillars": ["庚午", "辛巳", "庚辰"], "hour": None},
-    "LUMI-DEMO-002": {"calendar": "solar", "fictional": True, "pillars": ["己卯", "丙子", "戊午", "戊午"], "hour": "stated synthetic example; see DEMO.md"}
+    "LUMI-DEMO-002": {"calendar": "solar", "fictional": True, "pillars": ["己卯", "丙子", "戊午", "戊午"], "hour": "stated synthetic example; see docs/DEMO.md"}
 }
 TOOLS = [
     {"name":"myeongri.sample", "description":"Fixed fictional charts only", "arguments":{"id":["LUMI-DEMO-001","LUMI-DEMO-002"]}},
