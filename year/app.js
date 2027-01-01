@@ -32,7 +32,7 @@ const zchart = () => { const q = moonDay(); return M.ziwei(q.y, q.m, q.d, S.char
 const used = () => { const b = S.birth, q = S.birth.lun || M.lunar(Date.UTC(b.y, b.m - 1, b.d) / DAY, krs()), d = dayf(Date.UTC(b.y, b.m - 1, b.d), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); return `<p class="used">${t('used', { s: d, l: S.l ? `${q.y}년 ${q.leap ? '윤' : ''}${q.m}월 ${q.d}일` : `${q.y}, ${q.leap ? 'leap ' : ''}month ${q.m}, day ${q.d}` })} <button class="link" type="button" id="change">${t('change')}</button></p>`; };
 const poke = k => `<p class="poke">${tx(X.about[k].poke)}</p>`;
 const LAB = 'https://lumi-ipansapan.github.io/lumi-agent/lab/';
-function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
+function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'jyotish', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
 
 const home = () => sec('hero', `${A.hero()}<h1>${t('title')}</h1><p>${t('lead')}</p><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
 
@@ -84,7 +84,7 @@ function submit() {
   if (!dateOnly && !b.unk && !b.t) return er('e_time'); if (!dateOnly && !b.unk && !b.c) return er('e_city');
   const no = b.unk || dateOnly && !(b.t && b.c), [h, i] = no ? [null, null] : b.t.split(':').map(Number); setBirth({ y, m, d, h, i, lun, dateOnly: dateOnly && no && !b.unk, city: no ? null : b.c }); show(S.view);
 }
-function setBirth(b) { S.birth = b; S.chart = E.chart(b); S.month = null; S.test = null; }
+function setBirth(b) { S.birth = b; S.chart = E.chart(b); S.month = null; S.test = {}; }
 
 /* ---- 사주 ---- */
 function saju() {
@@ -98,7 +98,7 @@ function saju() {
     + sec('', `<h2>${t('meet')}</h2><p>${t('goat')}</p><div class="halves">${[0, 1].map(i => `<div><span class="when">${U.h[S.l][i]}</span><p>${tx(me[2 + i])}</p></div>`).join('')}</div><p class="note">${t('scene')}</p>`)
     + path('saju')
     + sec('', river(c)) + sec('mid', `<h2>${t('animal_h', { a: tx(X.animal[a]) })}</h2>${early ? `<p>${t('early', { x: tx(X.animal[calAnimal]), y: tx(X.animal[a]) })}</p>` : ''}<p>${tx(X.goat[a])}</p>${[3, 7, 11].includes(a) ? `<p>${t('samjae')}</p>` : ''}`)
-    + test(c) + about('saju') + after();
+    + test('saju') + about('saju') + after();
 }
 const span = m => S.l ? `${dayf(m.from, { month: 'numeric', day: 'numeric' })}부터` : `from ${dayf(m.from, { month: 'short', day: 'numeric' })}`;
 const mname = m => dayf(m.from + 15 * DAY, { month: 'long' });
@@ -106,27 +106,36 @@ const mfull = m => new Date(m.from + 15 * DAY).getFullYear() > 2027 ? t('mo_y', 
 const monthsOf = c => { const k = E.pickSchool(c); return E.months(c, 2027).map(m => ({ ...m, v: m.votes[k], w: m.votes[k] })); };
 /* 이어진 달은 「2월부터 7월까지」로 묶는다 */
 const spans = (ms, w) => list(ms.reduce((a, m, i) => { if (m.w === w) { const z = a[a.length - 1]; if (z && z[1] === i - 1) z[1] = i; else a.push([i, i]); } return a; }, []).flatMap(([a, b]) => b - a > 1 ? t('to', { a: mfull(ms[a]), b: mfull(ms[b]) }) : ms.slice(a, b + 1).map(mfull)));
-const josa = s => s.replace(/(.)\|(와|는)/g, (_, c, j) => { const f = (c.charCodeAt(0) - 44032) % 28 > 0; return c + (j === '와' ? f ? '과' : '와' : f ? '은' : '는'); });
+const josa = s => s.replace(/(.)\|(와|는|가)/g, (_, c, j) => { const f = (c.charCodeAt(0) - 44032) % 28 > 0; return c + (f ? { 와: '과', 는: '은', 가: '이' }[j] : j); });
 function river(c) {
   const ms = monthsOf(c), k = E.pickSchool(c), sch = tx(X.masters[k].n), has = w => ms.some(m => m.w === w), s = S.month != null ? ms[S.month] : null, same = s && s.votes.every(v => v === s.w), wd = s && U.water[S.l][s.w + 1];
   return `<h2>${t('river_h')}</h2><p>${t('river_k', { s: sch })}</p><p>${has(1) ? `<b>${t('best', { m: spans(ms, 1) })}</b><br>` : ''}${has(-1) ? `<b>${t('slow', { m: spans(ms, -1) })}</b>` : ''}</p><ul class="keys">${[1, 0, -1].filter(has).map(w => `<li>${A.tile(w)}<span>${U.keys[S.l][w + 1]}</span></li>`).join('')}</ul><p class="note">${t('river_p')}</p><div class="year">${ms.map((m, i) => `<button class="mo" type="button" data-mo="${i}" aria-pressed="${S.month === i}">${A.tile(m.w)}<span><b>${mfull(m)}</b>${U.water[S.l][m.w + 1]}</span></button>`).join('')}</div><div id="mo" aria-live="polite">${s ? `<h3>${t('mo_h', { m: mfull(s) })} <span class="note">(${span(s)})</span></h3><div class="vt">${s.votes.map((v, i) => `<p><span><b>${tx(X.masters[i].n)}</b> <small>${tx(X.masters[i].b)}</small></span>${pill(v)}</p>`).join('')}</div><p>${same ? t('mo_same', { w: wd }) : t('mo_split', { s: sch, w: wd })}</p>${s.touch ? `<p class="note">${josa(fill(U.touch[S.l][s.touch + 1], { a: tx(X.animal[s.g.b]), b: tx(X.animal[c.D.b]) }))}</p>` : ''}` : ''}</div><p class="note">${t('river_w')}</p>`;
 }
-function test(c) {
-  if (!S.test) {
-    const from = Math.max(2007, S.birth.y + 13), to = 2026, ys = []; for (let y = from; y <= to; y++) ys.push([y, E.year(c, y).total]);
-    const pairs = [], used = new Set(); for (const i of shuffle(ys.length)) for (const j of shuffle(ys.length)) { if (pairs.length < 3 && i !== j && !used.has(i) && !used.has(j) && Math.abs(ys[i][1] - ys[j][1]) >= 4) { pairs.push([ys[i], ys[j]].sort((a, b) => a[0] - b[0])); used.add(i); used.add(j); } }
-    S.test = { pairs, at: 0, hit: 0, said: '' };
+/* 지난 해 시험 놀이. 목성과 토성이 달마다(16일) 있던 자리, 2007년 1월부터 2026년 12월까지. 작은 글자는 서양, 큰 글자는 인도식(실제 별). 0 양 … b 물고기. astronomy-engine으로 셈 */
+const PAST = { j: '888888888888999999999999aaaaaaaaaaaaabbbb000bbbbb00001111111111112222222222222333333333333344444444444455555555555556666666666666777777777777788888888888889999999999999aaaabbbaaaaabbbb000000bb000001111111111112222222222223333333333333444444', s: '444444445555555555555555555555555566666555566666666666666666666666666777777777777777777777777777888887777888888888888888888888888888999999999999999999999999999aaa999999aaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbbbbbbbb000bbbbb00000000000', J: '7777777777788888888888899999aaa99999aaaabbbbbbabbbbb00000000000001111111111112222222222222333333333333444444444444455555555555556666666666666777777877777788888999888889999aaaaa999aaaabbbbbbbbbbbbb00000000000011111111111122222232222223333344', S: '3333334444444444444444444444444455555555555555555555555555666666655666666666666666666666666666777777777777777777777777777888887777888888888888888888888888888999999999999999999999999999aa9999999aaaaaaaaaaaaaaaaaaaaaaaaaabbbbbbbbbbbbbbbbbbbbb' };
+const pastYear = (k, y) => {
+  if (k === 'saju') return E.year(S.chart, y).total;
+  if (k === 'numbers') { const b = S.birth, h = M.YEAR[M.reduce(M.digits(b.m) + M.digits(b.d) + M.digits(y)) - 1]; return h[0] + h[1]; }
+  const west = k === 'stars', q = west ? E.stars(S.birth, S.chart) : jchart(), sign = west ? q.by[q.pick].sign : q.sign, at = (r, i) => E.mod(parseInt(PAST[r][i], 12) - sign, 12), near = d => Math.min(d, 12 - d); let v = 0;
+  for (let i = (y - 2007) * 12, e = i + 12; i < e; i++) { const j = at(west ? 'j' : 'J', i), s = at(west ? 's' : 'S', i); v += west ? +[0, 2, 4].includes(near(j)) - +[0, 3, 6].includes(near(s)) : +[1, 4, 6, 8, 10].includes(j) + ([11, 0, 1].includes(s) ? -1 : +[2, 5, 10].includes(s)); }
+  return v;
+};
+function test(k) {
+  if (!S.test[k]) {
+    const from = Math.max(2007, S.birth.y + 13), gap = k === 'numbers' ? 2 : 4, ys = []; for (let y = from; y <= 2026; y++) ys.push([y, pastYear(k, y)]);
+    const pairs = [], used = new Set(); for (const i of shuffle(ys.length)) for (const j of shuffle(ys.length)) { if (pairs.length < 3 && i !== j && !used.has(i) && !used.has(j) && Math.abs(ys[i][1] - ys[j][1]) >= gap) { pairs.push([ys[i], ys[j]].sort((a, b) => a[0] - b[0])); used.add(i); used.add(j); } }
+    S.test[k] = { pairs, at: 0, hit: 0, said: '' };
   }
-  const q = S.test; if (q.pairs.length < 3) return '';
-  const p = q.pairs[q.at];
-  return `<section id="test"><h2>${t('test_h')}</h2><p>${t('test_p')}</p><p aria-live="polite">${q.said ? t(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${t('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}">${t('lab_b')}</a>`}</section>`;
+  const q = S.test[k]; if (q.pairs.length < 3) return '';
+  const p = q.pairs[q.at], n = U.test_k[S.l][k], T = (x, v) => josa(t(x, { k: n, ...v }));
+  return `<section id="test" data-k="${k}"><h2>${T('test_h')}</h2><p>${T('test_p')}</p>${k === 'saju' ? '' : `<p class="note">${t('test_r_' + k)}</p>`}<p aria-live="polite">${q.said ? T(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${T('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}">${t('lab_b')}</a>`}</section>`;
 }
 
 /* ---- 별자리 ---- */
 function stars() {
   const c = S.chart, s = E.stars(S.birth, c), big = [[s.sun, X.sun, s.sunNear], [s.moon, X.moon, s.moonNear], [s.rise, X.rise]], h = s.houses;
   return sec('', `<h1>${S.l ? tx(X.signs[s.sun]) : X.signs[s.sun][0]}</h1><div class="big3">${big.map(([v, w, near], i) => `<div>${A.wheel(v == null ? -1 : v)}<small>${U.big[S.l][i]}</small><b>${v == null ? '?' : tx(X.signs[v])}</b><small>${U.big_s[S.l][i]}</small><span>${v == null ? t(c.known ? 'polar' : 'norise') : tx(w[v])}</span>${near ? `<small>${t('near')}</small>` : ''}</div>`).join('')}</div>${used()}${poke('stars')}<p class="note">${t('stars_p')}</p>`)
-    + sec('mid', `<h2>${t('stars_h')}</h2><p>${t('stars_w')}</p><h3>${t('jup')}</h3><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jup_t[S.l][i]}</span></div><h3>${tx(X.house[h.jup[i]])}</h3><p>${tx(X.jup[h.jup[i]])}</p></div>`).join('')}</div><h3>${t('sat')}</h3><div><span class="when">${t('sat_t')}</span><h3>${tx(X.house[h.sat])}</h3><p>${tx(X.sat[h.sat])}</p></div><p class="note">${t('scene')}</p>`) + path('stars') + about('stars') + after();
+    + sec('mid', `<h2>${t('stars_h')}</h2><p>${t('stars_w')}</p><h3>${t('jup')}</h3><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jup_t[S.l][i]}</span></div><h3>${tx(X.house[h.jup[i]])}</h3><p>${tx(X.jup[h.jup[i]])}</p></div>`).join('')}</div><h3>${t('sat')}</h3><div><span class="when">${t('sat_t')}</span><h3>${tx(X.house[h.sat])}</h3><p>${tx(X.sat[h.sat])}</p></div><p class="note">${t('scene')}</p>`) + path('stars') + test('stars') + about('stars') + after();
 }
 
 /* ---- 루미가 읽은 길: 본 것, 문파마다의 말, 고른 것과 까닭, 답 ---- */
@@ -195,14 +204,14 @@ function jyotish() {
   const j = jchart(), nk = X.nak[j.nak], L = X.lord[j.lord], sn = S.l ? X.signs[j.sign][1] : `${X.signs[j.sign][0]} (${X.rashi[j.sign]})`;
   return sec('', `<h1>${t('jy_h', { s: sn })}</h1>${poke('jyotish')}<p>${t('jy_p')}</p><div class="nk">${A.door('jyotish')}<div><div class="when">${t('jy_nak', { n: j.nak + 1 })}</div><h2>${tx(nk.n)}</h2><p class="note">${tx(nk.s)}</p><p>${tx(nk.t)}</p></div></div>${j.signNear || j.nakNear ? `<p class="note">${t('jy_near')}</p>` : ''}${used()}`)
     + sec('mid', `<h2>${t('jy_sky')}</h2><p>${t('jy_w')}</p><div class="halves">${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_t[S.l][i]}</span></div><h3>${t('jy_jup', { n: j.jup[i] })}</h3><p>${tx(X.jplace[j.jup[i] - 1])}</p></div>`).join('')}${[0, 1].map(i => `<div><div class="row"><span class="when">${U.jy_st[S.l][i]}</span></div><h3>${t('jy_sat', { n: j.sat[i] })}</h3><p>${tx(X.sat[j.sat[i] - 1])}</p></div>`).join('')}</div><p class="note">${t('jy_x', { a: j.jup[1], b: j.jup[1] % 12 + 1 })}</p>${j.sade[0] || j.sade[1] ? `<p>${t('sade')}</p>` : ''}<div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(j.halves[i])}</span>`).join('')}</div>`)
-    + sec('', `<h2>${t('jy_d')}</h2><p>${t('jy_dp', { p: tx(L.n), y: new Date(j.until).getUTCFullYear() })}</p><p>${tx(L.t)}</p>${S.chart.known ? '' : `<p class="note">${t('jy_dn')}</p>`}`) + path('jyotish') + about('jyotish') + after();
+    + sec('', `<h2>${t('jy_d')}</h2><p>${t('jy_dp', { p: tx(L.n), y: new Date(j.until).getUTCFullYear() })}</p><p>${tx(L.t)}</p>${S.chart.known ? '' : `<p class="note">${t('jy_dn')}</p>`}`) + path('jyotish') + test('jyotish') + about('jyotish') + after();
 }
 
 /* ---- 수비학 ---- */
 function numbers() {
   const n = nchart(), b = S.birth, d = X.num[n.year - 1], ds = [b.m, b.d, 2027].map(x => [...String(x)].join(' + ')).join(' + '), mid = n.sum > 9 ? ` = ${n.sum}${M.digits(n.sum) > 9 ? ` → ${M.digits(n.sum)}` : ''}` : '', P = X.master[n.path] || X.num[n.path - 1].p;
   return sec('', `<h1>${t('num_h', { n: n.year })}</h1><h2>${tx(d.n)}</h2><p class="big">${tx(d.t)}</p>${poke('numbers')}<p>${t('num_p')}</p><p class="sum">${ds}${mid} → <b>${n.year}</b></p><div class="nine">${Array.from({ length: 9 }, (_, i) => `<div class="${i + 1 === n.year ? 'on' : ''}"><b>${i + 1}</b><small>${tx(X.num[i].n).replace(/^The | year$/g, '')}</small></div>`).join('')}</div><p class="note">${t('num_wheel')}. ${t('num_start')}${[11, 22].includes(n.sum) || [11, 22].includes(M.digits(n.sum)) ? ' ' + t('num_m', { n: [n.sum, M.digits(n.sum)].find(x => x === 11 || x === 22) }) : ''}</p><div class="votes">${[0, 1].map(i => `<span>${U.h[S.l][i]} ${pill(n.halves[i])}</span>`).join('')}</div>`)
-    + sec('mid', `<h2>${t('num_path', { n: n.path })}: ${tx(P)}</h2><p>${t('num_path_p')}</p>${used()}`) + path('numbers') + about('numbers') + after();
+    + sec('mid', `<h2>${t('num_path', { n: n.path })}: ${tx(P)}</h2><p>${t('num_path_p')}</p>${used()}`) + path('numbers') + test('numbers') + about('numbers') + after();
 }
 
 /* ---- 루미의 답 한 문장: 방마다 맨 위 ---- */
@@ -317,7 +326,7 @@ document.addEventListener('click', e => {
   if (b.id === 'add') { rest().forEach(k => { S.seen[k] = 1; }); const x = scrollY; draw(); scrollTo(0, x); return; }
   if (b.id === 'change') { S.chart = S.birth = null; S.seen = {}; return draw(true); }
   if (d.mo) { const x = scrollY; S.month = +d.mo; draw(); scrollTo(0, x); return; }
-  if (d.yr) { const q = S.test, p = q.pairs[q.at], w = p[0][1] > p[1][1] ? p[0][0] : p[1][0], ok = +d.yr === w; q.hit += ok; q.said = [ok ? 'hit' : 'miss', w]; q.at++; const x = scrollY; draw(); scrollTo(0, x); return; }
+  if (d.yr) { const q = S.test[b.closest('#test').dataset.k], p = q.pairs[q.at], w = p[0][1] > p[1][1] ? p[0][0] : p[1][0], ok = +d.yr === w; q.hit += ok; q.said = [ok ? 'hit' : 'miss', w]; q.at++; const x = scrollY; draw(); scrollTo(0, x); return; }
   if (b.id === 'cai') return copy(aiText(), '#cm', 'copied');
   if (b.id === 'csh') return copy(shareText() + (/^https?:/.test(location.href) && !/claude/.test(location.host) ? '\n' + location.href.split('#')[0] : ''), '#cs', 'copied2');
 });
