@@ -4,6 +4,10 @@
 
 [한국어로 읽기](README.ko.md)
 
+[<img src="film/fish.webp" width="270" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](film/fish.mp4)
+
+*One minute, no sound here. [Get the version with sound](film/fish.mp4) (5 MB).*
+
 It lived in my office. Someone said it smelled, so on a cold winter day, without a second thought, I let it go in the river. It froze. I had trusted numbers all my life, and I never thought to ask *when*. [The longer story](WHY.md)
 
 How do people decide? That question has followed me all my life. Today most of us ask an AI, and it answers before it knows what we left out. Lumi is a short note that makes your AI ask first.
