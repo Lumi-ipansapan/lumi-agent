@@ -1,6 +1,6 @@
 {
 const X = self.TEXT, U = X.ui, E = self.Engine, A = self.ART, I = self.ICHING, M = self.More, $ = q => document.querySelector(q), HOUSE = 'https://github.com/Lumi-ipansapan/lumi-agent';
-const S = { l: /^ko/i.test(navigator.language || '') ? 1 : 0, view: 'home', birth: null, chart: null, tarot: null, toss: null, coins: null, month: null, test: null, plum: null, runes: null, sand: null, want: '', ask: '', seen: {} };
+const S = { l: /[?&]ko\b/.test(location.search) ? 1 : /[?&]en\b/.test(location.search) ? 0 : /^ko/i.test(navigator.language || '') ? 1 : 0, view: 'home', birth: null, chart: null, tarot: null, toss: null, coins: null, month: null, test: null, plum: null, runes: null, sand: null, want: '', ask: '', seen: {} };
 const t = (k, v) => fill(U[k][S.l], v), fill = (s, v) => v ? s.replace(/\{(\w+)\}/g, (_, k) => v[k]) : s, tx = a => a[S.l];
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pill = w => `<span class="pill p${w}">${U.water[S.l][w + 1]}</span>`;
@@ -31,7 +31,7 @@ const zchart = () => { const q = moonDay(); return M.ziwei(q.y, q.m, q.d, S.char
 /* 어느 날로 셈했는지 보여 준다. 음력과 양력이 뒤바뀌면 바로 보이게 */
 const used = () => { const b = S.birth, q = S.birth.lun || M.lunar(Date.UTC(b.y, b.m - 1, b.d) / DAY, krs()), d = dayf(Date.UTC(b.y, b.m - 1, b.d), { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' }); return `<p class="used">${t('used', { s: d, l: S.l ? `${q.y}년 ${q.leap ? '윤' : ''}${q.m}월 ${q.d}일` : `${q.y}, ${q.leap ? 'leap ' : ''}month ${q.m}, day ${q.d}` })} <button class="link" type="button" id="change">${t('change')}</button></p>`; };
 const poke = k => `<p class="poke">${tx(X.about[k].poke)}</p>`;
-const LAB = 'https://lumi-ipansapan.github.io/lumi-agent/lab/';
+const SITE = 'https://lumi-ipansapan.github.io/lumi-agent/', LAB = SITE + 'lab/';
 function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'jyotish', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
 
 const home = () => sec('hero', `${A.hero()}<h1>${t('title')}</h1><p>${t('lead')}</p><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
@@ -296,9 +296,10 @@ function view() { // 답이 나온 방은 루미의 답이 맨 위. 뽑기를 �
 }
 function draw(top) {
   document.documentElement.lang = S.l ? 'ko' : 'en'; document.title = S.l ? '나의 2027년' : 'Your 2027';
-  $('#home').textContent = t('home'); $('#home').hidden = S.view === 'home'; $('#lang').textContent = S.l ? 'English' : '한국어';
+  const q = S.l ? '?ko' : '?en'; $('#nav').innerHTML = `<a href="${SITE}${q}"><img src="${SITE}film/fish.webp" width="443" height="132" alt="Lumi"></a><a href="${SITE}film/${q}">${t('nav_f')}</a><a href="${SITE}year/${q}" id="room" ${S.view === 'home' ? 'aria-current="page"' : 'aria-current="true"'}>${t('nav_y')}</a><a href="${LAB}${q}">${t('nav_l')}</a><button id="lang" type="button">${S.l ? 'English' : '한국어'}</button>`;
+  $('#home').textContent = t('home'); $('#home').hidden = S.view === 'home';
   $('#main').innerHTML = needs[S.view] && (!S.chart || S.birth.dateOnly && S.view !== 'numbers') ? form() : view();
-  $('#foot').innerHTML = `${S.view === 'home' ? `<p><a href="https://lumi-ipansapan.github.io/lumi-agent/film/${S.l ? '?ko' : ''}">${t('film')}</a></p>` : ''}<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p>`;
+  $('#foot').innerHTML = `${S.view === 'home' ? `<p><a href="${SITE}film/${S.l ? '?ko' : '?en'}">${t('film')}</a></p>` : ''}<p>${t('foot')}</p><p><a href="${HOUSE}">${t('lumi')}</a></p>`;
   if (top) scrollTo(0, 0); picture();
 }
 function show(v) { S.view = v; S.want = v; draw(true); const h = '#' + v; if (location.hash !== h) try { history.pushState(null, '', h); } catch { /* 틀 안에서는 안 될 수 있다 */ } }
@@ -306,10 +307,11 @@ const route = () => { const v = location.hash.slice(1); if (VIEW[v] && !SOON.inc
 const redraw = () => { if ($('#f')) grab(); if ($('#pf')) { S.p1 = $('#p1').value; S.p2 = $('#p2').value; } draw(); };
 const dots = ms => S.sand.push(4 + Math.floor(ms) % 12); let held = 0;
 document.addEventListener('click', e => {
+  if (e.target.closest('#room') && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); return show('home'); }
   const b = e.target.closest('button,li[data-c]'); if (!b) return; const d = b.dataset;
   if (d.go) return show(d.go);
   if (b.id === 'home') return show('home');
-  if (b.id === 'lang') { S.l = 1 - S.l; return redraw(); }
+  if (b.id === 'lang') { S.l = 1 - S.l; redraw(); return $('#lang').focus({ preventScroll: true }); }
   if (d.card) { const c = S.tarot.deck[d.card]; if (S.tarot.got.includes(c) || S.tarot.got.length > 2) return; S.tarot.got.push(c); draw(); if (S.tarot.got.length === 3) scrollTo(0, 0); else { $('#step').focus({ preventScroll: true }); const p = document.querySelectorAll('.pull'); p[p.length - 1].scrollIntoView({ block: 'nearest' }); } return; }
   if (d.rune) { const q = S.runes, c = q.bag[d.rune]; if (q.got.includes(c) || q.got.length > 2) return; q.got.push(c); draw(); if (q.got.length === 3) scrollTo(0, 0); else { $('#step').focus({ preventScroll: true }); const p = document.querySelectorAll('.pull'); p[p.length - 1].scrollIntoView({ block: 'nearest' }); } return; }
   if (b.id === 'rethrow') { S.runes = null; return draw(true); }
