@@ -19,8 +19,8 @@ Drop both files on [opentimestamps.org](https://opentimestamps.org/). Then look 
 We also asked some AIs. These are only the fingerprints of their answers. Opening the answers now would let later AIs copy them.
 AI들에게도 물었습니다. 여기에는 답의 지문만 둡니다. 답을 지금 열면 나중에 답할 AI가 베낄 수 있습니다.
 
-Each AI gets two sets: 60 baseball questions, and ten opening questions. Nova and Pickle are our nicknames for two AIs that did not tell us their exact model.
-AI마다 두 묶음입니다. 야구 60문제와 첫 열 문제입니다. 노바와 피클은 우리가 부르는 이름이고, 정확한 모델 이름을 알려 주지 않았습니다.
+We asked each AI two sets: 60 baseball questions, and ten opening questions. Muse answered only the ten. Nova and Pickle are our nicknames for two AIs that did not tell us their exact model.
+AI마다 두 묶음입니다. 야구 60문제와 첫 열 문제입니다. 뮤즈는 열 문제에만 답했습니다. 노바와 피클은 우리가 부르는 이름이고, 정확한 모델 이름을 알려 주지 않았습니다.
 
 | AI | Set / 묶음 | Locked, Korea time / 잠근 때 | In the stamp / 도장 | SHA-256 |
 |---|---|---|---|---|
