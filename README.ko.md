@@ -17,6 +17,12 @@
 
 [Read in English](README.md)
 
+## 점은 정말 맞을까요?
+
+저희도 모릅니다. 그래서 재고 있습니다. 2027년 1월 1일에 점이 말한 예측 13,389개를 적어 잠갔습니다. 달마다 채점하고, 틀린 것도 안 지웁니다. 30년을 이어 갈 생각입니다.
+
+### [루미 실험실 가 보기](https://lumi-ipansapan.github.io/lumi-agent/lab/)
+
 ## 숫자만 믿던 사람이 왜 이런 걸 만들까요?
 
 [<img src="film/fish-silent.ko.webp" width="220" alt="1분 영상: 작은 주황색 송사리를 겨울 강에 놓아주자 얼어 버립니다. 끝에 「당신은 때를 어떻게 아시나요?」라고 묻습니다.">](film/fish.ko.mp4)

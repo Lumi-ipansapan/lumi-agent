@@ -17,6 +17,12 @@ Tarot, I Ching, Plum Blossom numerology, runes, geomancy, saju, Purple Star astr
 
 [한국어로 보기](README.ko.md)
 
+## Does any of it really work?
+
+We don't know, so we're measuring. On January 1, 2027 we wrote down 13,389 fortune-telling forecasts and locked them. We score them every month and keep the misses. The plan is 30 years.
+
+### [Visit Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/)
+
 ## Why would a numbers person build this?
 
 [<img src="film/fish-silent.webp" width="220" alt="A one-minute film: a small orange fish is let go in a winter river and freezes. It ends with the question: How do you know when?">](film/fish.mp4)

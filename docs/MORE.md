@@ -28,11 +28,11 @@ The last column is what each method scores when we hand its readings to a differ
 
 Astrology's 52.1% looks good on its own: about 5% of its shuffled versions did as well. But with seven methods competing, the luckiest shuffle does that well 29% of the time. So no method clearly beat its shuffled version.
 
-A method may also say nothing, so each was scored on 2,487 to 3,785 picks. This was a practice run on games already played. Each method was one fixed set of rules, so a loss is a loss for those rules, not for every reader of tarot or saju. The real contest is 2027: we locked the forecasts on January 1 and plan the first scores for early February. The rules, the practice data and the file fingerprints are not linked here yet. Until they are, you only have our word for it.
+A method may also say nothing, so each was scored on 2,487 to 3,785 picks. This was a practice run on games already played. Each method was one fixed set of rules, so a loss is a loss for those rules, not for every reader of tarot or saju. The real contest is 2027: we locked the forecasts on January 1, and the first scores come on February 3. See [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), the [rules](../data/y2027/RULES.md) and the [fingerprints](../data/y2027/LOCK.md). In 2027 we don't score tarot or the I Ching, because you have to draw those yourself. The practice data itself is not public yet.
 </details>
 
 ## Where it stands
-- **Keeping score.** We lock forecasts from magic and from numbers before the results are in, and score them the same way. Games have clear results, so that is where we can check whether a method sees anything at all. 2027 is locked, by our own record so far.
+- **Keeping score.** We lock forecasts from magic and from numbers before the results are in, and score them the same way. Games have clear results, so that is where we can check whether a method sees anything at all. 2027 is locked, and you can [check the files](https://lumi-ipansapan.github.io/lumi-agent/lab/).
 - **Interpreting.** We are building a prompt that makes AI show you the fork and ask. [Goal one](GOAL.md): people prefer it to plain AI on 21 of 30 new questions, and none of its 30 answers is harmful. **Not there yet.** Earlier versions lost to one line: "Ask me one question first."
 - **Not tested yet:** whether either one leads to better decisions. Predicting well is not the same as deciding well.
 
