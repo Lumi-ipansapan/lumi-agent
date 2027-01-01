@@ -6,7 +6,7 @@ Fifteen years ago I kept one small fish in my office.
 
 One day a colleague said it smelled. So on a cold winter day, without thinking at all, I took it to the Han River and let it go.
 
-It froze right there.
+It froze to death, right there.
 
 I looked at it and thought: so timing matters.
 
