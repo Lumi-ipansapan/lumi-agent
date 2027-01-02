@@ -43,6 +43,45 @@ ui: {
   animal_h: ['The year’s animal (Goat) and yours ({a})', '올해의 띠(양)와 내 띠({a})'],
   early: ['Your calendar birth year says {x}. But saju starts the year around February 4, and you came before that, so your animal is the {y}.', '달력으로는 {x}띠 해에 태어나셨지만, 사주의 해는 2월 4일쯤 바뀝니다. 그 전에 오셨으니 {y}띠입니다.'],
   samjae: ['Koreans have a word for a stretch like this: samjae, “three stumbling years”. For Pigs, Rabbits and Goats it runs 2025, 2026, 2027. So this is the one where it walks out the door.', '돼지, 토끼, 양띠에게 2025년부터 2027년은 삼재입니다. 올해가 나가는 해, 날삼재입니다. 문을 열어 주고 손을 흔드세요.'],
+  last_b: ['Did saju get your 2026 right?', '작년 맞혀 보기 (사주)'], last_s: ['First see what saju says about your 2026. Then you mark it.', '사주가 작년을 먼저 말하고, 맞았는지는 직접 고르십니다.'],
+  last_h: ['Did saju get your 2026 right?', '작년 맞혀 보기'], last_p: ['Saju goes first. Read each line and tap whether it was true for you. Your taps never leave this screen.', '사주가 먼저 말합니다. 한 줄씩 읽고, 정말 그랬는지 눌러 주세요. 누르신 것은 이 화면 밖으로 나가지 않습니다.'],
+  last_y: ['In saju, 2026 is the year of the Fire Horse. It runs from {a} to {b}.', '사주에서 2026년은 불의 말, 병오년입니다. {a}에 시작해 {b}에 끝납니다.'], last_not: ['So it isn’t quite over yet.', '그러니 아직 조금 남았습니다.'],
+  last_ok: ['True', '맞아요'], last_no: ['Not true', '아니에요'], last_left: ['{n} to go', '{n}줄 남았습니다'], last_sc: ['{a} of {n} were true', '{n}줄 가운데 {a}줄이 맞았습니다'],
+  last_end: ['It’s a game on memory. Even a full score doesn’t show that saju works.', '기억으로 하는 놀이입니다. 다 맞아도 사주가 맞는다는 증거는 아닙니다. 재미로 보세요.'], last_go: ['Now see my 2027', '이제 2027년 보기'],
+  last_yr: [['2026 was harder for you than 2025.', '2026 was about the same as 2025.', '2026 was better for you than 2025.'], ['2026년은 2025년보다 힘들었다.', '2026년은 2025년과 비슷했다.', '2026년은 2025년보다 좋았다.']], last_yr_w: ['Why: we compared the two years by three ways of reading saju.', '까닭: 사주를 읽는 세 가지 법으로 두 해를 견주었습니다.'],
+  last_mo: ['{a} went better for you than {b}.', '{a}이 {b}보다 잘 풀렸다.'], last_mo_w: ['Why: your highest and lowest months from February to November.', '까닭: 2월부터 11월 가운데 점수가 가장 높은 달과 가장 낮은 달입니다.'],
+  // 병오는 하늘도 땅도 불. 태어난 날의 기운(나무 불 흙 쇠 물)에게 불이 무엇인가: 식상, 비겁, 인성, 관성, 재성
+  last_god: [[
+    ['You started something new, and you’re still doing it.', 'You had a real clash with a boss, an elder or a rule.', 'Why: you are wood, and wood feeds fire. Saju reads that as making things and speaking out.'],
+    ['You spent or lent a lot of money because of a friend, a sibling or a coworker.', 'You competed with someone for the same spot.', 'Why: you are fire, and the year is fire too. Saju reads that as friends and rivals.'],
+    ['You began to study something properly, such as a course, a test or a license.', 'You signed an important contract, for a home or for work.', 'Why: you are earth, and fire feeds earth. Saju reads that as learning and papers.'],
+    ['Your position or your role changed.', 'For more than a month, work took even your days off.', 'Why: you are metal, and fire shapes metal. Saju reads that as duty and rank.'],
+    ['You earned more than the year before.', 'You bought one thing that cost more than a month’s income.', 'Why: you are water, and water rules fire. Saju reads that as money coming and going.']
+  ], [
+    ['새로 시작한 일이 있고, 지금도 하고 있다.', '윗사람이나 규칙과 크게 부딪친 일이 있었다.', '까닭: 나는 나무이고, 나무는 불을 피웁니다. 사주는 이것을 만들고 말하는 기운으로 봅니다.'],
+    ['친구, 형제, 동료 때문에 큰돈을 쓰거나 빌려준 일이 있었다.', '같은 자리를 놓고 누군가와 겨룬 일이 있었다.', '까닭: 나도 불이고 그해도 불입니다. 사주는 이것을 친구와 맞수의 기운으로 봅니다.'],
+    ['학교, 시험, 자격증처럼 제대로 배우기 시작한 것이 있었다.', '집이나 일에서 중요한 계약서를 쓴 일이 있었다.', '까닭: 나는 흙이고, 불은 흙을 키웁니다. 사주는 이것을 배움과 문서의 기운으로 봅니다.'],
+    ['맡은 자리나 하는 역할이 바뀌었다.', '쉬는 날까지 일에 매인 때가 한 달 넘게 있었다.', '까닭: 나는 쇠이고, 불은 쇠를 다듬습니다. 사주는 이것을 책임과 자리의 기운으로 봅니다.'],
+    ['그 앞해보다 돈을 더 벌었다.', '한 달 버는 돈보다 비싼 것을 하나 샀다.', '까닭: 나는 물이고, 물은 불을 다스립니다. 사주는 이것을 돈이 오가는 기운으로 봅니다.']
+  ]],
+  // 태어난 날의 땅 글자와 말(오): 충, 합, 같은 글자, 삼합, 해, 파, 아무 사이도 아님
+  last_touch: [[
+    ['You moved home or changed jobs.', 'Why: your day is the {a}, which faces the Horse head-on.'],
+    ['You met someone new who is now very close to you.', 'Why: your day is the {a}, the Horse’s partner.'],
+    ['You made a big decision, then reversed it yourself.', 'Why: your day is the {a} too, and two Horses push each other.'],
+    ['You joined a new group or team.', 'Why: your day is the {a}, which teams up with the Horse.'],
+    ['You drifted away from someone you trusted.', 'Why: your day is the {a}, which rubs against the Horse.'],
+    ['Something you thought was settled fell through.', 'Why: your day is the {a}, which breaks the Horse’s step.'],
+    ['You made no new close friend, and lost none.', 'Why: your day is the {a}, which has no quarrel or bond with the Horse.']
+  ], [
+    ['사는 집이나 일터가 바뀌었다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해의 말과 정면으로 부딪칩니다.'],
+    ['새로 만나서 지금 아주 가까워진 사람이 있다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해의 말과 짝이 됩니다.'],
+    ['크게 정한 일을 스스로 뒤집은 적이 있다.', '까닭: 태어난 날도 {a}띠 글자라서, 말 둘이 서로 떠밉니다.'],
+    ['새 모임이나 새 팀에 들어갔다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해의 말과 한편이 됩니다.'],
+    ['믿던 사람과 멀어진 일이 있었다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해의 말과 껄끄럽습니다.'],
+    ['다 된 줄 알았던 일이 틀어졌다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해 말의 걸음을 깨뜨립니다.'],
+    ['새로 가까워진 사람도, 멀어진 사람도 없었다.', '까닭: 태어난 날이 {a}띠 글자라서, 그해의 말과 부딪치지도 묶이지도 않습니다.']
+  ]],
   test_h: ['Does {k} really work? Test it yourself', '{k}|가 정말 맞을까? 직접 시험해 보기'], test_p: ['A little game. Here are two past years. By the rules of {k}, one of them was better for you. Tap the year that really was better, and see if they agree. Three rounds. It runs on memory, so it’s play, not proof.', '짧은 놀이입니다. 지나간 두 해 가운데 {k}|가 「이 해가 더 좋았다」고 미리 골라 둔 해가 있습니다. 실제로 더 좋았던 해를 누르시면, 맞혔는지 보여 드립니다. 세 번 합니다. 기억으로 하는 놀이라서 증거가 되지는 못합니다.'],
   sci: ['Science has never shown that this can tell the future.', '이 점이 맞는다고 과학으로 증명된 적은 없습니다.'], sci2: ['So we’re keeping score. On January 1, 2027 we locked our first answers, and we plan to go on for 30 years.', '그래서 저희가 직접 재고 있습니다. 2027년 1월 1일에 첫 답을 적어 잠갔고, 30년 동안 이어 갈 생각입니다.'],
   test_k: [{ saju: 'saju', stars: 'astrology', jyotish: 'Jyotish', numbers: 'numerology' }, { saju: '사주', stars: '별자리', jyotish: '인도 점성술', numbers: '수비학' }],

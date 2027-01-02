@@ -9,7 +9,7 @@ const list = a => S.l ? a.join(', ') : new Intl.ListFormat('en-US', { type: 'con
 const rand = n => { const a = new Uint32Array(1), m = Math.floor(2 ** 32 / n) * n; do crypto.getRandomValues(a); while (a[0] >= m); return a[0] % n; };
 const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i; i--) { const j = rand(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const SOON = []; // 아직 확인이 안 끝난 방
-const DAY = 864e5, sec = (cls, h) => `<section class="${cls}">${h}</section>`, needs = { saju: 1, ziwei: 1, stars: 1, jyotish: 1, numbers: 1 }, WAYS = ['tarot', 'coins', 'plum', 'runes', 'sand', 'saju', 'ziwei', 'stars', 'jyotish', 'numbers'].filter(k => !SOON.includes(k));
+const DAY = 864e5, sec = (cls, h) => `<section class="${cls}">${h}</section>`, needs = { last: 1, saju: 1, ziwei: 1, stars: 1, jyotish: 1, numbers: 1 }, WAYS = ['tarot', 'coins', 'plum', 'runes', 'sand', 'saju', 'ziwei', 'stars', 'jyotish', 'numbers'].filter(k => !SOON.includes(k));
 
 /* ---- 열의 답을 같은 말로 ---- */
 /* 손님이 실제로 연 방만 센다. 생일 하나로 셈되는 나머지는 손님이 함께 넣자고 할 때만 */
@@ -34,7 +34,7 @@ const poke = k => `<p class="poke">${tx(X.about[k].poke)}</p>`;
 const SITE = 'https://lumi-ipansapan.github.io/lumi-agent/', LAB = SITE + 'lab/';
 function about(k) { const a = X.about[k], w = a.wiki[S.l] || a.wiki[0], ko = S.l && a.wiki[1]; return sec('mid', `<h2>${t('about_h')}</h2><dl class="ab"><dt>${t('from')}</dt><dd>${tx(a.from)}</dd><dt>${t('look')}</dt><dd>${tx(a.look)}</dd><dt>${t('chk')}</dt><dd>${tx(a.chk)}</dd></dl><a href="https://${ko ? 'ko' : 'en'}.wikipedia.org/wiki/${encodeURIComponent(w)}" target="_blank" rel="noopener">${t('more')}</a>${['saju', 'stars', 'jyotish', 'numbers'].includes(k) ? `<p>${t('sci')} ${t('sci2')}</p><a href="${LAB}${S.l ? '?ko' : '?en'}">${t('lab_b')}</a>` : `<p>${t('sci')}</p>`}`); }
 
-const home = () => sec('hero', `${A.hero(SITE + 'film/fish.webp')}<h1>${t('title')}</h1><p>${t('lead')}</p><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
+const home = () => sec('hero', `${A.hero(SITE + 'film/fish.webp')}<h1>${t('title')}</h1><p>${t('lead')}</p><button class="btn two" type="button" data-go="last">${t('last_b')}</button><div class="doors">${WAYS.map(k => `<button class="door" type="button" data-go="${k}">${A.door(k)}<b>${t('d_' + k)}</b><span>${t('s_' + k)}</span><small>${t('w_' + k)}</small></button>`).join('')}</div>${SOON.length ? `<ul class="soon">${SOON.map(k => `<li><b>${t('d_' + k)}</b><small>${t('soon')}</small></li>`).join('')}</ul>` : ''}`) + after();
 
 /* ---- 타로 ---- */
 function tarot() {
@@ -60,14 +60,14 @@ function coins() {
 const MON = () => Array.from({ length: 12 }, (_, i) => S.l ? i + 1 + '월' : dayf(new Date(2027, i, 1), { month: 'long' }));
 function form() {
   const only = S.view === 'numbers', b = S.draft || (S.draft = { cal: S.l ? null : 0 }), op = (v, n, cur) => `<option value="${v}" ${+cur === +v && cur !== '' && cur != null ? 'selected' : ''}>${n}</option>`, yr = new Date().getFullYear();
-  return sec('', `<h1>${t('form_h')}</h1>${poke(S.view)}<p>${t('form_p')}</p><form id="f" novalidate autocomplete="off"><div class="cal" role="radiogroup" aria-label="${t('cal')}"><b>${t('cal')}</b>${U.cals[S.l].map((x, i) => `<label><input type="radio" name="cal" value="${i}" ${b.cal === i ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div><fieldset>
+  return sec('', `<h1>${t('form_h')}</h1>${S.view === 'last' ? `<p class="poke">${t('last_s')}</p>` : poke(S.view)}<p>${t('form_p')}</p><form id="f" novalidate autocomplete="off"><div class="cal" role="radiogroup" aria-label="${t('cal')}"><b>${t('cal')}</b>${U.cals[S.l].map((x, i) => `<label><input type="radio" name="cal" value="${i}" ${b.cal === i ? 'checked' : ''}><span>${x}</span></label>`).join('')}</div><fieldset>
 <label>${t('month')}<select id="bm"><option value=""></option>${MON().map((m, i) => op(i + 1, m, b.m)).join('')}</select></label>
 <label>${t('day')}<select id="bd"><option value=""></option>${Array.from({ length: 31 }, (_, i) => op(i + 1, i + 1, b.d)).join('')}</select></label>
 <label class="fy">${t('yearl')}<select id="by"><option value=""></option>${Array.from({ length: yr - 1919 }, (_, i) => op(yr - i, yr - i, b.y)).join('')}</select></label></fieldset>
 ${only ? `<p class="note">${t('dateonly')}</p>` : `<div id="tb" ${b.unk ? 'hidden' : ''} style="display:${b.unk ? 'none' : 'grid'};gap:16px"><label>${t('time')}<input type="time" id="bt" value="${esc(b.t || '')}"></label>
 <label class="ac">${t('city')}<input id="bc" role="combobox" aria-expanded="false" aria-controls="cl" aria-autocomplete="list" placeholder="${t('city_p')}" value="${esc(b.c ? b.c.n : '')}"><ul id="cl" role="listbox" hidden></ul><span class="note">${t('city_n')}</span></label></div>
 <label class="ck"><input type="checkbox" id="bu" ${b.unk ? 'checked' : ''}>${t('unk')}</label>`}
-<p class="err" id="er" role="alert"></p><button class="btn">${t('go')}</button></form><button class="link" type="button" id="sample">${t('sample')}</button>`) + about(S.view);
+<p class="err" id="er" role="alert"></p><button class="btn">${t('go')}</button></form><button class="link" type="button" id="sample">${t('sample')}</button>`) + about(S.view === 'last' ? 'saju' : S.view);
 }
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 let rows; const cities = () => rows || (rows = self.CITIES.rows.map(r => { const [n, a, cc, lat, lon, z] = r.split('|'); return { n, k: plain(n) + ' ' + plain(a), cc, lat: +lat, lon: +lon, tz: self.CITIES.tz[z] }; }));
@@ -84,7 +84,7 @@ function submit() {
   if (!dateOnly && !b.unk && !b.t) return er('e_time'); if (!dateOnly && !b.unk && !b.c) return er('e_city');
   const no = b.unk || dateOnly && !(b.t && b.c), [h, i] = no ? [null, null] : b.t.split(':').map(Number); setBirth({ y, m, d, h, i, lun, dateOnly: dateOnly && no && !b.unk, city: no ? null : b.c }); show(S.view);
 }
-function setBirth(b) { S.birth = b; S.chart = E.chart(b); S.month = null; S.test = {}; }
+function setBirth(b) { S.birth = b; S.chart = E.chart(b); S.month = null; S.test = {}; S.last = {}; }
 
 /* ---- 사주 ---- */
 function saju() {
@@ -129,6 +129,20 @@ function test(k) {
   const q = S.test[k]; if (q.pairs.length < 3) return '';
   const p = q.pairs[q.at], n = U.test_k[S.l][k], T = (x, v) => josa(t(x, { k: n, ...v }));
   return `<section id="test" data-k="${k}"><h2>${T('test_h')}</h2><p>${T('test_p')}</p>${k === 'saju' ? '' : `<p class="note">${t('test_r_' + k)}</p>`}<p aria-live="polite">${q.said ? T(q.said[0], { y: q.said[1] }) : ''}</p>${p ? `<div class="pick">${p.map(x => `<button type="button" data-yr="${x[0]}">${x[0]}</button>`).join('')}</div><p class="note">${t('test_n', { n: q.at + 1 })}</p>` : `<h3>${T('score', { a: q.hit })}</h3><p>${t('lab_p')}</p><a class="btn" href="${LAB}${S.l ? '?ko' : '?en'}">${t('lab_b')}</a>`}</section>`;
+}
+
+/* ---- 작년 맞혀 보기. 사주가 2026년(병오)을 먼저 말하고, 손님이 줄마다 맞고 틀림을 누른다. 누른 것은 이 화면 밖으로 안 나간다 ---- */
+function lastLines(c) {
+  const d = Math.sign(E.year(c, 2026).total - E.year(c, 2025).total), me = E.SE[c.D.s], b = c.D.b, touch = { 0: 0, 7: 1, 6: 2, 2: 3, 10: 3, 1: 4, 3: 5 }[b] ?? 6;
+  /* 끝난 달 열(2월~11월)만 견준다. 세 문파의 합, 같으면 루미가 고른 문파, 그래도 같으면 이른 달 */
+  const k = E.pickSchool(c), ms = E.months(c, 2026).slice(0, 10), by = ms.map((m, i) => [m.v * 10 + m.votes[k], -i, m]).sort((x, y) => y[0] - x[0] || y[1] - x[1]), hi = by[0], lo = by[by.length - 1];
+  const g = U.last_god[S.l][me], h = U.last_touch[S.l][touch];
+  return [[U.last_yr[S.l][d + 1], t('last_yr_w')], [g[0], g[2]], [g[1], ''], [h[0], fill(h[1], { a: tx(X.animal[b]) })], ...(hi[0] > lo[0] ? [[t('last_mo', { a: mname(hi[2]), b: mname(lo[2]) }), t('last_mo_w')]] : [])];
+}
+function last() {
+  const L = lastLines(S.chart), got = Object.keys(S.last).length, hit = Object.values(S.last).filter(x => x > 0).length, end = E.yearStart(2027), D = { year: 'numeric', month: 'long', day: 'numeric' };
+  return sec('', `<h1>${t('last_h')}</h1><p>${t('last_p')}</p>${used()}<p class="note">${t('last_y', { a: dayf(E.yearStart(2026), D), b: dayf(end, D) })}${Date.now() < end ? ' ' + t('last_not') : ''}</p>`)
+    + sec('mid', `<ol class="last">${L.map(([x, w], i) => `<li><b>${x}</b>${w ? `<small>${w}</small>` : ''}<div>${[1, -1].map(v => `<button type="button" data-last="${i}" data-v="${v}" aria-pressed="${S.last[i] === v}">${t(v > 0 ? 'last_ok' : 'last_no')}</button>`).join('')}</div></li>`).join('')}</ol><div aria-live="polite">${got === L.length ? `<h2>${t('last_sc', { n: L.length, a: hit })}</h2><p>${t('last_end')}</p>` : `<p class="note">${t('last_left', { n: L.length - got })}</p>`}</div>${got === L.length ? `<button class="btn" type="button" data-go="saju">${t('last_go')}</button>` : ''}`) + about('saju');
 }
 
 /* ---- 별자리 ---- */
@@ -289,7 +303,7 @@ async function picture() {
 }
 
 /* ---- 그리기와 손 ---- */
-const VIEW = { home, tarot, coins, plum, runes, sand, saju, ziwei, stars, jyotish, numbers };
+const VIEW = { home, last, tarot, coins, plum, runes, sand, saju, ziwei, stars, jyotish, numbers };
 function view() { // 답이 나온 방은 루미의 답이 맨 위. 뽑기를 권하던 큰 글은 뺀다
   const k = S.view; if (needs[k]) S.seen[k] = 1; const h = VIEW[k](); if (k === 'home' || !answers()[k]) return h;
   return answer(k) + (needs[k] ? h : h.replace(/<h1>.*?<\/h1>/, '').replace(U[k + '_p'] ? `<p>${t(k + '_p')}</p>` : '', ''));
@@ -328,6 +342,7 @@ document.addEventListener('click', e => {
   if (b.id === 'add') { rest().forEach(k => { S.seen[k] = 1; }); const x = scrollY; draw(); scrollTo(0, x); return; }
   if (b.id === 'change') { S.chart = S.birth = null; S.seen = {}; return draw(true); }
   if (d.mo) { const x = scrollY; S.month = +d.mo; draw(); scrollTo(0, x); return; }
+  if (d.last) { const i = +d.last, v = +d.v, x = scrollY; if (S.last[i] === v) delete S.last[i]; else S.last[i] = v; draw(); scrollTo(0, x); return $(`[data-last="${i}"][data-v="${v}"]`).focus({ preventScroll: true }); }
   if (d.yr) { const q = S.test[b.closest('#test').dataset.k], p = q.pairs[q.at], w = p[0][1] > p[1][1] ? p[0][0] : p[1][0], ok = +d.yr === w; q.hit += ok; q.said = [ok ? 'hit' : 'miss', w]; q.at++; const x = scrollY; draw(); scrollTo(0, x); return; }
   if (b.id === 'cai') return copy(aiText(), '#cm', 'copied');
   if (b.id === 'csh') return copy(shareText() + (/^https?:/.test(location.href) && !/claude/.test(location.host) ? '\n' + location.href.split('#')[0] : ''), '#cs', 'copied2');

@@ -121,3 +121,6 @@ section:not(.pale) .ms small,section:not(.pale) .m small{color:var(--soft)}
 .vt{display:grid;gap:12px;margin:12px 0}.vt p{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:none}.vt small{display:block;color:var(--soft)}
 .vt b,.m h4{display:inline-block}.vt b::first-letter,.m h4::first-letter,.keys span::first-letter{text-transform:uppercase}.keys span{display:block}
 a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.last{display:grid;gap:26px;margin:0;padding:0;list-style:none}.last li{display:grid;gap:6px}.last b{font-size:20px}.last small{font-size:15px;color:var(--soft)}
+.last div{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;margin-top:6px}.last button{min-height:50px;border:2px solid currentColor;border-radius:26px;background:none;color:inherit;font-weight:600}.last button[aria-pressed=true]{background:var(--fire);border-color:var(--fire);color:#20130a}
+.hero>.btn{justify-self:center;margin:0 auto}.last+div{display:grid;gap:10px;margin-top:20px}
