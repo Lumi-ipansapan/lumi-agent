@@ -29,6 +29,8 @@ We don't know, so we're measuring. On January 1, 2027 we wrote down 13,389 fortu
 
 **[▶ Watch the film, with sound](https://lumi-ipansapan.github.io/lumi-agent/film/?en)** (1 minute)
 
+**[Watch on YouTube](https://www.youtube.com/shorts/SHw7nAj53uc)** (Korean captions)
+
 Fifteen years ago, I killed a small fish by letting it go on the wrong day. I had trusted numbers all my life, and I never thought to ask *when*. [The story](docs/WHY.md)
 
 ## Stuck on a real decision?

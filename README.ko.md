@@ -29,6 +29,8 @@
 
 **[▶ 눌러서 소리와 함께 보기](https://lumi-ipansapan.github.io/lumi-agent/film/?ko)** (1분)
 
+**[유튜브에서 보기](https://www.youtube.com/shorts/SHw7nAj53uc)**
+
 15년 전, 나는 작은 송사리를 때가 아닌 날에 놓아주어 죽게 했습니다. 평생 숫자를 믿었으면서 「언제」를 물을 생각을 못 했습니다. [그 이야기](docs/WHY.ko.md)
 
 ## 진짜 못 정하는 일이 있으신가요?
