@@ -45,12 +45,12 @@ nav a.go{background:#f0843c;color:#20130a}nav a.go span{color:#3a1f10}
 <div class="say"><h1><span lang="en">AI is the sea.<br>Lumi is <b>the fish.</b></span><span lang="ko">AI는 바다,<br>루미는 <b>물고기.</b></span></h1>
 <p><span lang="en">AI knows more than anyone could hold. Lumi swims between that sea and you.</span><span lang="ko">AI가 아는 것은 바다만큼 큽니다.<br>루미는 그 바다와 당신 사이를 오갑니다.</span></p></div></div>
 <nav>
-<a href="film/"><b><span lang="en" style="all:unset">▶ How it began</span><span lang="ko" style="all:unset">▶ 시작이 된 이야기</span></b><span lang="en">A one-minute film</span><span lang="ko">1분 영상</span></a>
+<a href="https://www.youtube.com/shorts/SHw7nAj53uc"><b><span lang="en" style="all:unset">▶ How it began</span><span lang="ko" style="all:unset">▶ 시작이 된 이야기</span></b><span lang="en">A one-minute film</span><span lang="ko">1분 영상</span></a>
 <a class="go" href="year/"><b><span lang="en" style="all:unset">What does 2027 hold for you?</span><span lang="ko" style="all:unset">나의 2027년은?</span></b><span lang="en">The playroom: ten old fortune tools</span><span lang="ko">놀이방: 오래된 점 열 가지</span></a>
 <a href="lab/"><b><span lang="en" style="all:unset">Does any of it work?</span><span lang="ko" style="all:unset">점은 정말 맞을까?</span></b><span lang="en">The lab: locked forecasts, scored every month</span><span lang="ko">실험실: 미리 적고 달마다 채점</span></a>
 </nav>
 <p class="end"><a href="https://github.com/Lumi-ipansapan/lumi-agent"><span lang="en">Lumi on GitHub</span><span lang="ko">깃허브의 루미</span></a><a href="ai/"><span lang="en">Are you an AI?</span><span lang="ko">AI가 들어오는 문</span></a></p>
-<noscript><p class="end"><a href="year/">Playroom</a><a href="film/">Film</a><a href="lab/">Lab</a></p></noscript>
+<noscript><p class="end"><a href="year/">Playroom</a><a href="https://www.youtube.com/shorts/SHw7nAj53uc">Film</a><a href="lab/">Lab</a></p></noscript>
 </main>
 <script>
 {
@@ -115,7 +115,7 @@ function draw(){
  if(f>0){const lx=z[0]+74*Math.cos(an*.55),ly=z[1]+74*Math.sin(an*.55)+3*Math.sin(T*1.5);q=g.createRadialGradient(lx,ly,1,lx,ly,20);q.addColorStop(0,'rgba(255,226,160,1)');q.addColorStop(.3,'rgba(255,210,130,.6)');q.addColorStop(1,'rgba(255,210,130,0)');g.fillStyle=q;g.beginPath();g.arc(lx,ly,20,0,7);g.fill()}
 }
 let ko=/[?&]ko\b/.test(location.search)||!/[?&]en\b/.test(location.search)&&/^ko/i.test(navigator.language||'');
-const set=()=>{for(const a of document.querySelectorAll('nav a'))a.href=a.href.replace(/\?.*|$/,ko?'?ko':'?en');document.documentElement.lang=ko?'ko':'en';document.title=ko?'루미':'Lumi';document.getElementById('lang').textContent=ko?'English':'한국어'};
+const set=()=>{for(const a of document.querySelectorAll('nav a'))if(a.origin===location.origin)a.href=a.href.replace(/\?.*|$/,ko?'?ko':'?en');document.documentElement.lang=ko?'ko':'en';document.title=ko?'루미':'Lumi';document.getElementById('lang').textContent=ko?'English':'한국어'};
 document.getElementById('lang').onclick=()=>{ko=!ko;set()};set();
 if(matchMedia('(prefers-reduced-motion:reduce)').matches){T=1;draw();addEventListener('resize',draw)}else{const loop=n=>{T=n/1000;draw();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 }
