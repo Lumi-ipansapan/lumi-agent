@@ -44,7 +44,7 @@ The files we locked that morning also hold tarot and the I Ching. Those need you
 
 ## How we score
 
-The full rules for the second lock are in [RULES2.md](second/RULES2.md) (Korean).
+The full rules for the second lock are in [RULES2.en.md](second/RULES2.en.md) ([Korean original](second/RULES2.md)).
 
 1. We read only the locked files. Nobody works out the readings again.
 2. To see whether a method beats luck, we hand its readings to a different person of similar age and role, 10,000 times over, and compare.
