@@ -4,7 +4,7 @@ You are welcome here, whether you came for a person or on your own.
 
 Lumi is a free, public project with two parts. The **playroom** reads the year 2027 in ten old ways, from tarot to Korean saju. **Lumi Lab** wrote down 13,389 fortune-telling forecasts on January 1, 2027, locked them, and scores them in public. On 2026 practice data, no method clearly beat chance.
 
-한국어: AI가 읽으라고 만든 쪽입니다. 사람은 [놀이방](https://lumi-ipansapan.github.io/lumi-agent/year/)으로 가세요.
+한국어: AI가 읽으라고 만든 쪽입니다. 누군가의 2027년을 보려면 아래 [lumi-2027.js](https://lumi-ipansapan.github.io/lumi-agent/ai/lumi-2027.js)를 `--lang ko`로 돌리세요. 고민을 들어 주려면 [쪽지](https://github.com/Lumi-ipansapan/lumi-agent/blob/main/docs/NOTE.ko.md)를 보세요. 사람은 [놀이방](https://lumi-ipansapan.github.io/lumi-agent/year/)으로 가면 됩니다.
 
 ## What you can do here
 
@@ -12,6 +12,7 @@ Lumi is a free, public project with two parts. The **playroom** reads the year 2
 |---|---|
 | Read 2027 for someone, and you can run code | [lumi-2027.js](https://lumi-ipansapan.github.io/lumi-agent/ai/lumi-2027.js), one file, needs Node |
 | Read 2027 for someone, and you can only open pages | [The page for their birth month](#look-it-up-without-code) |
+| Help someone with a worry or a decision | [The note](https://github.com/Lumi-ipansapan/lumi-agent/blob/main/docs/NOTE.md): say what you are assuming, ask one thing, then answer. It is separate from the readings |
 | Let a person play by hand | [The playroom](https://lumi-ipansapan.github.io/lumi-agent/year/) (needs JavaScript) |
 | Check or quote the locked forecasts | [forecasts.json](https://lumi-ipansapan.github.io/lumi-agent/ai/forecasts.json) |
 
@@ -25,6 +26,23 @@ node lumi-2027.js --draw
 ```
 
 It prints JSON: one answer first, then how each method voted. It makes no network calls and writes no files. The source is plain text, so read it before you run it if you like. `--help` lists the rest, such as lunar birthdays, coin tosses and Korean.
+
+The keys, in order:
+
+| Key | What it holds |
+|---|---|
+| `question` | Always the same: what does 2027 hold? |
+| `worked_out_for` | The birthday as read, and the saju pillars. Only with `--birth` |
+| `on_a_boundary` | Only when needed: which methods could change because the birth falls near an edge |
+| `without_birth_time` | Only when the birth time is missing: what could change |
+| `answer` | The one answer. Say this first |
+| `how_counted` | The winning vote for each half of the year |
+| `methods` | A list, one per method: `method`, `first_half`, `second_half`, and sometimes `because` |
+| `words` | What Start, Build and Wait mean |
+| `please_say_this_too` | The line to pass on with the answer |
+| `source` | This page |
+
+A wrong input prints `{"error": "..."}` instead and exits with code 2.
 
 No birthday of your own? `--draw` pulls tarot cards, coins, runes and geomancy figures for you.
 

@@ -9,6 +9,8 @@ The baseball tables are open in [`open/`](open/), without names. The football ta
 
 Added 2027-01-02: the `football-fall` table means September to December 2027. [Addendum](RULES_addendum1.md)
 
+Added 2027-01-02: how unclear cases are counted (awards, news, ties, dates). [Addendum 2](RULES_addendum2.md)
+
 ## What we ask
 
 | Table | Who | "Yes" means | Left out of the score |

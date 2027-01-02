@@ -48,8 +48,17 @@ def score(answers,root=D):
                 points_with_borrowed_birthday=round(sum(a*(b-c) for a,b,c in zip(f,y,p)),3) if ok else None,
                 error_with_method=round(brier(tilt),5),error_stats=round(brier(p),5),error_group_average=round(brier(g),5)))
     return out
+def silent(answers,root=D):
+    """Tables that were due but have no answer at all. They have no score, so say so. 물을 때가 됐는데 답이 하나도 없는 표"""
+    got={(a['table'],int(a['month'])) for a in answers}; upto=max([m for _,m in got],default=0); due={}
+    for f in sorted((root/'open').glob('*.csv')):
+        for r in read(f):
+            k=(f.stem,int(r['month']))
+            if 0<k[1]<=upto and k not in got: due[k]=due.get(k,0)+1
+    return due
 if __name__=='__main__':
     if len(sys.argv)!=2: sys.exit(__doc__)
-    R=score(read(sys.argv[1]))
+    A=read(sys.argv[1]); R=score(A)
     if not R: sys.exit('No answers in the file / 답이 없습니다')
+    for (t,m),n in silent(A).items(): print(f'NO ANSWERS / 답 0개: {t}, month {m}, asked {n}',file=sys.stderr)
     w=csv.DictWriter(sys.stdout,R[0]); w.writeheader(); w.writerows(R)

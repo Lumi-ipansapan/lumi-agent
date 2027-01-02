@@ -16,6 +16,9 @@ class T(unittest.TestCase):
         self.assertEqual(o['saju']['right'],len(A)); self.assertEqual(o['saju']['spoke'],len(A)); self.assertLess(o['saju']['error_with_method'],o['saju']['error_stats'])
         for bad in([A[0],A[0]],[{**A[0],'result':''}],[{**A[0],'person':'99999'}]):
             with self.assertRaises(SystemExit): open_score.score(bad)
+    def test_silent_tables_are_named(self):
+        A=[dict(table='batters-month',person='1',month='4',result='1')]
+        s=open_score.silent(A); self.assertEqual(s['batters-plays',4],465); self.assertNotIn(('batters-month',4),s); self.assertFalse([k for k in s if k[1]!=4])
     def test_stamp(self):
         """The stamp proof belongs to the list, and the open tables are in the list. 도장과 목록과 표가 이어지는가"""
         D=R/'data/y2027'; t=D/'fingerprints_2027-01-01.txt'; h=lambda f:hashlib.sha256(f.read_bytes())
