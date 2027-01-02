@@ -28,14 +28,14 @@ The last column is what each method scores when we hand its readings to a differ
 
 Astrology's 52.1% looks good on its own: about 5% of its shuffled versions did as well. But with seven methods competing, the luckiest shuffle does that well 29% of the time. So no method clearly beat its shuffled version.
 
-We later ran the same 2026 test on Indian astrology. It didn't beat its shuffled version either (corrected p 0.96 or higher). [Rules, in Korean](../data/y2027/second/RULES2.md)
+We later ran the same 2026 test on Indian astrology. It didn't beat its shuffled version either (corrected p 0.96 or higher). [Rules](../data/y2027/second/RULES2.en.md)
 
 A method may also say nothing, so each was scored on 2,487 to 3,785 picks. This was a practice run on games already played. Each method was one fixed set of rules, so a loss is a loss for those rules, not for every reader of tarot or saju. The real contest is 2027: we locked the forecasts on January 1, and the first scores come on February 3. See [Lumi Lab](https://lumi-ipansapan.github.io/lumi-agent/lab/), the [rules](../data/y2027/RULES.md) and the [fingerprints](../data/y2027/LOCK.md). In 2027 we don't score tarot or the I Ching, because you have to draw those yourself. The practice data itself is not public yet.
 </details>
 
 ## Where it stands
 - **Keeping score.** We lock forecasts from magic and from numbers before the results are in, and score them the same way. Games have clear results, so that is where we can check whether a method sees anything at all. 2027 is locked, and you can [check the files](https://lumi-ipansapan.github.io/lumi-agent/lab/).
-- **Interpreting.** We are building a prompt that makes AI show you the fork and ask. [Goal one](GOAL.md): people prefer it to plain AI on 21 of 30 new questions, and none of its 30 answers is harmful. **Not there yet.** Earlier versions lost to one line: "Ask me one question first."
+- **Interpreting.** We are building a prompt that makes AI show you the fork and ask. [Goal one](GOAL.en.md): people prefer it to plain AI on 21 of 30 new questions, and none of its 30 answers is harmful. **Not there yet.** Earlier versions lost to one line: "Ask me one question first."
 - **Not tested yet:** whether either one leads to better decisions. Predicting well is not the same as deciding well.
 
 One check so far on the sentence about savings: with an earlier, longer version of the note, the same AI asked which meaning we had in mind, three times out of three, in English. We wrote that note with examples like this in mind, so call it a demo, not a test.
@@ -45,7 +45,7 @@ These need a free GitHub account. You don't need to code, and any language is fi
 
 - **Bring a question where AI missed the point.** What had you left out? Use a made-up version, not your real worry. [Open the form](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=tell-us.yml)
 - **Share how you ask AI.** [Know-how form](https://github.com/Lumi-ipansapan/lumi-agent/issues/new?template=knowhow.yml)
-- **Build or break something with us.** [CONTRIBUTING.md](../CONTRIBUTING.md)
+- **Build or break something with us.** [CONTRIBUTING.en.md](../CONTRIBUTING.en.md)
 
 **What visitors changed:** nothing yet. The first idea that makes Lumi better in a test will be listed here, with the answer before and after.
 
